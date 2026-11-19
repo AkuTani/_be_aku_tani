@@ -41,6 +41,12 @@ export class UsersService {
         username: dto.username,
         email: dto.email,
         password: _hashed_password,
+        province_id: dto.province_id,
+        regency_id: dto.regency_id,
+        district_id: dto.district_id,
+        village_id: dto.village_id,
+        adm4: dto.adm4,
+        address: dto.address,
       },
     });
 
@@ -64,6 +70,12 @@ export class UsersService {
       sub: user.id,
       email: user.email,
       username: user.username,
+      province_id: user.province_id,
+      regency_id: user.regency_id,
+      district_id: user.district_id,
+      village_id: user.village_id,
+      adm4: user.adm4,
+      address: user.address ?? '',
     };
     const expiresIn = this.configService.get<string>(
       'JWT_EXPIRES_IN',

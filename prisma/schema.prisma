@@ -12,12 +12,18 @@ datasource db {
   provider = "mysql"
 }
 
-// User
 model User {
   id Int @id @default(autoincrement())
   username String @unique @db.VarChar(100)
   email String @unique @db.VarChar(100)
   password String @db.VarChar(100)
+  province_id String @db.VarChar(30)
+  regency_id String @db.VarChar(30)
+  district_id String @db.VarChar(30)
+  village_id String @db.VarChar(30)
+  adm4 String @db.VarChar(17)
+  address String? @db.VarChar(255)
+
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 

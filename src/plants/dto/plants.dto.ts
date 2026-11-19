@@ -8,17 +8,18 @@ import {
 import {
   LightNeed,
   RainTolerance,
+  Source,
   WaterNeed,
 } from '../../generated/prisma/enums.js';
 
 export class CreatePlantDto {
   @IsString()
   @IsNotEmpty()
-  canonicalName: string;
+  canonical_name: string;
 
   @IsString()
   @IsOptional()
-  scientificName?: string;
+  scientific_name?: string;
 
   @IsString({ each: true })
   @IsOptional()
@@ -30,23 +31,23 @@ export class CreatePlantDto {
 
   @IsNumber()
   @IsNotEmpty()
-  tempMinC: number;
+  temp_min_c: number;
 
   @IsNumber()
   @IsNotEmpty()
-  tempMaxC: number;
+  temp_max_c: number;
 
   @IsNumber()
   @IsNotEmpty()
-  humidityMinPct: number;
+  humidity_min_pct: number;
 
   @IsNumber()
   @IsNotEmpty()
-  humidityMaxPct: number;
+  humidity_max_pct: number;
 
   @IsNumber()
   @IsNotEmpty()
-  windMaxKmh: number;
+  wind_max_kmh: number;
 
   @IsEnum(RainTolerance)
   @IsNotEmpty()
@@ -68,15 +69,15 @@ export class CreatePlantDto {
   @IsOptional()
   soil_notes?: string;
 
-  @IsString()
+  @IsEnum(Source)
   @IsNotEmpty()
-  source: string;
+  source: Source;
 
   @IsString()
   @IsOptional()
-  modelId?: string;
+  model_id?: string;
 
   @IsString()
   @IsOptional()
-  promptVersion?: string;
+  prompt_version?: string;
 }

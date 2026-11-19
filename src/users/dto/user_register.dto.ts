@@ -1,4 +1,4 @@
-import { IsEmail, IsString, Length } from 'class-validator';
+import { IsEmail, IsOptional, IsString, Length } from 'class-validator';
 
 export class UserRegisterDto {
   @IsString()
@@ -11,4 +11,23 @@ export class UserRegisterDto {
   @IsString()
   @Length(8)
   password: string;
+
+  @IsString()
+  province_id: string;
+
+  @IsString()
+  regency_id: string;
+
+  @IsString()
+  district_id: string;
+
+  @IsString()
+  village_id: string;
+
+  @IsString()
+  adm4: string;
+
+  @IsString()
+  @IsOptional()
+  address: string;
 }

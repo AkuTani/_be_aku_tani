@@ -7,6 +7,7 @@ import {
   type WaterNeed,
 } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { CreatePlantDto } from './dto/plants.dto.js';
 
 export function normalizePlantName(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -24,26 +25,6 @@ export function uniqueAliases(
     ),
   ];
 }
-
-export type CreatePlantInput = {
-  canonicalName: string;
-  scientificName?: string | null;
-  aliases?: string[];
-  description: string;
-  tempMinC: number;
-  tempMaxC: number;
-  humidityMinPct: number;
-  humidityMaxPct: number;
-  windMaxKmh: number;
-  rainTolerance: RainTolerance;
-  waterNeed: WaterNeed;
-  lightNeed: LightNeed;
-  suitableMonths: string;
-  soilNotes?: string | null;
-  source: Source;
-  modelId?: string | null;
-  promptVersion?: string | null;
-};
 
 @Injectable()
 export class PlantsService {
@@ -63,32 +44,32 @@ export class PlantsService {
     return row?.plant ?? null;
   }
 
-  async createPlant(input: CreatePlantInput) {
-    const canonicalName = normalizePlantName(input.canonicalName);
+  async createPlant(dto: CreatePlantDto) {
+    const canonicalName = normalizePlantName(dto.canonical_name);
     const aliases = uniqueAliases(canonicalName, [
-      input.scientificName ?? '',
-      ...(input.aliases ?? []),
+      dto.scientific_name ?? '',
+      ...(dto.aliases ?? []),
     ]);
 
     try {
       return await this.prisma.plant.create({
         data: {
           canonical_name: canonicalName,
-          scientific_name: input.scientificName,
-          description: input.description,
-          temp_min_c: input.tempMinC,
-          temp_max_c: input.tempMaxC,
-          humidity_min_pct: input.humidityMinPct,
-          humidity_max_pct: input.humidityMaxPct,
-          wind_max_kmh: input.windMaxKmh,
-          rain_tolerance: input.rainTolerance,
-          water_need: input.waterNeed,
-          light_need: input.lightNeed,
-          suitable_months: input.suitableMonths,
-          soil_notes: input.soilNotes,
-          source: input.source,
-          model_id: input.modelId,
-          prompt_version: input.promptVersion,
+          scientific_name: dto.scientific_name,
+          description: dto.description,
+          temp_min_c: dto.temp_min_c,
+          temp_max_c: dto.temp_max_c,
+          humidity_min_pct: dto.humidity_min_pct,
+          humidity_max_pct: dto.humidity_max_pct,
+          wind_max_kmh: dto.wind_max_kmh,
+          rain_tolerance: dto.rain_tolerance,
+          water_need: dto.water_need,
+          light_need: dto.light_need,
+          suitable_months: dto.suitable_months,
+          soil_notes: dto.soil_notes,
+          source: dto.source,
+          model_id: dto.model_id,
+          prompt_version: dto.prompt_version,
           aliases: {
             create: aliases.map((alias) => ({ alias })),
           },

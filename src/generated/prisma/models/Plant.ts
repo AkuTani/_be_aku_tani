@@ -807,10 +807,6 @@ export type PlantUncheckedUpdateManyWithoutVerified_byNestedInput = {
   deleteMany?: Prisma.PlantScalarWhereInput | Prisma.PlantScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type FloatFieldUpdateOperationsInput = {
   set?: number
   increment?: number

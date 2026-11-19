@@ -39,6 +39,12 @@ export type UserMinAggregateOutputType = {
   username: string | null
   email: string | null
   password: string | null
+  province_id: string | null
+  regency_id: string | null
+  district_id: string | null
+  village_id: string | null
+  adm4: string | null
+  address: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -48,6 +54,12 @@ export type UserMaxAggregateOutputType = {
   username: string | null
   email: string | null
   password: string | null
+  province_id: string | null
+  regency_id: string | null
+  district_id: string | null
+  village_id: string | null
+  adm4: string | null
+  address: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -57,6 +69,12 @@ export type UserCountAggregateOutputType = {
   username: number
   email: number
   password: number
+  province_id: number
+  regency_id: number
+  district_id: number
+  village_id: number
+  adm4: number
+  address: number
   created_at: number
   updated_at: number
   _all: number
@@ -76,6 +94,12 @@ export type UserMinAggregateInputType = {
   username?: true
   email?: true
   password?: true
+  province_id?: true
+  regency_id?: true
+  district_id?: true
+  village_id?: true
+  adm4?: true
+  address?: true
   created_at?: true
   updated_at?: true
 }
@@ -85,6 +109,12 @@ export type UserMaxAggregateInputType = {
   username?: true
   email?: true
   password?: true
+  province_id?: true
+  regency_id?: true
+  district_id?: true
+  village_id?: true
+  adm4?: true
+  address?: true
   created_at?: true
   updated_at?: true
 }
@@ -94,6 +124,12 @@ export type UserCountAggregateInputType = {
   username?: true
   email?: true
   password?: true
+  province_id?: true
+  regency_id?: true
+  district_id?: true
+  village_id?: true
+  adm4?: true
+  address?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -190,6 +226,12 @@ export type UserGroupByOutputType = {
   username: string
   email: string
   password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address: string | null
   created_at: Date
   updated_at: Date
   _count: UserCountAggregateOutputType | null
@@ -222,6 +264,12 @@ export type UserWhereInput = {
   username?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
+  province_id?: Prisma.StringFilter<"User"> | string
+  regency_id?: Prisma.StringFilter<"User"> | string
+  district_id?: Prisma.StringFilter<"User"> | string
+  village_id?: Prisma.StringFilter<"User"> | string
+  adm4?: Prisma.StringFilter<"User"> | string
+  address?: Prisma.StringNullableFilter<"User"> | string | null
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
   verified_plants?: Prisma.PlantListRelationFilter
@@ -232,6 +280,12 @@ export type UserOrderByWithRelationInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  province_id?: Prisma.SortOrder
+  regency_id?: Prisma.SortOrder
+  district_id?: Prisma.SortOrder
+  village_id?: Prisma.SortOrder
+  adm4?: Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   verified_plants?: Prisma.PlantOrderByRelationAggregateInput
@@ -246,6 +300,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   password?: Prisma.StringFilter<"User"> | string
+  province_id?: Prisma.StringFilter<"User"> | string
+  regency_id?: Prisma.StringFilter<"User"> | string
+  district_id?: Prisma.StringFilter<"User"> | string
+  village_id?: Prisma.StringFilter<"User"> | string
+  adm4?: Prisma.StringFilter<"User"> | string
+  address?: Prisma.StringNullableFilter<"User"> | string | null
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
   verified_plants?: Prisma.PlantListRelationFilter
@@ -256,6 +316,12 @@ export type UserOrderByWithAggregationInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  province_id?: Prisma.SortOrder
+  regency_id?: Prisma.SortOrder
+  district_id?: Prisma.SortOrder
+  village_id?: Prisma.SortOrder
+  adm4?: Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -273,6 +339,12 @@ export type UserScalarWhereWithAggregatesInput = {
   username?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
+  province_id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  regency_id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  district_id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  village_id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  adm4?: Prisma.StringWithAggregatesFilter<"User"> | string
+  address?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -281,6 +353,12 @@ export type UserCreateInput = {
   username: string
   email: string
   password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address?: string | null
   created_at?: Date | string
   updated_at?: Date | string
   verified_plants?: Prisma.PlantCreateNestedManyWithoutVerified_byInput
@@ -291,6 +369,12 @@ export type UserUncheckedCreateInput = {
   username: string
   email: string
   password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address?: string | null
   created_at?: Date | string
   updated_at?: Date | string
   verified_plants?: Prisma.PlantUncheckedCreateNestedManyWithoutVerified_byInput
@@ -300,6 +384,12 @@ export type UserUpdateInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verified_plants?: Prisma.PlantUpdateManyWithoutVerified_byNestedInput
@@ -310,6 +400,12 @@ export type UserUncheckedUpdateInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verified_plants?: Prisma.PlantUncheckedUpdateManyWithoutVerified_byNestedInput
@@ -320,6 +416,12 @@ export type UserCreateManyInput = {
   username: string
   email: string
   password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -328,6 +430,12 @@ export type UserUpdateManyMutationInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -337,6 +445,12 @@ export type UserUncheckedUpdateManyInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -352,6 +466,12 @@ export type UserCountOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  province_id?: Prisma.SortOrder
+  regency_id?: Prisma.SortOrder
+  district_id?: Prisma.SortOrder
+  village_id?: Prisma.SortOrder
+  adm4?: Prisma.SortOrder
+  address?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -365,6 +485,12 @@ export type UserMaxOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  province_id?: Prisma.SortOrder
+  regency_id?: Prisma.SortOrder
+  district_id?: Prisma.SortOrder
+  village_id?: Prisma.SortOrder
+  adm4?: Prisma.SortOrder
+  address?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -374,6 +500,12 @@ export type UserMinOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  province_id?: Prisma.SortOrder
+  regency_id?: Prisma.SortOrder
+  district_id?: Prisma.SortOrder
+  village_id?: Prisma.SortOrder
+  adm4?: Prisma.SortOrder
+  address?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -389,6 +521,10 @@ export type UserNullableScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -423,6 +559,12 @@ export type UserCreateWithoutVerified_plantsInput = {
   username: string
   email: string
   password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -432,6 +574,12 @@ export type UserUncheckedCreateWithoutVerified_plantsInput = {
   username: string
   email: string
   password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -456,6 +604,12 @@ export type UserUpdateWithoutVerified_plantsInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -465,6 +619,12 @@ export type UserUncheckedUpdateWithoutVerified_plantsInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -505,6 +665,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   username?: boolean
   email?: boolean
   password?: boolean
+  province_id?: boolean
+  regency_id?: boolean
+  district_id?: boolean
+  village_id?: boolean
+  adm4?: boolean
+  address?: boolean
   created_at?: boolean
   updated_at?: boolean
   verified_plants?: boolean | Prisma.User$verified_plantsArgs<ExtArgs>
@@ -518,11 +684,17 @@ export type UserSelectScalar = {
   username?: boolean
   email?: boolean
   password?: boolean
+  province_id?: boolean
+  regency_id?: boolean
+  district_id?: boolean
+  village_id?: boolean
+  adm4?: boolean
+  address?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "password" | "created_at" | "updated_at", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "password" | "province_id" | "regency_id" | "district_id" | "village_id" | "adm4" | "address" | "created_at" | "updated_at", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   verified_plants?: boolean | Prisma.User$verified_plantsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -538,6 +710,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     username: string
     email: string
     password: string
+    province_id: string
+    regency_id: string
+    district_id: string
+    village_id: string
+    adm4: string
+    address: string | null
     created_at: Date
     updated_at: Date
   }, ExtArgs["result"]["user"]>
@@ -914,6 +1092,12 @@ export interface UserFieldRefs {
   readonly username: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
+  readonly province_id: Prisma.FieldRef<"User", 'String'>
+  readonly regency_id: Prisma.FieldRef<"User", 'String'>
+  readonly district_id: Prisma.FieldRef<"User", 'String'>
+  readonly village_id: Prisma.FieldRef<"User", 'String'>
+  readonly adm4: Prisma.FieldRef<"User", 'String'>
+  readonly address: Prisma.FieldRef<"User", 'String'>
   readonly created_at: Prisma.FieldRef<"User", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"User", 'DateTime'>
 }

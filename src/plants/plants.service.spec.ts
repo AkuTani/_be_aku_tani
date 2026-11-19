@@ -18,10 +18,7 @@ describe('PlantsService', () => {
   beforeEach(async () => {
     vi.clearAllMocks();
     const module = await Test.createTestingModule({
-      providers: [
-        PlantsService,
-        { provide: PrismaService, useValue: prisma },
-      ],
+      providers: [PlantsService, { provide: PrismaService, useValue: prisma }],
     }).compile();
 
     service = module.get(PlantsService);
@@ -46,19 +43,19 @@ describe('PlantsService', () => {
     prisma.plant.create.mockResolvedValue({ id: 1, canonical_name: 'padi' });
 
     await service.createPlant({
-      canonicalName: 'Padi',
-      scientificName: 'Oryza sativa',
+      canonical_name: 'Padi',
+      scientific_name: 'Oryza sativa',
       aliases: ['padi sawah', 'Padi'],
       description: 'Tanaman pangan utama.',
-      tempMinC: 20,
-      tempMaxC: 35,
-      humidityMinPct: 60,
-      humidityMaxPct: 90,
-      windMaxKmh: 30,
-      rainTolerance: 'MODERATE',
-      waterNeed: 'HIGH',
-      lightNeed: 'FULL_SUN',
-      suitableMonths: '11,12,1,2',
+      temp_min_c: 20,
+      temp_max_c: 35,
+      humidity_min_pct: 60,
+      humidity_max_pct: 90,
+      wind_max_kmh: 30,
+      rain_tolerance: 'MODERATE',
+      water_need: 'HIGH',
+      light_need: 'FULL_SUN',
+      suitable_months: '11,12,1,2',
       source: 'CURATED',
     });
 
@@ -95,17 +92,17 @@ describe('PlantsService', () => {
 
     await expect(
       service.createPlant({
-        canonicalName: 'padi',
+        canonical_name: 'padi',
         description: 'Tanaman pangan utama.',
-        tempMinC: 20,
-        tempMaxC: 35,
-        humidityMinPct: 60,
-        humidityMaxPct: 90,
-        windMaxKmh: 30,
-        rainTolerance: 'MODERATE',
-        waterNeed: 'HIGH',
-        lightNeed: 'FULL_SUN',
-        suitableMonths: '11,12,1,2',
+        temp_min_c: 20,
+        temp_max_c: 35,
+        humidity_min_pct: 60,
+        humidity_max_pct: 90,
+        wind_max_kmh: 30,
+        rain_tolerance: 'MODERATE',
+        water_need: 'HIGH',
+        light_need: 'FULL_SUN',
+        suitable_months: '11,12,1,2',
         source: 'AI',
       }),
     ).resolves.toMatchObject({ id: 4, canonical_name: 'padi' });
