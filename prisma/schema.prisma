@@ -1,0 +1,171 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// User
+// ─────────────────────────────────────────────────────────────────────────────
+
+model User {
+  id Int @id @default(autoincrement())
+  username String @unique @db.VarChar(100)
+  email String @unique @db.VarChar(100)
+  password String @db.VarChar(100)
+
+  // Location: BMKG region code (adm4). Required before a recommendation can run,
+  // because the whole pipeline is built on "where is this farmer".
+  // Region names are denormalised from the BMKG response when the code is set,
+  // so the UI never needs a second lookup.
+  adm4 String? @db.VarChar(20)
+  region_desa String? @db.VarChar(100)
+  region_kecamatan String? @db.VarChar(100)
+  region_kotkab String? @db.VarChar(150)
+  region_provinsi String? @db.VarChar(150)
+
+  // Optional soil profile. BMKG has no soil data at all, so this is the only
+  // way to make the recommendation soil-aware. Nullable: climate-only still works.
+  soil_ph Float?
+  soil_type SoilType?
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  recommendations Recommendation[]
+
+  @@map("users")
+}
+
+enum SoilType {
+  PASIR
+  LEMPUNG_BERPASIR
+  LEMPUNG
+  LEMPUNG_LIAT
+  LIAT
+  GAMBUT
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Crop knowledge base
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Crop {
+  id Int @id @default(autoincrement())
+
+  name String @unique @db.VarChar(100) // canonical, lowercase: "kangkung"
+  nameEn String? @db.VarChar(100)
+  latinName String? @db.VarChar(150)
+  category String? @db.VarChar(50) // sayur, padi-padian, buah, umbi, perkebunan
+
+  // Thresholds compared against the daily BMKG aggregate.
+  // All nullable: an unknown crop bootstrapped by AI may be missing some, and
+  // the scorer renormalises over the factors it actually has.
+  tempMinC Float?
+  tempMaxC Float?
+  humidityMin Float? // %
+  humidityMax Float? // %
+  rainfallMinMm Float? // millimetres per day
+  rainfallMaxMm Float? // millimetres per day
+  phMin Float?
+  phMax Float?
+  sunHoursMin Float?
+  growDaysMin Int?
+  growDaysMax Int?
+
+  waterNeed WaterNeed?
+  notes String? @db.Text
+
+  // Provenance. SEED rows are curated in the repo, AI rows are bootstrapped by
+  // Claude and stay unreviewed until a human checks them.
+  source CropSource @default(SEED)
+  reviewed Boolean @default(false)
+  promptVersion String? @db.VarChar(20)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  aliases CropAlias[]
+  recommendations Recommendation[]
+
+  @@map("crops")
+}
+
+enum WaterNeed {
+  RENDAH
+  SEDANG
+  TINGGI
+}
+
+enum CropSource {
+  SEED
+  AI
+}
+
+model CropAlias {
+  id Int @id @default(autoincrement())
+  cropId Int
+  alias String @unique @db.VarChar(100) // "water spinach", "kangkung air"
+
+  crop Crop @relation(fields: [cropId], references: [id], onDelete: Cascade)
+
+  @@index([cropId])
+  @@map("crop_aliases")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Recommendations (also the audit log and the evaluation dataset)
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Recommendation {
+  id Int @id @default(autoincrement())
+  userId Int
+  cropId Int
+  adm4 String @db.VarChar(20)
+
+  verdict Verdict
+  score Int // 0-100, from the deterministic rules engine
+  limitingFactors Json? // string[]
+  perDay Json? // daily score breakdown, useful for the paper
+
+  bestWindowStart DateTime?
+  bestWindowEnd DateTime?
+
+  narrative Json // the answer the user saw
+  narrativeSource NarrativeSource @default(TEMPLATE)
+  weatherSnapshot Json // exactly what the model/rules saw
+
+  model String? @db.VarChar(60)
+  promptVersion String? @db.VarChar(20)
+  inputTokens Int?
+  outputTokens Int?
+  latencyMs Int?
+
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  crop Crop @relation(fields: [cropId], references: [id])
+
+  @@index([userId, created_at])
+  @@index([cropId])
+  @@map("recommendations")
+}
+
+enum Verdict {
+  BISA
+  KURANG_COCOK
+  TIDAK_DISARANKAN
+}
+
+enum NarrativeSource {
+  TEMPLATE
+  CLAUDE
+}

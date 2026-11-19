@@ -1,0 +1,653 @@
+{
+  "info": {
+    "_postman_id": "a4f1c2d8-6f3b-4c0e-9b21-aku7ani00001",
+    "name": "AkuTani — Backend",
+    "description": "End-to-end test flow for the AkuTani backend.\n\nRun the folders in order, top to bottom. Login stores the JWT in the collection variable `token`, and the crop search stores `cropId`, so later requests work without copy-pasting ids.\n\nExpected happy path: register 201 → login 200 → patch profile 200 → crops 200 → create recommendation 201.\n\nRequires: `npm run start:dev` running and migrations applied (`npm run db:migrate`). The recommendation endpoint needs MySQL (crop lookup + persistence) and BMKG reachability.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "username", "value": "petani1" },
+    { "key": "email", "value": "petani1@example.com" },
+    { "key": "password", "value": "rahasia123" },
+    { "key": "adm4", "value": "31.71.01.1001" },
+    { "key": "cropName", "value": "kangkung" },
+    { "key": "cropId", "value": "" },
+    { "key": "recommendationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "0 · Health",
+      "item": [
+        {
+          "name": "GET /",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('server is the Nest app', () => pm.expect(pm.response.text()).to.include('Hello'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] },
+            "description": "Smoke test. If this fails, nothing else will work — the port or the app is wrong."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1 · Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created (or 409 if this user already exists)', () => pm.expect([201, 409]).to.include(pm.response.code));",
+                  "const body = pm.response.json();",
+                  "pm.test('no password in the response', () => pm.expect(JSON.stringify(body)).to.not.include('password'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "register"]
+            },
+            "description": "201 the first time. 409 'User already exists' on a re-run — that is fine, continue with Login."
+          },
+          "response": []
+        },
+        {
+          "name": "Login → stores {{token}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('access_token returned', () => pm.expect(body.access_token).to.be.a('string').and.not.empty);",
+                  "pm.collectionVariables.set('token', body.access_token);",
+                  "console.log('token stored, length', body.access_token.length);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "login"]
+            },
+            "description": "Run this before anything guarded. It writes the JWT into the collection variable `token`, which every other request uses via the collection-level Bearer auth."
+          },
+          "response": []
+        },
+        {
+          "name": "Login by username",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('token returned', () => pm.expect(pm.response.json().access_token).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "login"]
+            },
+            "description": "Same endpoint, identifier can be email OR username."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2 · Profile & location",
+      "item": [
+        {
+          "name": "Get profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('adm4 field exists (may be null before step 3)', () => pm.expect(pm.response.json()).to.have.property('adm4'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "profile"]
+            },
+            "description": "Right after registering, `adm4` is null. That is why the next call exists."
+          },
+          "response": []
+        },
+        {
+          "name": "Set location (adm4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const user = pm.response.json().user;",
+                  "pm.test('adm4 saved', () => pm.expect(user.adm4).to.eql(pm.collectionVariables.get('adm4')));",
+                  "pm.test('region names resolved from BMKG', () => pm.expect(user.region_kotkab).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adm4\": \"{{adm4}}\",\n  \"soilPh\": 6.5,\n  \"soilType\": \"LEMPUNG\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "profile"]
+            },
+            "description": "The code is validated against BMKG and the desa/kecamatan/kotkab/provinsi are stored with it, so the UI never needs a second lookup. `soilPh`/`soilType` are optional.\n\nTry other codes: 31.71.01.1001 (Gambir), 32.73.01.1001 (Bandung), 35.07.01.2001 (Malang)."
+          },
+          "response": []
+        },
+        {
+          "name": "Set location — wrong format (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 from the validation pipe', () => pm.response.to.have.status(400));",
+                  "pm.test('message mentions adm4', () => pm.expect(pm.response.text().toLowerCase()).to.include('adm4'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adm4\": \"3171\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "profile"]
+            },
+            "description": "Rejected before any network call: the DTO expects ^\\d{2}\\.\\d{2}\\.\\d{2}\\.\\d{4}$."
+          },
+          "response": []
+        },
+        {
+          "name": "Set location — unknown region (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404, not 500', () => pm.response.to.have.status(404));",
+                  "pm.test('message says the code is unknown', () => pm.expect(pm.response.text()).to.include('tidak dikenali'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adm4\": \"99.99.99.9999\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "profile"]
+            },
+            "description": "Well-formed but nonexistent → BMKG answers 404 → surfaced as 404 with an Indonesian message. This is the 'BMKG knows best' check working: no Kemendagri region file is shipped or trusted."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3 · Crops",
+      "item": [
+        {
+          "name": "List crops",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const crops = pm.response.json();",
+                  "pm.test('seed data present', () => pm.expect(crops.length).to.be.above(40));",
+                  "pm.test('first crop has provenance flags', () => pm.expect(crops[0]).to.include.keys('id','name','source','reviewed'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/crops",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "crops"]
+            },
+            "description": "49 seeded crops. Empty array means the seed migration did not run."
+          },
+          "response": []
+        },
+        {
+          "name": "Search crop → stores {{cropId}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const crops = pm.response.json();",
+                  "pm.test('found a match', () => pm.expect(crops.length).to.be.above(0));",
+                  "if (crops.length > 0) pm.collectionVariables.set('cropId', crops[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/crops?q=kangkung",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "crops"],
+              "query": [{ "key": "q", "value": "kangkung" }]
+            },
+            "description": "Searches name, English name and aliases. Try q=sawi, q=singkong (an alias of ubi kayu), q=rice."
+          },
+          "response": []
+        },
+        {
+          "name": "Crop detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const crop = pm.response.json();",
+                  "pm.test('thresholds are present', () => pm.expect(crop).to.include.keys('tempMinC','tempMaxC','rainfallMinMm','rainfallMaxMm','humidityMin','humidityMax'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/crops/{{cropId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "crops", "{{cropId}}"]
+            },
+            "description": "Requires {{cropId}} — run the search request first."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4 · Recommendations",
+      "item": [
+        {
+          "name": "Create recommendation → stores id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('recommendationId', body.id);",
+                  "",
+                  "pm.test('verdict is one of the three allowed labels', () => {",
+                  "  pm.expect(['BISA', 'KURANG_COCOK', 'TIDAK_DISARANKAN']).to.include(body.verdict);",
+                  "});",
+                  "pm.test('verdictLabel is Indonesian', () => {",
+                  "  pm.expect(body.verdictLabel).to.be.oneOf(['Bisa ditanam', 'Kurang cocok', 'Tidak disarankan']);",
+                  "});",
+                  "pm.test('score is a number 0-100', () => {",
+                  "  pm.expect(body.score).to.be.a('number');",
+                  "  pm.expect(body.score).to.be.within(0, 100);",
+                  "});",
+                  "pm.test('has a reason and a weather summary', () => {",
+                  "  pm.expect(body.reason).to.be.a('string').and.not.empty;",
+                  "  pm.expect(body.weatherSummary).to.be.a('string').and.not.empty;",
+                  "});",
+                  "pm.test('perDay matches the forecast horizon', () => {",
+                  "  pm.expect(body.perDay.length).to.be.within(1, 3);",
+                  "});",
+                  "pm.test('provenance is recorded', () => {",
+                  "  pm.expect(body.narrative.source).to.be.oneOf(['TEMPLATE', 'CLAUDE']);",
+                  "  pm.expect(body.narrative.promptVersion).to.be.a('string');",
+                  "});",
+                  "",
+                  "console.log('verdict:', body.verdict, '| score:', body.score, '| narrator:', body.narrative.source, '| latency:', body.narrative.latencyMs + 'ms');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropName\": \"{{cropName}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recommendations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recommendations"]
+            },
+            "description": "The whole pipeline: crop lookup → BMKG (cached) → rules engine → narrator → persistence.\n\nWith no ANTHROPIC_API_KEY the narrator is TEMPLATE and the response is instant. Once a key + model id exist, `narrative.source` becomes CLAUDE and the token counts are filled in — same response shape either way.\n\nTry: kangkung, jagung, cabai merah, kentang (likes cool highlands), bawang merah (wants dry weather)."
+          },
+          "response": []
+        },
+        {
+          "name": "History",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const rows = pm.response.json();",
+                  "pm.test('previous recommendation is in the history', () => pm.expect(rows.length).to.be.above(0));",
+                  "pm.test('newest first', () => {",
+                  "  if (rows.length > 1) pm.expect(rows[0].id).to.be.above(rows[1].id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recommendations?take=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recommendations"],
+              "query": [{ "key": "take", "value": "5" }]
+            },
+            "description": "Only the caller's own rows. `take` is clamped to 1..50."
+          },
+          "response": []
+        },
+        {
+          "name": "Recommendation detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('same id as created', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('recommendationId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recommendations/{{recommendationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recommendations", "{{recommendationId}}"]
+            },
+            "description": "Reads the stored row, including the narrative and the weather snapshot used at the time. Another user's id returns 404."
+          },
+          "response": []
+        },
+        {
+          "name": "No location set (400)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A user who has never set adm4 — the only way to see this 400 on",
+                  "// demand, since the collection's main user already has a location.",
+                  "// Creates a throwaway account, logs in, stores {{freshToken}}.",
+                  "const base = pm.collectionVariables.get('baseUrl');",
+                  "const stamp = String(Date.now());",
+                  "const credentials = {",
+                  "  username: ('fresh' + stamp).slice(0, 20),",
+                  "  email: 'fresh' + stamp + '@example.com',",
+                  "  password: 'rahasia123'",
+                  "};",
+                  "const json = { 'Content-Type': 'application/json' };",
+                  "pm.sendRequest({",
+                  "  url: base + '/api/users/register',",
+                  "  method: 'POST',",
+                  "  header: json,",
+                  "  body: { mode: 'raw', raw: JSON.stringify(credentials) }",
+                  "}, (err) => {",
+                  "  if (err) { console.error('register failed', err); return; }",
+                  "  pm.sendRequest({",
+                  "    url: base + '/api/users/login',",
+                  "    method: 'POST',",
+                  "    header: json,",
+                  "    body: { mode: 'raw', raw: JSON.stringify({ email: credentials.email, password: credentials.password }) }",
+                  "  }, (loginErr, res) => {",
+                  "    if (loginErr) { console.error('login failed', loginErr); return; }",
+                  "    pm.collectionVariables.set('freshToken', res.json().access_token);",
+                  "  });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400, not 500', () => pm.response.to.have.status(400));",
+                  "pm.test('tells the user to set a location', () => pm.expect(pm.response.text()).to.include('Lokasi belum diatur'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{freshToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropName\": \"kangkung\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recommendations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recommendations"]
+            },
+            "description": "Self-contained: the pre-request script registers a throwaway user (username fresh<timestamp>) that has adm4 = null, logs it in, and this request runs as that user. Expect 400 'Lokasi belum diatur…'.\n\nIf the pre-request script fails you get 401 instead — check that the app is running and that register still returns 201."
+          },
+          "response": []
+        },
+        {
+          "name": "Unknown crop (422)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422 Unprocessable Entity', () => pm.response.to.have.status(422));",
+                  "pm.test('proposal wording', () => pm.expect(pm.response.text()).to.include('Tanaman tidak valid'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropName\": \"pesawat\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recommendations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recommendations"]
+            },
+            "description": "The AI crop bootstrap (proposal step 2a) is not wired yet, so unknown names stop here with the message from the proposal. This is the exact request that will start hitting Claude once that step is enabled."
+          },
+          "response": []
+        },
+        {
+          "name": "Too-short crop name (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 from the validation pipe', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropName\": \"a\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recommendations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recommendations"]
+            },
+            "description": "DTO requires 2-60 characters. Extra unknown fields are also rejected (forbidNonWhitelisted)."
+          },
+          "response": []
+        },
+        {
+          "name": "No token (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropName\": \"kangkung\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recommendations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "recommendations"]
+            },
+            "description": "auth is explicitly set to 'No Auth' on this request to prove the guard is real."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
