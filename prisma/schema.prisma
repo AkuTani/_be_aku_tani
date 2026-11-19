@@ -21,5 +21,71 @@ model User {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
+  verified_plants Plant[]
+
   @@map("users")
+}
+
+enum RainTolerance {
+  NONE
+  LIGHT
+  MODERATE
+  HEAVY
+}
+
+enum WaterNeed {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum LightNeed {
+  FULL_SUN
+  PARTIAL_SHADE
+  SHADE
+}
+
+enum Source {
+  AI
+  CURATED
+}
+
+model Plant {
+  id Int @id @default(autoincrement())
+  canonical_name String @db.VarChar(255) @unique
+  scientific_name String? @db.VarChar(255)
+  description String @db.VarChar(1000)
+  temp_min_c Float @db.Float
+  temp_max_c Float @db.Float
+  humidity_min_pct Int @db.Int
+  humidity_max_pct Int @db.Int
+  wind_max_kmh Float @db.Float
+  rain_tolerance RainTolerance
+  water_need WaterNeed
+  light_need LightNeed
+  suitable_months String @db.VarChar(100)
+  soil_notes String? @db.VarChar(1000)
+  source Source
+  verified Boolean @default(false)
+  verified_by_id Int? @db.Int @map("verified_by_id")
+  model_id String? @db.VarChar(255)
+  prompt_version String? @db.VarChar(255)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  aliases PlantAlias[]
+  verified_by User? @relation(fields: [verified_by_id], references: [id], onDelete: SetNull)
+
+  @@map("plants")
+}
+
+model PlantAlias {
+  id Int @id @default(autoincrement())
+  plant_id Int @db.Int @map("plant_id")
+  alias String @db.VarChar(255) @unique
+  created_at DateTime @default(now())
+
+  plant Plant @relation(fields: [plant_id], references: [id], onDelete: Cascade)
+
+  @@map("plant_aliases")
 }

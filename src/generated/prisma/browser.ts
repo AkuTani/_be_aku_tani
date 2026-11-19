@@ -22,3 +22,13 @@ export * from './enums.js';
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Plant
+ * 
+ */
+export type Plant = Prisma.PlantModel
+/**
+ * Model PlantAlias
+ * 
+ */
+export type PlantAlias = Prisma.PlantAliasModel

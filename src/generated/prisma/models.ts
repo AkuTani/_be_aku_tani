@@ -9,4 +9,6 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/Plant.js'
+export type * from './models/PlantAlias.js'
 export type * from './commonInputTypes.js'

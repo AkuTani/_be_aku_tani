@@ -397,7 +397,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  Plant: 'Plant',
+  PlantAlias: 'PlantAlias'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -413,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user"
+    modelProps: "user" | "plant" | "plantAlias"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -483,6 +485,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Plant: {
+      payload: Prisma.$PlantPayload<ExtArgs>
+      fields: Prisma.PlantFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PlantFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PlantFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPayload>
+        }
+        findFirst: {
+          args: Prisma.PlantFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PlantFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPayload>
+        }
+        findMany: {
+          args: Prisma.PlantFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPayload>[]
+        }
+        create: {
+          args: Prisma.PlantCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPayload>
+        }
+        createMany: {
+          args: Prisma.PlantCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PlantDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPayload>
+        }
+        update: {
+          args: Prisma.PlantUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPayload>
+        }
+        deleteMany: {
+          args: Prisma.PlantDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PlantUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PlantUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPayload>
+        }
+        aggregate: {
+          args: Prisma.PlantAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlant>
+        }
+        groupBy: {
+          args: Prisma.PlantGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlantGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PlantCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlantCountAggregateOutputType> | number
+        }
+      }
+    }
+    PlantAlias: {
+      payload: Prisma.$PlantAliasPayload<ExtArgs>
+      fields: Prisma.PlantAliasFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PlantAliasFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantAliasPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PlantAliasFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantAliasPayload>
+        }
+        findFirst: {
+          args: Prisma.PlantAliasFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantAliasPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PlantAliasFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantAliasPayload>
+        }
+        findMany: {
+          args: Prisma.PlantAliasFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantAliasPayload>[]
+        }
+        create: {
+          args: Prisma.PlantAliasCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantAliasPayload>
+        }
+        createMany: {
+          args: Prisma.PlantAliasCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PlantAliasDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantAliasPayload>
+        }
+        update: {
+          args: Prisma.PlantAliasUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantAliasPayload>
+        }
+        deleteMany: {
+          args: Prisma.PlantAliasDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PlantAliasUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PlantAliasUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantAliasPayload>
+        }
+        aggregate: {
+          args: Prisma.PlantAliasAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlantAlias>
+        }
+        groupBy: {
+          args: Prisma.PlantAliasGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlantAliasGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PlantAliasCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlantAliasCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -534,6 +668,43 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const PlantScalarFieldEnum = {
+  id: 'id',
+  canonical_name: 'canonical_name',
+  scientific_name: 'scientific_name',
+  description: 'description',
+  temp_min_c: 'temp_min_c',
+  temp_max_c: 'temp_max_c',
+  humidity_min_pct: 'humidity_min_pct',
+  humidity_max_pct: 'humidity_max_pct',
+  wind_max_kmh: 'wind_max_kmh',
+  rain_tolerance: 'rain_tolerance',
+  water_need: 'water_need',
+  light_need: 'light_need',
+  suitable_months: 'suitable_months',
+  soil_notes: 'soil_notes',
+  source: 'source',
+  verified: 'verified',
+  verified_by_id: 'verified_by_id',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PlantScalarFieldEnum = (typeof PlantScalarFieldEnum)[keyof typeof PlantScalarFieldEnum]
+
+
+export const PlantAliasScalarFieldEnum = {
+  id: 'id',
+  plant_id: 'plant_id',
+  alias: 'alias',
+  created_at: 'created_at'
+} as const
+
+export type PlantAliasScalarFieldEnum = (typeof PlantAliasScalarFieldEnum)[keyof typeof PlantAliasScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -549,6 +720,34 @@ export const UserOrderByRelevanceFieldEnum = {
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const PlantOrderByRelevanceFieldEnum = {
+  canonical_name: 'canonical_name',
+  scientific_name: 'scientific_name',
+  description: 'description',
+  suitable_months: 'suitable_months',
+  soil_notes: 'soil_notes',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version'
+} as const
+
+export type PlantOrderByRelevanceFieldEnum = (typeof PlantOrderByRelevanceFieldEnum)[keyof typeof PlantOrderByRelevanceFieldEnum]
+
+
+export const PlantAliasOrderByRelevanceFieldEnum = {
+  alias: 'alias'
+} as const
+
+export type PlantAliasOrderByRelevanceFieldEnum = (typeof PlantAliasOrderByRelevanceFieldEnum)[keyof typeof PlantAliasOrderByRelevanceFieldEnum]
 
 
 
@@ -582,6 +781,41 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'RainTolerance'
+ */
+export type EnumRainToleranceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RainTolerance'>
+    
+
+
+/**
+ * Reference to a field of type 'WaterNeed'
+ */
+export type EnumWaterNeedFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WaterNeed'>
+    
+
+
+/**
+ * Reference to a field of type 'LightNeed'
+ */
+export type EnumLightNeedFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LightNeed'>
+    
+
+
+/**
+ * Reference to a field of type 'Source'
+ */
+export type EnumSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Source'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 /**
@@ -736,6 +970,8 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  plant?: Prisma.PlantOmit
+  plantAlias?: Prisma.PlantAliasOmit
 }
 
 /* Types for Logging */

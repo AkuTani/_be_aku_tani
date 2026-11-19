@@ -51,7 +51,9 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  Plant: 'Plant',
+  PlantAlias: 'PlantAlias'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -82,6 +84,43 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const PlantScalarFieldEnum = {
+  id: 'id',
+  canonical_name: 'canonical_name',
+  scientific_name: 'scientific_name',
+  description: 'description',
+  temp_min_c: 'temp_min_c',
+  temp_max_c: 'temp_max_c',
+  humidity_min_pct: 'humidity_min_pct',
+  humidity_max_pct: 'humidity_max_pct',
+  wind_max_kmh: 'wind_max_kmh',
+  rain_tolerance: 'rain_tolerance',
+  water_need: 'water_need',
+  light_need: 'light_need',
+  suitable_months: 'suitable_months',
+  soil_notes: 'soil_notes',
+  source: 'source',
+  verified: 'verified',
+  verified_by_id: 'verified_by_id',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PlantScalarFieldEnum = (typeof PlantScalarFieldEnum)[keyof typeof PlantScalarFieldEnum]
+
+
+export const PlantAliasScalarFieldEnum = {
+  id: 'id',
+  plant_id: 'plant_id',
+  alias: 'alias',
+  created_at: 'created_at'
+} as const
+
+export type PlantAliasScalarFieldEnum = (typeof PlantAliasScalarFieldEnum)[keyof typeof PlantAliasScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -97,4 +136,32 @@ export const UserOrderByRelevanceFieldEnum = {
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const PlantOrderByRelevanceFieldEnum = {
+  canonical_name: 'canonical_name',
+  scientific_name: 'scientific_name',
+  description: 'description',
+  suitable_months: 'suitable_months',
+  soil_notes: 'soil_notes',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version'
+} as const
+
+export type PlantOrderByRelevanceFieldEnum = (typeof PlantOrderByRelevanceFieldEnum)[keyof typeof PlantOrderByRelevanceFieldEnum]
+
+
+export const PlantAliasOrderByRelevanceFieldEnum = {
+  alias: 'alias'
+} as const
+
+export type PlantAliasOrderByRelevanceFieldEnum = (typeof PlantAliasOrderByRelevanceFieldEnum)[keyof typeof PlantAliasOrderByRelevanceFieldEnum]
 

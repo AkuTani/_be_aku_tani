@@ -9,7 +9,37 @@
 * 🟢 You can import this file directly.
 */
 
+export const RainTolerance = {
+  NONE: 'NONE',
+  LIGHT: 'LIGHT',
+  MODERATE: 'MODERATE',
+  HEAVY: 'HEAVY'
+} as const
+
+export type RainTolerance = (typeof RainTolerance)[keyof typeof RainTolerance]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const WaterNeed = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH'
+} as const
+
+export type WaterNeed = (typeof WaterNeed)[keyof typeof WaterNeed]
+
+
+export const LightNeed = {
+  FULL_SUN: 'FULL_SUN',
+  PARTIAL_SHADE: 'PARTIAL_SHADE',
+  SHADE: 'SHADE'
+} as const
+
+export type LightNeed = (typeof LightNeed)[keyof typeof LightNeed]
+
+
+export const Source = {
+  AI: 'AI',
+  CURATED: 'CURATED'
+} as const
+
+export type Source = (typeof Source)[keyof typeof Source]
