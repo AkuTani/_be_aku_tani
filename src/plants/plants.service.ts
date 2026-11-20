@@ -1,11 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import {
-  type LightNeed,
-  Prisma,
-  type RainTolerance,
-  type Source,
-  type WaterNeed,
-} from '../generated/prisma/client.js';
+import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreatePlantDto } from './dto/plants.dto.js';
 

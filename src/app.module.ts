@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { UsersModule } from './users/users.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PlantsModule } from './plants/plants.module.js';
+import { BmkgModule } from './bmkg/bmkg.module.js';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { PlantsModule } from './plants/plants.module.js';
     UsersModule,
     PrismaModule,
     PlantsModule,
+    BmkgModule,
   ],
   controllers: [AppController],
   providers: [AppService],
