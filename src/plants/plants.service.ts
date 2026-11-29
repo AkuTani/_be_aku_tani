@@ -1,7 +1,12 @@
-import { Injectable } from '@nestjs/common';
-import { Prisma } from '../generated/prisma/client.js';
+import { Inject, Injectable } from '@nestjs/common';
+import { Prisma, Source } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreatePlantDto } from './dto/plants.dto.js';
+import {
+  PLANT_PROFILE_GENERATOR,
+  type PlantProfileGenerator,
+} from '../ai/plant-profile.generator.js';
+import { AiPlantProfileDto } from './dto/ai-plant-profile.dto.js';
 
 export function normalizePlantName(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -22,7 +27,11 @@ export function uniqueAliases(
 
 @Injectable()
 export class PlantsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Inject(PLANT_PROFILE_GENERATOR)
+    private readonly generator: PlantProfileGenerator,
+  ) {}
 
   async findByName(rawName: string) {
     const alias = normalizePlantName(rawName);
@@ -85,5 +94,51 @@ export class PlantsService {
       }
       throw error;
     }
+  }
+
+  async resolvePlant(rawName: string, extraAliases: string[] = []) {
+    const existing = await this.findByName(rawName);
+    if (existing) {
+      return this.prisma.plant.findUniqueOrThrow({
+        where: { id: existing.id },
+        include: { aliases: true },
+      });
+    }
+
+    const generated = await this.generator.generate(rawName);
+    return this.createPlant(
+      this.toCreatePlantDto(rawName, extraAliases, generated),
+    );
+  }
+
+  private toCreatePlantDto(
+    rawName: string,
+    extraAliases: string[],
+    generated: {
+      profile: AiPlantProfileDto;
+      modelId: string;
+      promptVersion: string;
+    },
+  ): CreatePlantDto {
+    const profile = generated.profile;
+    return {
+      canonical_name: rawName,
+      scientific_name: profile.scientific_name,
+      aliases: [...profile.aliases, ...extraAliases],
+      description: profile.description,
+      temp_min_c: profile.temp_min_c,
+      temp_max_c: profile.temp_max_c,
+      humidity_min_pct: profile.humidity_min_pct,
+      humidity_max_pct: profile.humidity_max_pct,
+      wind_max_kmh: profile.wind_max_kmh,
+      rain_tolerance: profile.rain_tolerance,
+      water_need: profile.water_need,
+      light_need: profile.light_need,
+      suitable_months: profile.suitable_months,
+      soil_notes: profile.soil_notes,
+      source: Source.AI,
+      model_id: generated.modelId,
+      prompt_version: generated.promptVersion,
+    };
   }
 }

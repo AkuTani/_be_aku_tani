@@ -2,6 +2,7 @@ import { Test } from '@nestjs/testing';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { PlantsService } from './plants.service.js';
+import { PLANT_PROFILE_GENERATOR } from '../ai/plant-profile.generator.js';
 
 describe('PlantsService', () => {
   let service: PlantsService;
@@ -15,10 +16,16 @@ describe('PlantsService', () => {
     },
   };
 
+  const generator = { generate: vi.fn() };
+
   beforeEach(async () => {
     vi.clearAllMocks();
     const module = await Test.createTestingModule({
-      providers: [PlantsService, { provide: PrismaService, useValue: prisma }],
+      providers: [
+        PlantsService,
+        { provide: PrismaService, useValue: prisma },
+        { provide: PLANT_PROFILE_GENERATOR, useValue: generator },
+      ],
     }).compile();
 
     service = module.get(PlantsService);

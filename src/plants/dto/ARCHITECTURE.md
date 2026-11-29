@@ -1,0 +1,3 @@
+--> ResolvePlantDto : Apa yang diinput user
+--> AiPlantProfileDto : Apa yang dijawab AI
+--> CreatePlantDto : Apa yang masuk ke Database
