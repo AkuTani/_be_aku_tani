@@ -1,4 +1,4 @@
-import { AiPlantProfileDto } from '../plants/dto/ai-plant-profie.dto.js';
+import { AiPlantProfileDto } from '../plants/dto/ai-plant-profile.dto.js';
 
 export const PLANT_PROFILE_GENERATOR = Symbol('PLANT_PROFILE_GENERATOR');
 

@@ -3,11 +3,16 @@ import { GeneratedPlantProfile } from './plant-profile.generator.js';
 import {
   AI_PLANT_PROFILE_SCHEMA,
   AiPlantProfileDto,
-} from '../plants/dto/ai-plant-profie.dto.js';
-import { BadGatewayException, BadRequestException } from '@nestjs/common';
+} from '../plants/dto/ai-plant-profile.dto.js';
+import {
+  BadGatewayException,
+  BadRequestException,
+  Injectable,
+} from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 
+@Injectable()
 export class GeminiPlantGenerator {
   constructor(private readonly config: ConfigService) {}
 
@@ -30,7 +35,7 @@ export class GeminiPlantGenerator {
         body: JSON.stringify({
           model: modelId,
           store: false,
-          systemInstruction:
+          system_instruction:
             'You are populating a plant profile for an Indonesian agricultural database. Provide only JSON output, in accordance with the schema.',
           input: [
             `Plant name: ${name}`,
@@ -38,7 +43,7 @@ export class GeminiPlantGenerator {
             'Use Indonesian climate, not a temperature climate.',
             'Temperature in Celsius. Humidity in percent. wind_max_kmh in km/h.',
             'rain_tolerance is the maximum amount of rain that is tolerated.',
-            'suitable_months` consists of month numbers (1–12) separated by commas; for example: 11,12,1,2.',
+            'suitable_months consists of month numbers (1–12) separated by commas; for example: 11,12,1,2.',
             'Write description and soil_notes in Indonesian.',
             'Leave scientific_name or soil_notes as an empty string if uncertain.',
           ].join('\n'),

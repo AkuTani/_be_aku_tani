@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class ResolvePlantDto {
   @ApiProperty({ example: 'padi' })
@@ -8,7 +8,7 @@ export class ResolvePlantDto {
   name: string;
 
   @ApiPropertyOptional({ example: 'padi sawah' })
-  @IsString()
+  @IsArray()
   @IsOptional()
   aliases: string[];
 }
