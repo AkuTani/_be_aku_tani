@@ -8,12 +8,21 @@ import {
   BadGatewayException,
   BadRequestException,
   Injectable,
+  Logger,
 } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
+import {
+  PLANT_PROFILE_PROMPT_VERSION,
+  PLANT_PROFILE_SYSTEM,
+  omittedGroundedFields,
+  plantProfileInput,
+} from './plant-profile.prompt.js';
 
 @Injectable()
 export class GeminiPlantGenerator {
+  private readonly logger = new Logger(GeminiPlantGenerator.name);
+
   constructor(private readonly config: ConfigService) {}
 
   async generate(name: string): Promise<GeneratedPlantProfile> {
@@ -21,7 +30,7 @@ export class GeminiPlantGenerator {
     const modelId = this.config.getOrThrow<string>('GEMINI_MODEL');
     const promptVersion = this.config.get<string>(
       'AI_PROMPT_VERSION',
-      'plant-profile-v1',
+      PLANT_PROFILE_PROMPT_VERSION,
     );
 
     const response = await fetch(
@@ -35,36 +44,38 @@ export class GeminiPlantGenerator {
         body: JSON.stringify({
           model: modelId,
           store: false,
-          system_instruction:
-            'You are populating a plant profile for an Indonesian agricultural database. Provide only JSON output, in accordance with the schema.',
-          input: [
-            `Plant name: ${name}`,
-            'Do not change the names of the plants.',
-            'Use Indonesian climate, not a temperature climate.',
-            'Temperature in Celsius. Humidity in percent. wind_max_kmh in km/h.',
-            'rain_tolerance is the maximum amount of rain that is tolerated.',
-            'suitable_months consists of month numbers (1–12) separated by commas; for example: 11,12,1,2.',
-            'Write description and soil_notes in Indonesian.',
-            'Leave scientific_name or soil_notes as an empty string if uncertain.',
-          ].join('\n'),
-          generation_config: { max_output_tokens: 2048 },
+          system_instruction: PLANT_PROFILE_SYSTEM,
+          input: plantProfileInput(name),
+          tools: [{ type: 'google_search' }],
+          generation_config: { max_output_tokens: 4096 },
           response_format: {
             type: 'text',
             mime_type: 'application/json',
             schema: AI_PLANT_PROFILE_SCHEMA,
           },
         }),
-        signal: AbortSignal.timeout(30_000),
+        signal: AbortSignal.timeout(120_000),
       },
     );
 
     if (!response.ok) {
-      throw new BadGatewayException('Failed to generate plant profile');
+      const detail = (await response.text()).slice(0, 300);
+      throw new BadGatewayException(
+        `Failed to generate plant profile: ${detail}`,
+      );
+    }
+
+    const body: unknown = await response.json();
+    if (!geminiSearched(body)) {
+      this.logger.warn('Gemini plant profile was not grounded with search');
+      throw new BadGatewayException(
+        'Gemini did not search before filling the plant profile',
+      );
     }
 
     const dto = plainToInstance(
       AiPlantProfileDto,
-      JSON.parse(extractOutputText(await response.json())),
+      JSON.parse(extractOutputText(body)),
     );
 
     const errors = await validate(dto, {
@@ -74,6 +85,11 @@ export class GeminiPlantGenerator {
 
     if (errors.length > 0) {
       throw new BadRequestException('Plant profile from Gemini is invalid');
+    }
+
+    const omitted = omittedGroundedFields(dto);
+    if (omitted.length > 0) {
+      this.logger.warn(`Gemini omitted ungrounded fields: ${omitted.join(', ')}`);
     }
 
     return { profile: dto, modelId, promptVersion };
@@ -103,4 +119,12 @@ function extractOutputText(body: unknown): string {
   }
 
   return text;
+}
+
+function geminiSearched(body: unknown): boolean {
+  if (!body || typeof body !== 'object') {
+    return false;
+  }
+  const steps = (body as { steps?: Array<{ type?: string }> }).steps ?? [];
+  return steps.some((step) => /search|ground|tool/i.test(step.type ?? ''));
 }

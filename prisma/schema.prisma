@@ -61,15 +61,15 @@ model Plant {
   canonical_name String @db.VarChar(255) @unique
   scientific_name String? @db.VarChar(255)
   description String @db.VarChar(1000)
-  temp_min_c Float @db.Float
-  temp_max_c Float @db.Float
-  humidity_min_pct Int @db.Int
-  humidity_max_pct Int @db.Int
-  wind_max_kmh Float @db.Float
-  rain_tolerance RainTolerance
-  water_need WaterNeed
-  light_need LightNeed
-  suitable_months String @db.VarChar(100)
+  temp_min_c Float? @db.Float
+  temp_max_c Float? @db.Float
+  humidity_min_pct Int? @db.Int
+  humidity_max_pct Int? @db.Int
+  wind_max_kmh Float? @db.Float
+  rain_tolerance RainTolerance?
+  water_need WaterNeed?
+  light_need LightNeed?
+  suitable_months String? @db.VarChar(100)
   soil_notes String? @db.VarChar(1000)
   photo_url String? @db.VarChar(1000)
   source Source

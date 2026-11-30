@@ -29,41 +29,41 @@ export class CreatePlantDto {
   @IsNotEmpty()
   description: string;
 
+  @IsOptional()
   @IsNumber()
-  @IsNotEmpty()
-  temp_min_c: number;
+  temp_min_c?: number;
 
+  @IsOptional()
   @IsNumber()
-  @IsNotEmpty()
-  temp_max_c: number;
+  temp_max_c?: number;
 
+  @IsOptional()
   @IsNumber()
-  @IsNotEmpty()
-  humidity_min_pct: number;
+  humidity_min_pct?: number;
 
+  @IsOptional()
   @IsNumber()
-  @IsNotEmpty()
-  humidity_max_pct: number;
+  humidity_max_pct?: number;
 
+  @IsOptional()
   @IsNumber()
-  @IsNotEmpty()
-  wind_max_kmh: number;
+  wind_max_kmh?: number;
 
+  @IsOptional()
   @IsEnum(RainTolerance)
-  @IsNotEmpty()
-  rain_tolerance: RainTolerance;
+  rain_tolerance?: RainTolerance;
 
+  @IsOptional()
   @IsEnum(WaterNeed)
-  @IsNotEmpty()
-  water_need: WaterNeed;
+  water_need?: WaterNeed;
 
+  @IsOptional()
   @IsEnum(LightNeed)
-  @IsNotEmpty()
-  light_need: LightNeed;
+  light_need?: LightNeed;
 
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  suitable_months: string;
+  suitable_months?: string;
 
   @IsString()
   @IsOptional()

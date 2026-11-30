@@ -89,3 +89,7 @@ Never claim that a test passed if it was not actually executed.
 - Do not silently introduce unrelated changes.
 - Always present the plan before implementation.
 
+## AkuTani
+
+Plant profiles must be grounded in articles before they are saved. The model instructions live in the AI request, not in this file.
+

@@ -310,15 +310,15 @@ export type PlantGroupByOutputType = {
   canonical_name: string
   scientific_name: string | null
   description: string
-  temp_min_c: number
-  temp_max_c: number
-  humidity_min_pct: number
-  humidity_max_pct: number
-  wind_max_kmh: number
-  rain_tolerance: $Enums.RainTolerance
-  water_need: $Enums.WaterNeed
-  light_need: $Enums.LightNeed
-  suitable_months: string
+  temp_min_c: number | null
+  temp_max_c: number | null
+  humidity_min_pct: number | null
+  humidity_max_pct: number | null
+  wind_max_kmh: number | null
+  rain_tolerance: $Enums.RainTolerance | null
+  water_need: $Enums.WaterNeed | null
+  light_need: $Enums.LightNeed | null
+  suitable_months: string | null
   soil_notes: string | null
   photo_url: string | null
   source: $Enums.Source
@@ -358,15 +358,15 @@ export type PlantWhereInput = {
   canonical_name?: Prisma.StringFilter<"Plant"> | string
   scientific_name?: Prisma.StringNullableFilter<"Plant"> | string | null
   description?: Prisma.StringFilter<"Plant"> | string
-  temp_min_c?: Prisma.FloatFilter<"Plant"> | number
-  temp_max_c?: Prisma.FloatFilter<"Plant"> | number
-  humidity_min_pct?: Prisma.IntFilter<"Plant"> | number
-  humidity_max_pct?: Prisma.IntFilter<"Plant"> | number
-  wind_max_kmh?: Prisma.FloatFilter<"Plant"> | number
-  rain_tolerance?: Prisma.EnumRainToleranceFilter<"Plant"> | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFilter<"Plant"> | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFilter<"Plant"> | $Enums.LightNeed
-  suitable_months?: Prisma.StringFilter<"Plant"> | string
+  temp_min_c?: Prisma.FloatNullableFilter<"Plant"> | number | null
+  temp_max_c?: Prisma.FloatNullableFilter<"Plant"> | number | null
+  humidity_min_pct?: Prisma.IntNullableFilter<"Plant"> | number | null
+  humidity_max_pct?: Prisma.IntNullableFilter<"Plant"> | number | null
+  wind_max_kmh?: Prisma.FloatNullableFilter<"Plant"> | number | null
+  rain_tolerance?: Prisma.EnumRainToleranceNullableFilter<"Plant"> | $Enums.RainTolerance | null
+  water_need?: Prisma.EnumWaterNeedNullableFilter<"Plant"> | $Enums.WaterNeed | null
+  light_need?: Prisma.EnumLightNeedNullableFilter<"Plant"> | $Enums.LightNeed | null
+  suitable_months?: Prisma.StringNullableFilter<"Plant"> | string | null
   soil_notes?: Prisma.StringNullableFilter<"Plant"> | string | null
   photo_url?: Prisma.StringNullableFilter<"Plant"> | string | null
   source?: Prisma.EnumSourceFilter<"Plant"> | $Enums.Source
@@ -385,15 +385,15 @@ export type PlantOrderByWithRelationInput = {
   canonical_name?: Prisma.SortOrder
   scientific_name?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
-  temp_min_c?: Prisma.SortOrder
-  temp_max_c?: Prisma.SortOrder
-  humidity_min_pct?: Prisma.SortOrder
-  humidity_max_pct?: Prisma.SortOrder
-  wind_max_kmh?: Prisma.SortOrder
-  rain_tolerance?: Prisma.SortOrder
-  water_need?: Prisma.SortOrder
-  light_need?: Prisma.SortOrder
-  suitable_months?: Prisma.SortOrder
+  temp_min_c?: Prisma.SortOrderInput | Prisma.SortOrder
+  temp_max_c?: Prisma.SortOrderInput | Prisma.SortOrder
+  humidity_min_pct?: Prisma.SortOrderInput | Prisma.SortOrder
+  humidity_max_pct?: Prisma.SortOrderInput | Prisma.SortOrder
+  wind_max_kmh?: Prisma.SortOrderInput | Prisma.SortOrder
+  rain_tolerance?: Prisma.SortOrderInput | Prisma.SortOrder
+  water_need?: Prisma.SortOrderInput | Prisma.SortOrder
+  light_need?: Prisma.SortOrderInput | Prisma.SortOrder
+  suitable_months?: Prisma.SortOrderInput | Prisma.SortOrder
   soil_notes?: Prisma.SortOrderInput | Prisma.SortOrder
   photo_url?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
@@ -416,15 +416,15 @@ export type PlantWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PlantWhereInput | Prisma.PlantWhereInput[]
   scientific_name?: Prisma.StringNullableFilter<"Plant"> | string | null
   description?: Prisma.StringFilter<"Plant"> | string
-  temp_min_c?: Prisma.FloatFilter<"Plant"> | number
-  temp_max_c?: Prisma.FloatFilter<"Plant"> | number
-  humidity_min_pct?: Prisma.IntFilter<"Plant"> | number
-  humidity_max_pct?: Prisma.IntFilter<"Plant"> | number
-  wind_max_kmh?: Prisma.FloatFilter<"Plant"> | number
-  rain_tolerance?: Prisma.EnumRainToleranceFilter<"Plant"> | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFilter<"Plant"> | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFilter<"Plant"> | $Enums.LightNeed
-  suitable_months?: Prisma.StringFilter<"Plant"> | string
+  temp_min_c?: Prisma.FloatNullableFilter<"Plant"> | number | null
+  temp_max_c?: Prisma.FloatNullableFilter<"Plant"> | number | null
+  humidity_min_pct?: Prisma.IntNullableFilter<"Plant"> | number | null
+  humidity_max_pct?: Prisma.IntNullableFilter<"Plant"> | number | null
+  wind_max_kmh?: Prisma.FloatNullableFilter<"Plant"> | number | null
+  rain_tolerance?: Prisma.EnumRainToleranceNullableFilter<"Plant"> | $Enums.RainTolerance | null
+  water_need?: Prisma.EnumWaterNeedNullableFilter<"Plant"> | $Enums.WaterNeed | null
+  light_need?: Prisma.EnumLightNeedNullableFilter<"Plant"> | $Enums.LightNeed | null
+  suitable_months?: Prisma.StringNullableFilter<"Plant"> | string | null
   soil_notes?: Prisma.StringNullableFilter<"Plant"> | string | null
   photo_url?: Prisma.StringNullableFilter<"Plant"> | string | null
   source?: Prisma.EnumSourceFilter<"Plant"> | $Enums.Source
@@ -443,15 +443,15 @@ export type PlantOrderByWithAggregationInput = {
   canonical_name?: Prisma.SortOrder
   scientific_name?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
-  temp_min_c?: Prisma.SortOrder
-  temp_max_c?: Prisma.SortOrder
-  humidity_min_pct?: Prisma.SortOrder
-  humidity_max_pct?: Prisma.SortOrder
-  wind_max_kmh?: Prisma.SortOrder
-  rain_tolerance?: Prisma.SortOrder
-  water_need?: Prisma.SortOrder
-  light_need?: Prisma.SortOrder
-  suitable_months?: Prisma.SortOrder
+  temp_min_c?: Prisma.SortOrderInput | Prisma.SortOrder
+  temp_max_c?: Prisma.SortOrderInput | Prisma.SortOrder
+  humidity_min_pct?: Prisma.SortOrderInput | Prisma.SortOrder
+  humidity_max_pct?: Prisma.SortOrderInput | Prisma.SortOrder
+  wind_max_kmh?: Prisma.SortOrderInput | Prisma.SortOrder
+  rain_tolerance?: Prisma.SortOrderInput | Prisma.SortOrder
+  water_need?: Prisma.SortOrderInput | Prisma.SortOrder
+  light_need?: Prisma.SortOrderInput | Prisma.SortOrder
+  suitable_months?: Prisma.SortOrderInput | Prisma.SortOrder
   soil_notes?: Prisma.SortOrderInput | Prisma.SortOrder
   photo_url?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
@@ -476,15 +476,15 @@ export type PlantScalarWhereWithAggregatesInput = {
   canonical_name?: Prisma.StringWithAggregatesFilter<"Plant"> | string
   scientific_name?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   description?: Prisma.StringWithAggregatesFilter<"Plant"> | string
-  temp_min_c?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
-  temp_max_c?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
-  humidity_min_pct?: Prisma.IntWithAggregatesFilter<"Plant"> | number
-  humidity_max_pct?: Prisma.IntWithAggregatesFilter<"Plant"> | number
-  wind_max_kmh?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
-  rain_tolerance?: Prisma.EnumRainToleranceWithAggregatesFilter<"Plant"> | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedWithAggregatesFilter<"Plant"> | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedWithAggregatesFilter<"Plant"> | $Enums.LightNeed
-  suitable_months?: Prisma.StringWithAggregatesFilter<"Plant"> | string
+  temp_min_c?: Prisma.FloatNullableWithAggregatesFilter<"Plant"> | number | null
+  temp_max_c?: Prisma.FloatNullableWithAggregatesFilter<"Plant"> | number | null
+  humidity_min_pct?: Prisma.IntNullableWithAggregatesFilter<"Plant"> | number | null
+  humidity_max_pct?: Prisma.IntNullableWithAggregatesFilter<"Plant"> | number | null
+  wind_max_kmh?: Prisma.FloatNullableWithAggregatesFilter<"Plant"> | number | null
+  rain_tolerance?: Prisma.EnumRainToleranceNullableWithAggregatesFilter<"Plant"> | $Enums.RainTolerance | null
+  water_need?: Prisma.EnumWaterNeedNullableWithAggregatesFilter<"Plant"> | $Enums.WaterNeed | null
+  light_need?: Prisma.EnumLightNeedNullableWithAggregatesFilter<"Plant"> | $Enums.LightNeed | null
+  suitable_months?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   soil_notes?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   photo_url?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   source?: Prisma.EnumSourceWithAggregatesFilter<"Plant"> | $Enums.Source
@@ -500,15 +500,15 @@ export type PlantCreateInput = {
   canonical_name: string
   scientific_name?: string | null
   description: string
-  temp_min_c: number
-  temp_max_c: number
-  humidity_min_pct: number
-  humidity_max_pct: number
-  wind_max_kmh: number
-  rain_tolerance: $Enums.RainTolerance
-  water_need: $Enums.WaterNeed
-  light_need: $Enums.LightNeed
-  suitable_months: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
   soil_notes?: string | null
   photo_url?: string | null
   source: $Enums.Source
@@ -526,15 +526,15 @@ export type PlantUncheckedCreateInput = {
   canonical_name: string
   scientific_name?: string | null
   description: string
-  temp_min_c: number
-  temp_max_c: number
-  humidity_min_pct: number
-  humidity_max_pct: number
-  wind_max_kmh: number
-  rain_tolerance: $Enums.RainTolerance
-  water_need: $Enums.WaterNeed
-  light_need: $Enums.LightNeed
-  suitable_months: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
   soil_notes?: string | null
   photo_url?: string | null
   source: $Enums.Source
@@ -551,15 +551,15 @@ export type PlantUpdateInput = {
   canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
   scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  temp_min_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  temp_max_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  humidity_min_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  humidity_max_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  wind_max_kmh?: Prisma.FloatFieldUpdateOperationsInput | number
-  rain_tolerance?: Prisma.EnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
-  suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
@@ -577,15 +577,15 @@ export type PlantUncheckedUpdateInput = {
   canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
   scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  temp_min_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  temp_max_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  humidity_min_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  humidity_max_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  wind_max_kmh?: Prisma.FloatFieldUpdateOperationsInput | number
-  rain_tolerance?: Prisma.EnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
-  suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
@@ -603,15 +603,15 @@ export type PlantCreateManyInput = {
   canonical_name: string
   scientific_name?: string | null
   description: string
-  temp_min_c: number
-  temp_max_c: number
-  humidity_min_pct: number
-  humidity_max_pct: number
-  wind_max_kmh: number
-  rain_tolerance: $Enums.RainTolerance
-  water_need: $Enums.WaterNeed
-  light_need: $Enums.LightNeed
-  suitable_months: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
   soil_notes?: string | null
   photo_url?: string | null
   source: $Enums.Source
@@ -627,15 +627,15 @@ export type PlantUpdateManyMutationInput = {
   canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
   scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  temp_min_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  temp_max_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  humidity_min_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  humidity_max_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  wind_max_kmh?: Prisma.FloatFieldUpdateOperationsInput | number
-  rain_tolerance?: Prisma.EnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
-  suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
@@ -651,15 +651,15 @@ export type PlantUncheckedUpdateManyInput = {
   canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
   scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  temp_min_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  temp_max_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  humidity_min_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  humidity_max_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  wind_max_kmh?: Prisma.FloatFieldUpdateOperationsInput | number
-  rain_tolerance?: Prisma.EnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
-  suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
@@ -829,32 +829,12 @@ export type PlantUncheckedUpdateManyWithoutVerified_byNestedInput = {
   deleteMany?: Prisma.PlantScalarWhereInput | Prisma.PlantScalarWhereInput[]
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
-}
-
-export type EnumRainToleranceFieldUpdateOperationsInput = {
-  set?: $Enums.RainTolerance
-}
-
-export type EnumWaterNeedFieldUpdateOperationsInput = {
-  set?: $Enums.WaterNeed
-}
-
-export type EnumLightNeedFieldUpdateOperationsInput = {
-  set?: $Enums.LightNeed
-}
-
-export type EnumSourceFieldUpdateOperationsInput = {
-  set?: $Enums.Source
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -863,6 +843,26 @@ export type NullableIntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type NullableEnumRainToleranceFieldUpdateOperationsInput = {
+  set?: $Enums.RainTolerance | null
+}
+
+export type NullableEnumWaterNeedFieldUpdateOperationsInput = {
+  set?: $Enums.WaterNeed | null
+}
+
+export type NullableEnumLightNeedFieldUpdateOperationsInput = {
+  set?: $Enums.LightNeed | null
+}
+
+export type EnumSourceFieldUpdateOperationsInput = {
+  set?: $Enums.Source
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type PlantCreateNestedOneWithoutAliasesInput = {
@@ -883,15 +883,15 @@ export type PlantCreateWithoutVerified_byInput = {
   canonical_name: string
   scientific_name?: string | null
   description: string
-  temp_min_c: number
-  temp_max_c: number
-  humidity_min_pct: number
-  humidity_max_pct: number
-  wind_max_kmh: number
-  rain_tolerance: $Enums.RainTolerance
-  water_need: $Enums.WaterNeed
-  light_need: $Enums.LightNeed
-  suitable_months: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
   soil_notes?: string | null
   photo_url?: string | null
   source: $Enums.Source
@@ -908,15 +908,15 @@ export type PlantUncheckedCreateWithoutVerified_byInput = {
   canonical_name: string
   scientific_name?: string | null
   description: string
-  temp_min_c: number
-  temp_max_c: number
-  humidity_min_pct: number
-  humidity_max_pct: number
-  wind_max_kmh: number
-  rain_tolerance: $Enums.RainTolerance
-  water_need: $Enums.WaterNeed
-  light_need: $Enums.LightNeed
-  suitable_months: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
   soil_notes?: string | null
   photo_url?: string | null
   source: $Enums.Source
@@ -962,15 +962,15 @@ export type PlantScalarWhereInput = {
   canonical_name?: Prisma.StringFilter<"Plant"> | string
   scientific_name?: Prisma.StringNullableFilter<"Plant"> | string | null
   description?: Prisma.StringFilter<"Plant"> | string
-  temp_min_c?: Prisma.FloatFilter<"Plant"> | number
-  temp_max_c?: Prisma.FloatFilter<"Plant"> | number
-  humidity_min_pct?: Prisma.IntFilter<"Plant"> | number
-  humidity_max_pct?: Prisma.IntFilter<"Plant"> | number
-  wind_max_kmh?: Prisma.FloatFilter<"Plant"> | number
-  rain_tolerance?: Prisma.EnumRainToleranceFilter<"Plant"> | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFilter<"Plant"> | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFilter<"Plant"> | $Enums.LightNeed
-  suitable_months?: Prisma.StringFilter<"Plant"> | string
+  temp_min_c?: Prisma.FloatNullableFilter<"Plant"> | number | null
+  temp_max_c?: Prisma.FloatNullableFilter<"Plant"> | number | null
+  humidity_min_pct?: Prisma.IntNullableFilter<"Plant"> | number | null
+  humidity_max_pct?: Prisma.IntNullableFilter<"Plant"> | number | null
+  wind_max_kmh?: Prisma.FloatNullableFilter<"Plant"> | number | null
+  rain_tolerance?: Prisma.EnumRainToleranceNullableFilter<"Plant"> | $Enums.RainTolerance | null
+  water_need?: Prisma.EnumWaterNeedNullableFilter<"Plant"> | $Enums.WaterNeed | null
+  light_need?: Prisma.EnumLightNeedNullableFilter<"Plant"> | $Enums.LightNeed | null
+  suitable_months?: Prisma.StringNullableFilter<"Plant"> | string | null
   soil_notes?: Prisma.StringNullableFilter<"Plant"> | string | null
   photo_url?: Prisma.StringNullableFilter<"Plant"> | string | null
   source?: Prisma.EnumSourceFilter<"Plant"> | $Enums.Source
@@ -986,15 +986,15 @@ export type PlantCreateWithoutAliasesInput = {
   canonical_name: string
   scientific_name?: string | null
   description: string
-  temp_min_c: number
-  temp_max_c: number
-  humidity_min_pct: number
-  humidity_max_pct: number
-  wind_max_kmh: number
-  rain_tolerance: $Enums.RainTolerance
-  water_need: $Enums.WaterNeed
-  light_need: $Enums.LightNeed
-  suitable_months: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
   soil_notes?: string | null
   photo_url?: string | null
   source: $Enums.Source
@@ -1011,15 +1011,15 @@ export type PlantUncheckedCreateWithoutAliasesInput = {
   canonical_name: string
   scientific_name?: string | null
   description: string
-  temp_min_c: number
-  temp_max_c: number
-  humidity_min_pct: number
-  humidity_max_pct: number
-  wind_max_kmh: number
-  rain_tolerance: $Enums.RainTolerance
-  water_need: $Enums.WaterNeed
-  light_need: $Enums.LightNeed
-  suitable_months: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
   soil_notes?: string | null
   photo_url?: string | null
   source: $Enums.Source
@@ -1051,15 +1051,15 @@ export type PlantUpdateWithoutAliasesInput = {
   canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
   scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  temp_min_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  temp_max_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  humidity_min_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  humidity_max_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  wind_max_kmh?: Prisma.FloatFieldUpdateOperationsInput | number
-  rain_tolerance?: Prisma.EnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
-  suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
@@ -1076,15 +1076,15 @@ export type PlantUncheckedUpdateWithoutAliasesInput = {
   canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
   scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  temp_min_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  temp_max_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  humidity_min_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  humidity_max_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  wind_max_kmh?: Prisma.FloatFieldUpdateOperationsInput | number
-  rain_tolerance?: Prisma.EnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
-  suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
@@ -1101,15 +1101,15 @@ export type PlantCreateManyVerified_byInput = {
   canonical_name: string
   scientific_name?: string | null
   description: string
-  temp_min_c: number
-  temp_max_c: number
-  humidity_min_pct: number
-  humidity_max_pct: number
-  wind_max_kmh: number
-  rain_tolerance: $Enums.RainTolerance
-  water_need: $Enums.WaterNeed
-  light_need: $Enums.LightNeed
-  suitable_months: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
   soil_notes?: string | null
   photo_url?: string | null
   source: $Enums.Source
@@ -1124,15 +1124,15 @@ export type PlantUpdateWithoutVerified_byInput = {
   canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
   scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  temp_min_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  temp_max_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  humidity_min_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  humidity_max_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  wind_max_kmh?: Prisma.FloatFieldUpdateOperationsInput | number
-  rain_tolerance?: Prisma.EnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
-  suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
@@ -1149,15 +1149,15 @@ export type PlantUncheckedUpdateWithoutVerified_byInput = {
   canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
   scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  temp_min_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  temp_max_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  humidity_min_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  humidity_max_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  wind_max_kmh?: Prisma.FloatFieldUpdateOperationsInput | number
-  rain_tolerance?: Prisma.EnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
-  suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
@@ -1174,15 +1174,15 @@ export type PlantUncheckedUpdateManyWithoutVerified_byInput = {
   canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
   scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  temp_min_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  temp_max_c?: Prisma.FloatFieldUpdateOperationsInput | number
-  humidity_min_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  humidity_max_pct?: Prisma.IntFieldUpdateOperationsInput | number
-  wind_max_kmh?: Prisma.FloatFieldUpdateOperationsInput | number
-  rain_tolerance?: Prisma.EnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance
-  water_need?: Prisma.EnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed
-  light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
-  suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
@@ -1297,15 +1297,15 @@ export type $PlantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     canonical_name: string
     scientific_name: string | null
     description: string
-    temp_min_c: number
-    temp_max_c: number
-    humidity_min_pct: number
-    humidity_max_pct: number
-    wind_max_kmh: number
-    rain_tolerance: $Enums.RainTolerance
-    water_need: $Enums.WaterNeed
-    light_need: $Enums.LightNeed
-    suitable_months: string
+    temp_min_c: number | null
+    temp_max_c: number | null
+    humidity_min_pct: number | null
+    humidity_max_pct: number | null
+    wind_max_kmh: number | null
+    rain_tolerance: $Enums.RainTolerance | null
+    water_need: $Enums.WaterNeed | null
+    light_need: $Enums.LightNeed | null
+    suitable_months: string | null
     soil_notes: string | null
     photo_url: string | null
     source: $Enums.Source

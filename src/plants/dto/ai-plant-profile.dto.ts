@@ -26,10 +26,15 @@ import {
 class PlantRangesConstraint implements ValidatorConstraintInterface {
   validate(_value: unknown, args: ValidationArguments): boolean {
     const dto = args.object as AiPlantProfileDto;
-    return (
-      dto.temp_min_c < dto.temp_max_c &&
-      dto.humidity_min_pct <= dto.humidity_max_pct
-    );
+    const temperatureOk =
+      dto.temp_min_c == null ||
+      dto.temp_max_c == null ||
+      dto.temp_min_c < dto.temp_max_c;
+    const humidityOk =
+      dto.humidity_min_pct == null ||
+      dto.humidity_max_pct == null ||
+      dto.humidity_min_pct <= dto.humidity_max_pct;
+    return temperatureOk && humidityOk;
   }
 
   defaultMessage(): string {
@@ -60,39 +65,47 @@ export class AiPlantProfileDto {
   @MaxLength(1000)
   description: string;
 
+  @IsOptional()
   @IsNumber()
-  temp_min_c: number;
+  temp_min_c?: number;
 
+  @IsOptional()
   @IsNumber()
   @Validate(PlantRangesConstraint)
-  temp_max_c: number;
+  temp_max_c?: number;
 
+  @IsOptional()
   @IsInt()
   @Min(0)
   @Max(100)
-  humidity_min_pct: number;
+  humidity_min_pct?: number;
 
+  @IsOptional()
   @IsInt()
   @Min(0)
   @Max(100)
-  humidity_max_pct: number;
+  humidity_max_pct?: number;
 
+  @IsOptional()
   @IsNumber()
   @Min(0)
-  wind_max_kmh: number;
+  wind_max_kmh?: number;
 
+  @IsOptional()
   @IsEnum(RainTolerance)
-  rain_tolerance: RainTolerance;
+  rain_tolerance?: RainTolerance;
 
+  @IsOptional()
   @IsEnum(WaterNeed)
-  water_need: WaterNeed;
+  water_need?: WaterNeed;
 
+  @IsOptional()
   @IsEnum(LightNeed)
-  light_need: LightNeed;
+  light_need?: LightNeed;
 
   @Transform(({ value }) => {
-    if (typeof value !== 'string') {
-      return value;
+    if (typeof value !== 'string' || value.trim().length === 0) {
+      return undefined;
     }
     return value
       .split(',')
@@ -100,9 +113,10 @@ export class AiPlantProfileDto {
       .filter((part) => part.length > 0)
       .join(',');
   })
+  @IsOptional()
   @IsString()
   @Matches(/^(?:[1-9]|1[0-2])(?:,(?:[1-9]|1[0-2]))*$/)
-  suitable_months: string;
+  suitable_months?: string;
 
   @Transform(emptyToUndefined)
   @IsString()
@@ -136,19 +150,5 @@ export const AI_PLANT_PROFILE_SCHEMA = {
     suitable_months: { type: 'string' },
     soil_notes: { type: 'string' },
   },
-  required: [
-    'scientific_name',
-    'aliases',
-    'description',
-    'temp_min_c',
-    'temp_max_c',
-    'humidity_min_pct',
-    'humidity_max_pct',
-    'wind_max_kmh',
-    'rain_tolerance',
-    'water_need',
-    'light_need',
-    'suitable_months',
-    'soil_notes',
-  ],
+  required: ['aliases', 'description'],
 } as const;

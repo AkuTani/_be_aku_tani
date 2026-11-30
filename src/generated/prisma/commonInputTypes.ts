@@ -137,36 +137,47 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
-export type FloatFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  in?: number[]
-  notIn?: number[]
+export type FloatNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | null
+  notIn?: number[] | null
   lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedFloatFilter<$PrismaModel> | number
+  not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
 }
 
-export type EnumRainToleranceFilter<$PrismaModel = never> = {
-  equals?: $Enums.RainTolerance | Prisma.EnumRainToleranceFieldRefInput<$PrismaModel>
-  in?: $Enums.RainTolerance[]
-  notIn?: $Enums.RainTolerance[]
-  not?: Prisma.NestedEnumRainToleranceFilter<$PrismaModel> | $Enums.RainTolerance
+export type IntNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | null
+  notIn?: number[] | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
 }
 
-export type EnumWaterNeedFilter<$PrismaModel = never> = {
-  equals?: $Enums.WaterNeed | Prisma.EnumWaterNeedFieldRefInput<$PrismaModel>
-  in?: $Enums.WaterNeed[]
-  notIn?: $Enums.WaterNeed[]
-  not?: Prisma.NestedEnumWaterNeedFilter<$PrismaModel> | $Enums.WaterNeed
+export type EnumRainToleranceNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.RainTolerance | Prisma.EnumRainToleranceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RainTolerance[] | null
+  notIn?: $Enums.RainTolerance[] | null
+  not?: Prisma.NestedEnumRainToleranceNullableFilter<$PrismaModel> | $Enums.RainTolerance | null
 }
 
-export type EnumLightNeedFilter<$PrismaModel = never> = {
-  equals?: $Enums.LightNeed | Prisma.EnumLightNeedFieldRefInput<$PrismaModel>
-  in?: $Enums.LightNeed[]
-  notIn?: $Enums.LightNeed[]
-  not?: Prisma.NestedEnumLightNeedFilter<$PrismaModel> | $Enums.LightNeed
+export type EnumWaterNeedNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.WaterNeed | Prisma.EnumWaterNeedFieldRefInput<$PrismaModel> | null
+  in?: $Enums.WaterNeed[] | null
+  notIn?: $Enums.WaterNeed[] | null
+  not?: Prisma.NestedEnumWaterNeedNullableFilter<$PrismaModel> | $Enums.WaterNeed | null
+}
+
+export type EnumLightNeedNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.LightNeed | Prisma.EnumLightNeedFieldRefInput<$PrismaModel> | null
+  in?: $Enums.LightNeed[] | null
+  notIn?: $Enums.LightNeed[] | null
+  not?: Prisma.NestedEnumLightNeedNullableFilter<$PrismaModel> | $Enums.LightNeed | null
 }
 
 export type EnumSourceFilter<$PrismaModel = never> = {
@@ -181,7 +192,23 @@ export type BoolFilter<$PrismaModel = never> = {
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
 }
 
-export type IntNullableFilter<$PrismaModel = never> = {
+export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | null
+  notIn?: number[] | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
+export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | null
   notIn?: number[] | null
@@ -189,53 +216,42 @@ export type IntNullableFilter<$PrismaModel = never> = {
   lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
   gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
   gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
+  not?: Prisma.NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
-export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  in?: number[]
-  notIn?: number[]
-  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedFloatWithAggregatesFilter<$PrismaModel> | number
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
-  _sum?: Prisma.NestedFloatFilter<$PrismaModel>
-  _min?: Prisma.NestedFloatFilter<$PrismaModel>
-  _max?: Prisma.NestedFloatFilter<$PrismaModel>
+export type EnumRainToleranceNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RainTolerance | Prisma.EnumRainToleranceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RainTolerance[] | null
+  notIn?: $Enums.RainTolerance[] | null
+  not?: Prisma.NestedEnumRainToleranceNullableWithAggregatesFilter<$PrismaModel> | $Enums.RainTolerance | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRainToleranceNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRainToleranceNullableFilter<$PrismaModel>
 }
 
-export type EnumRainToleranceWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.RainTolerance | Prisma.EnumRainToleranceFieldRefInput<$PrismaModel>
-  in?: $Enums.RainTolerance[]
-  notIn?: $Enums.RainTolerance[]
-  not?: Prisma.NestedEnumRainToleranceWithAggregatesFilter<$PrismaModel> | $Enums.RainTolerance
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumRainToleranceFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumRainToleranceFilter<$PrismaModel>
+export type EnumWaterNeedNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WaterNeed | Prisma.EnumWaterNeedFieldRefInput<$PrismaModel> | null
+  in?: $Enums.WaterNeed[] | null
+  notIn?: $Enums.WaterNeed[] | null
+  not?: Prisma.NestedEnumWaterNeedNullableWithAggregatesFilter<$PrismaModel> | $Enums.WaterNeed | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWaterNeedNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWaterNeedNullableFilter<$PrismaModel>
 }
 
-export type EnumWaterNeedWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.WaterNeed | Prisma.EnumWaterNeedFieldRefInput<$PrismaModel>
-  in?: $Enums.WaterNeed[]
-  notIn?: $Enums.WaterNeed[]
-  not?: Prisma.NestedEnumWaterNeedWithAggregatesFilter<$PrismaModel> | $Enums.WaterNeed
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumWaterNeedFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumWaterNeedFilter<$PrismaModel>
-}
-
-export type EnumLightNeedWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.LightNeed | Prisma.EnumLightNeedFieldRefInput<$PrismaModel>
-  in?: $Enums.LightNeed[]
-  notIn?: $Enums.LightNeed[]
-  not?: Prisma.NestedEnumLightNeedWithAggregatesFilter<$PrismaModel> | $Enums.LightNeed
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumLightNeedFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumLightNeedFilter<$PrismaModel>
+export type EnumLightNeedNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LightNeed | Prisma.EnumLightNeedFieldRefInput<$PrismaModel> | null
+  in?: $Enums.LightNeed[] | null
+  notIn?: $Enums.LightNeed[] | null
+  not?: Prisma.NestedEnumLightNeedNullableWithAggregatesFilter<$PrismaModel> | $Enums.LightNeed | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLightNeedNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLightNeedNullableFilter<$PrismaModel>
 }
 
 export type EnumSourceWithAggregatesFilter<$PrismaModel = never> = {
@@ -254,22 +270,6 @@ export type BoolWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedBoolFilter<$PrismaModel>
   _max?: Prisma.NestedBoolFilter<$PrismaModel>
-}
-
-export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
-  in?: number[] | null
-  notIn?: number[] | null
-  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-  _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
 export type NestedIntFilter<$PrismaModel = never> = {
@@ -412,25 +412,36 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
-export type NestedEnumRainToleranceFilter<$PrismaModel = never> = {
-  equals?: $Enums.RainTolerance | Prisma.EnumRainToleranceFieldRefInput<$PrismaModel>
-  in?: $Enums.RainTolerance[]
-  notIn?: $Enums.RainTolerance[]
-  not?: Prisma.NestedEnumRainToleranceFilter<$PrismaModel> | $Enums.RainTolerance
+export type NestedFloatNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | null
+  notIn?: number[] | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
 }
 
-export type NestedEnumWaterNeedFilter<$PrismaModel = never> = {
-  equals?: $Enums.WaterNeed | Prisma.EnumWaterNeedFieldRefInput<$PrismaModel>
-  in?: $Enums.WaterNeed[]
-  notIn?: $Enums.WaterNeed[]
-  not?: Prisma.NestedEnumWaterNeedFilter<$PrismaModel> | $Enums.WaterNeed
+export type NestedEnumRainToleranceNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.RainTolerance | Prisma.EnumRainToleranceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RainTolerance[] | null
+  notIn?: $Enums.RainTolerance[] | null
+  not?: Prisma.NestedEnumRainToleranceNullableFilter<$PrismaModel> | $Enums.RainTolerance | null
 }
 
-export type NestedEnumLightNeedFilter<$PrismaModel = never> = {
-  equals?: $Enums.LightNeed | Prisma.EnumLightNeedFieldRefInput<$PrismaModel>
-  in?: $Enums.LightNeed[]
-  notIn?: $Enums.LightNeed[]
-  not?: Prisma.NestedEnumLightNeedFilter<$PrismaModel> | $Enums.LightNeed
+export type NestedEnumWaterNeedNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.WaterNeed | Prisma.EnumWaterNeedFieldRefInput<$PrismaModel> | null
+  in?: $Enums.WaterNeed[] | null
+  notIn?: $Enums.WaterNeed[] | null
+  not?: Prisma.NestedEnumWaterNeedNullableFilter<$PrismaModel> | $Enums.WaterNeed | null
+}
+
+export type NestedEnumLightNeedNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.LightNeed | Prisma.EnumLightNeedFieldRefInput<$PrismaModel> | null
+  in?: $Enums.LightNeed[] | null
+  notIn?: $Enums.LightNeed[] | null
+  not?: Prisma.NestedEnumLightNeedNullableFilter<$PrismaModel> | $Enums.LightNeed | null
 }
 
 export type NestedEnumSourceFilter<$PrismaModel = never> = {
@@ -445,68 +456,20 @@ export type NestedBoolFilter<$PrismaModel = never> = {
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
 }
 
-export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  in?: number[]
-  notIn?: number[]
+export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | null
+  notIn?: number[] | null
   lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedFloatWithAggregatesFilter<$PrismaModel> | number
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
-  _sum?: Prisma.NestedFloatFilter<$PrismaModel>
-  _min?: Prisma.NestedFloatFilter<$PrismaModel>
-  _max?: Prisma.NestedFloatFilter<$PrismaModel>
-}
-
-export type NestedEnumRainToleranceWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.RainTolerance | Prisma.EnumRainToleranceFieldRefInput<$PrismaModel>
-  in?: $Enums.RainTolerance[]
-  notIn?: $Enums.RainTolerance[]
-  not?: Prisma.NestedEnumRainToleranceWithAggregatesFilter<$PrismaModel> | $Enums.RainTolerance
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumRainToleranceFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumRainToleranceFilter<$PrismaModel>
-}
-
-export type NestedEnumWaterNeedWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.WaterNeed | Prisma.EnumWaterNeedFieldRefInput<$PrismaModel>
-  in?: $Enums.WaterNeed[]
-  notIn?: $Enums.WaterNeed[]
-  not?: Prisma.NestedEnumWaterNeedWithAggregatesFilter<$PrismaModel> | $Enums.WaterNeed
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumWaterNeedFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumWaterNeedFilter<$PrismaModel>
-}
-
-export type NestedEnumLightNeedWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.LightNeed | Prisma.EnumLightNeedFieldRefInput<$PrismaModel>
-  in?: $Enums.LightNeed[]
-  notIn?: $Enums.LightNeed[]
-  not?: Prisma.NestedEnumLightNeedWithAggregatesFilter<$PrismaModel> | $Enums.LightNeed
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumLightNeedFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumLightNeedFilter<$PrismaModel>
-}
-
-export type NestedEnumSourceWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.Source | Prisma.EnumSourceFieldRefInput<$PrismaModel>
-  in?: $Enums.Source[]
-  notIn?: $Enums.Source[]
-  not?: Prisma.NestedEnumSourceWithAggregatesFilter<$PrismaModel> | $Enums.Source
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumSourceFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumSourceFilter<$PrismaModel>
-}
-
-export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedBoolFilter<$PrismaModel>
-  _max?: Prisma.NestedBoolFilter<$PrismaModel>
+  not?: Prisma.NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
 }
 
 export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -525,15 +488,52 @@ export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
-export type NestedFloatNullableFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
-  in?: number[] | null
-  notIn?: number[] | null
-  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+export type NestedEnumRainToleranceNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RainTolerance | Prisma.EnumRainToleranceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RainTolerance[] | null
+  notIn?: $Enums.RainTolerance[] | null
+  not?: Prisma.NestedEnumRainToleranceNullableWithAggregatesFilter<$PrismaModel> | $Enums.RainTolerance | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRainToleranceNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRainToleranceNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumWaterNeedNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WaterNeed | Prisma.EnumWaterNeedFieldRefInput<$PrismaModel> | null
+  in?: $Enums.WaterNeed[] | null
+  notIn?: $Enums.WaterNeed[] | null
+  not?: Prisma.NestedEnumWaterNeedNullableWithAggregatesFilter<$PrismaModel> | $Enums.WaterNeed | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWaterNeedNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWaterNeedNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumLightNeedNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LightNeed | Prisma.EnumLightNeedFieldRefInput<$PrismaModel> | null
+  in?: $Enums.LightNeed[] | null
+  notIn?: $Enums.LightNeed[] | null
+  not?: Prisma.NestedEnumLightNeedNullableWithAggregatesFilter<$PrismaModel> | $Enums.LightNeed | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLightNeedNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLightNeedNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Source | Prisma.EnumSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.Source[]
+  notIn?: $Enums.Source[]
+  not?: Prisma.NestedEnumSourceWithAggregatesFilter<$PrismaModel> | $Enums.Source
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSourceFilter<$PrismaModel>
+}
+
+export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
 
