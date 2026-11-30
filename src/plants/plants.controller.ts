@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../users/jwt-auth.guard.js';
 import { PlantsService } from './plants.service.js';
@@ -15,5 +15,11 @@ export class PlantsController {
   @ApiOperation({ summary: 'Find a plant or fill it with AI' })
   resolve(@Body() dto: ResolvePlantDto) {
     return this.plantsService.resolvePlant(dto.name, dto.aliases ?? []);
+  }
+
+  @Get()
+  @ApiOperation({ summary: 'Get all plants' })
+  findAll() {
+    return this.plantsService.findAll();
   }
 }

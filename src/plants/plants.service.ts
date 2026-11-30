@@ -168,4 +168,11 @@ export class PlantsService {
       prompt_version: generated.promptVersion,
     };
   }
+
+  findAll() {
+    return this.prisma.plant.findMany({
+      orderBy: { canonical_name: 'asc' },
+      include: { aliases: true },
+    });
+  }
 }
