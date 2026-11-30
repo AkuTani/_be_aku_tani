@@ -3,6 +3,7 @@ import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { PlantsService } from './plants.service.js';
 import { PLANT_PROFILE_GENERATOR } from '../ai/plant-profile.generator.js';
+import { PlantPhotoFinder } from './plant-photo.finder.js';
 
 describe('PlantsService', () => {
   let service: PlantsService;
@@ -25,6 +26,7 @@ describe('PlantsService', () => {
         PlantsService,
         { provide: PrismaService, useValue: prisma },
         { provide: PLANT_PROFILE_GENERATOR, useValue: generator },
+        { provide: PlantPhotoFinder, useValue: { find: vi.fn() } },
       ],
     }).compile();
 

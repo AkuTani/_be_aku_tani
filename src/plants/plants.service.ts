@@ -7,6 +7,7 @@ import {
   type PlantProfileGenerator,
 } from '../ai/plant-profile.generator.js';
 import { AiPlantProfileDto } from './dto/ai-plant-profile.dto.js';
+import { PlantPhotoFinder } from './plant-photo.finder.js';
 
 export function normalizePlantName(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -29,8 +30,11 @@ export function uniqueAliases(
 export class PlantsService {
   constructor(
     private readonly prisma: PrismaService,
+
     @Inject(PLANT_PROFILE_GENERATOR)
     private readonly generator: PlantProfileGenerator,
+
+    private readonly photos: PlantPhotoFinder,
   ) {}
 
   async findByName(rawName: string) {
@@ -70,6 +74,7 @@ export class PlantsService {
           light_need: dto.light_need,
           suitable_months: dto.suitable_months,
           soil_notes: dto.soil_notes,
+          photo_url: dto.photo_url,
           source: dto.source,
           model_id: dto.model_id,
           prompt_version: dto.prompt_version,
@@ -99,16 +104,38 @@ export class PlantsService {
   async resolvePlant(rawName: string, extraAliases: string[] = []) {
     const existing = await this.findByName(rawName);
     if (existing) {
-      return this.prisma.plant.findUniqueOrThrow({
-        where: { id: existing.id },
-        include: { aliases: true },
-      });
+      return this.withPhoto(existing.id);
     }
 
     const generated = await this.generator.generate(rawName);
-    return this.createPlant(
+    const created = await this.createPlant(
       this.toCreatePlantDto(rawName, extraAliases, generated),
     );
+    return this.withPhoto(created.id);
+  }
+
+  private async withPhoto(id: number) {
+    const plant = await this.prisma.plant.findUniqueOrThrow({
+      where: { id },
+      include: { aliases: true },
+    });
+    if (plant.photo_url) {
+      return plant;
+    }
+
+    const photoUrl = await this.photos.find(
+      plant.scientific_name,
+      plant.canonical_name,
+    );
+    if (!photoUrl) {
+      return plant;
+    }
+
+    return this.prisma.plant.update({
+      where: { id },
+      data: { photo_url: photoUrl },
+      include: { aliases: true },
+    });
   }
 
   private toCreatePlantDto(

@@ -105,6 +105,7 @@ export const PlantScalarFieldEnum = {
   light_need: 'light_need',
   suitable_months: 'suitable_months',
   soil_notes: 'soil_notes',
+  photo_url: 'photo_url',
   source: 'source',
   verified: 'verified',
   verified_by_id: 'verified_by_id',
@@ -164,6 +165,7 @@ export const PlantOrderByRelevanceFieldEnum = {
   description: 'description',
   suitable_months: 'suitable_months',
   soil_notes: 'soil_notes',
+  photo_url: 'photo_url',
   model_id: 'model_id',
   prompt_version: 'prompt_version'
 } as const

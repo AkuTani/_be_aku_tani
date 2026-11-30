@@ -61,6 +61,7 @@ export type PlantMinAggregateOutputType = {
   light_need: $Enums.LightNeed | null
   suitable_months: string | null
   soil_notes: string | null
+  photo_url: string | null
   source: $Enums.Source | null
   verified: boolean | null
   verified_by_id: number | null
@@ -85,6 +86,7 @@ export type PlantMaxAggregateOutputType = {
   light_need: $Enums.LightNeed | null
   suitable_months: string | null
   soil_notes: string | null
+  photo_url: string | null
   source: $Enums.Source | null
   verified: boolean | null
   verified_by_id: number | null
@@ -109,6 +111,7 @@ export type PlantCountAggregateOutputType = {
   light_need: number
   suitable_months: number
   soil_notes: number
+  photo_url: number
   source: number
   verified: number
   verified_by_id: number
@@ -155,6 +158,7 @@ export type PlantMinAggregateInputType = {
   light_need?: true
   suitable_months?: true
   soil_notes?: true
+  photo_url?: true
   source?: true
   verified?: true
   verified_by_id?: true
@@ -179,6 +183,7 @@ export type PlantMaxAggregateInputType = {
   light_need?: true
   suitable_months?: true
   soil_notes?: true
+  photo_url?: true
   source?: true
   verified?: true
   verified_by_id?: true
@@ -203,6 +208,7 @@ export type PlantCountAggregateInputType = {
   light_need?: true
   suitable_months?: true
   soil_notes?: true
+  photo_url?: true
   source?: true
   verified?: true
   verified_by_id?: true
@@ -314,6 +320,7 @@ export type PlantGroupByOutputType = {
   light_need: $Enums.LightNeed
   suitable_months: string
   soil_notes: string | null
+  photo_url: string | null
   source: $Enums.Source
   verified: boolean
   verified_by_id: number | null
@@ -361,6 +368,7 @@ export type PlantWhereInput = {
   light_need?: Prisma.EnumLightNeedFilter<"Plant"> | $Enums.LightNeed
   suitable_months?: Prisma.StringFilter<"Plant"> | string
   soil_notes?: Prisma.StringNullableFilter<"Plant"> | string | null
+  photo_url?: Prisma.StringNullableFilter<"Plant"> | string | null
   source?: Prisma.EnumSourceFilter<"Plant"> | $Enums.Source
   verified?: Prisma.BoolFilter<"Plant"> | boolean
   verified_by_id?: Prisma.IntNullableFilter<"Plant"> | number | null
@@ -387,6 +395,7 @@ export type PlantOrderByWithRelationInput = {
   light_need?: Prisma.SortOrder
   suitable_months?: Prisma.SortOrder
   soil_notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  photo_url?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
   verified?: Prisma.SortOrder
   verified_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -417,6 +426,7 @@ export type PlantWhereUniqueInput = Prisma.AtLeast<{
   light_need?: Prisma.EnumLightNeedFilter<"Plant"> | $Enums.LightNeed
   suitable_months?: Prisma.StringFilter<"Plant"> | string
   soil_notes?: Prisma.StringNullableFilter<"Plant"> | string | null
+  photo_url?: Prisma.StringNullableFilter<"Plant"> | string | null
   source?: Prisma.EnumSourceFilter<"Plant"> | $Enums.Source
   verified?: Prisma.BoolFilter<"Plant"> | boolean
   verified_by_id?: Prisma.IntNullableFilter<"Plant"> | number | null
@@ -443,6 +453,7 @@ export type PlantOrderByWithAggregationInput = {
   light_need?: Prisma.SortOrder
   suitable_months?: Prisma.SortOrder
   soil_notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  photo_url?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
   verified?: Prisma.SortOrder
   verified_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -475,6 +486,7 @@ export type PlantScalarWhereWithAggregatesInput = {
   light_need?: Prisma.EnumLightNeedWithAggregatesFilter<"Plant"> | $Enums.LightNeed
   suitable_months?: Prisma.StringWithAggregatesFilter<"Plant"> | string
   soil_notes?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
+  photo_url?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   source?: Prisma.EnumSourceWithAggregatesFilter<"Plant"> | $Enums.Source
   verified?: Prisma.BoolWithAggregatesFilter<"Plant"> | boolean
   verified_by_id?: Prisma.IntNullableWithAggregatesFilter<"Plant"> | number | null
@@ -498,6 +510,7 @@ export type PlantCreateInput = {
   light_need: $Enums.LightNeed
   suitable_months: string
   soil_notes?: string | null
+  photo_url?: string | null
   source: $Enums.Source
   verified?: boolean
   model_id?: string | null
@@ -523,6 +536,7 @@ export type PlantUncheckedCreateInput = {
   light_need: $Enums.LightNeed
   suitable_months: string
   soil_notes?: string | null
+  photo_url?: string | null
   source: $Enums.Source
   verified?: boolean
   verified_by_id?: number | null
@@ -547,6 +561,7 @@ export type PlantUpdateInput = {
   light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
   suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   model_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -572,6 +587,7 @@ export type PlantUncheckedUpdateInput = {
   light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
   suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verified_by_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -597,6 +613,7 @@ export type PlantCreateManyInput = {
   light_need: $Enums.LightNeed
   suitable_months: string
   soil_notes?: string | null
+  photo_url?: string | null
   source: $Enums.Source
   verified?: boolean
   verified_by_id?: number | null
@@ -620,6 +637,7 @@ export type PlantUpdateManyMutationInput = {
   light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
   suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   model_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -643,6 +661,7 @@ export type PlantUncheckedUpdateManyInput = {
   light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
   suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verified_by_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -683,6 +702,7 @@ export type PlantCountOrderByAggregateInput = {
   light_need?: Prisma.SortOrder
   suitable_months?: Prisma.SortOrder
   soil_notes?: Prisma.SortOrder
+  photo_url?: Prisma.SortOrder
   source?: Prisma.SortOrder
   verified?: Prisma.SortOrder
   verified_by_id?: Prisma.SortOrder
@@ -717,6 +737,7 @@ export type PlantMaxOrderByAggregateInput = {
   light_need?: Prisma.SortOrder
   suitable_months?: Prisma.SortOrder
   soil_notes?: Prisma.SortOrder
+  photo_url?: Prisma.SortOrder
   source?: Prisma.SortOrder
   verified?: Prisma.SortOrder
   verified_by_id?: Prisma.SortOrder
@@ -741,6 +762,7 @@ export type PlantMinOrderByAggregateInput = {
   light_need?: Prisma.SortOrder
   suitable_months?: Prisma.SortOrder
   soil_notes?: Prisma.SortOrder
+  photo_url?: Prisma.SortOrder
   source?: Prisma.SortOrder
   verified?: Prisma.SortOrder
   verified_by_id?: Prisma.SortOrder
@@ -871,6 +893,7 @@ export type PlantCreateWithoutVerified_byInput = {
   light_need: $Enums.LightNeed
   suitable_months: string
   soil_notes?: string | null
+  photo_url?: string | null
   source: $Enums.Source
   verified?: boolean
   model_id?: string | null
@@ -895,6 +918,7 @@ export type PlantUncheckedCreateWithoutVerified_byInput = {
   light_need: $Enums.LightNeed
   suitable_months: string
   soil_notes?: string | null
+  photo_url?: string | null
   source: $Enums.Source
   verified?: boolean
   model_id?: string | null
@@ -948,6 +972,7 @@ export type PlantScalarWhereInput = {
   light_need?: Prisma.EnumLightNeedFilter<"Plant"> | $Enums.LightNeed
   suitable_months?: Prisma.StringFilter<"Plant"> | string
   soil_notes?: Prisma.StringNullableFilter<"Plant"> | string | null
+  photo_url?: Prisma.StringNullableFilter<"Plant"> | string | null
   source?: Prisma.EnumSourceFilter<"Plant"> | $Enums.Source
   verified?: Prisma.BoolFilter<"Plant"> | boolean
   verified_by_id?: Prisma.IntNullableFilter<"Plant"> | number | null
@@ -971,6 +996,7 @@ export type PlantCreateWithoutAliasesInput = {
   light_need: $Enums.LightNeed
   suitable_months: string
   soil_notes?: string | null
+  photo_url?: string | null
   source: $Enums.Source
   verified?: boolean
   model_id?: string | null
@@ -995,6 +1021,7 @@ export type PlantUncheckedCreateWithoutAliasesInput = {
   light_need: $Enums.LightNeed
   suitable_months: string
   soil_notes?: string | null
+  photo_url?: string | null
   source: $Enums.Source
   verified?: boolean
   verified_by_id?: number | null
@@ -1034,6 +1061,7 @@ export type PlantUpdateWithoutAliasesInput = {
   light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
   suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   model_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1058,6 +1086,7 @@ export type PlantUncheckedUpdateWithoutAliasesInput = {
   light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
   suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verified_by_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1082,6 +1111,7 @@ export type PlantCreateManyVerified_byInput = {
   light_need: $Enums.LightNeed
   suitable_months: string
   soil_notes?: string | null
+  photo_url?: string | null
   source: $Enums.Source
   verified?: boolean
   model_id?: string | null
@@ -1104,6 +1134,7 @@ export type PlantUpdateWithoutVerified_byInput = {
   light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
   suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   model_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1128,6 +1159,7 @@ export type PlantUncheckedUpdateWithoutVerified_byInput = {
   light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
   suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   model_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1152,6 +1184,7 @@ export type PlantUncheckedUpdateManyWithoutVerified_byInput = {
   light_need?: Prisma.EnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed
   suitable_months?: Prisma.StringFieldUpdateOperationsInput | string
   soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   model_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1206,6 +1239,7 @@ export type PlantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   light_need?: boolean
   suitable_months?: boolean
   soil_notes?: boolean
+  photo_url?: boolean
   source?: boolean
   verified?: boolean
   verified_by_id?: boolean
@@ -1235,6 +1269,7 @@ export type PlantSelectScalar = {
   light_need?: boolean
   suitable_months?: boolean
   soil_notes?: boolean
+  photo_url?: boolean
   source?: boolean
   verified?: boolean
   verified_by_id?: boolean
@@ -1244,7 +1279,7 @@ export type PlantSelectScalar = {
   updated_at?: boolean
 }
 
-export type PlantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "canonical_name" | "scientific_name" | "description" | "temp_min_c" | "temp_max_c" | "humidity_min_pct" | "humidity_max_pct" | "wind_max_kmh" | "rain_tolerance" | "water_need" | "light_need" | "suitable_months" | "soil_notes" | "source" | "verified" | "verified_by_id" | "model_id" | "prompt_version" | "created_at" | "updated_at", ExtArgs["result"]["plant"]>
+export type PlantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "canonical_name" | "scientific_name" | "description" | "temp_min_c" | "temp_max_c" | "humidity_min_pct" | "humidity_max_pct" | "wind_max_kmh" | "rain_tolerance" | "water_need" | "light_need" | "suitable_months" | "soil_notes" | "photo_url" | "source" | "verified" | "verified_by_id" | "model_id" | "prompt_version" | "created_at" | "updated_at", ExtArgs["result"]["plant"]>
 export type PlantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   aliases?: boolean | Prisma.Plant$aliasesArgs<ExtArgs>
   verified_by?: boolean | Prisma.Plant$verified_byArgs<ExtArgs>
@@ -1272,6 +1307,7 @@ export type $PlantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     light_need: $Enums.LightNeed
     suitable_months: string
     soil_notes: string | null
+    photo_url: string | null
     source: $Enums.Source
     verified: boolean
     verified_by_id: number | null
@@ -1664,6 +1700,7 @@ export interface PlantFieldRefs {
   readonly light_need: Prisma.FieldRef<"Plant", 'LightNeed'>
   readonly suitable_months: Prisma.FieldRef<"Plant", 'String'>
   readonly soil_notes: Prisma.FieldRef<"Plant", 'String'>
+  readonly photo_url: Prisma.FieldRef<"Plant", 'String'>
   readonly source: Prisma.FieldRef<"Plant", 'Source'>
   readonly verified: Prisma.FieldRef<"Plant", 'Boolean'>
   readonly verified_by_id: Prisma.FieldRef<"Plant", 'Int'>

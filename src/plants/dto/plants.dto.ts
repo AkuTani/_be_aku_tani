@@ -69,6 +69,10 @@ export class CreatePlantDto {
   @IsOptional()
   soil_notes?: string;
 
+  @IsString()
+  @IsOptional()
+  photo_url?: string;
+
   @IsEnum(Source)
   @IsNotEmpty()
   source: Source;

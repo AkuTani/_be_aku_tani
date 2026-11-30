@@ -1,3 +1,4 @@
 --> ResolvePlantDto : Apa yang diinput user
 --> AiPlantProfileDto : Apa yang dijawab AI
 --> CreatePlantDto : Apa yang masuk ke Database
+--> PlantPhotoChoiceDto : Index untuk menentukan foto tercocok iklim Indonesia

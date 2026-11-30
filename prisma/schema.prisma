@@ -71,6 +71,7 @@ model Plant {
   light_need LightNeed
   suitable_months String @db.VarChar(100)
   soil_notes String? @db.VarChar(1000)
+  photo_url String? @db.VarChar(1000)
   source Source
   verified Boolean @default(false)
   verified_by_id Int? @db.Int @map("verified_by_id")
