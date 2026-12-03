@@ -1,8 +1,17 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../users/jwt-auth.guard.js';
 import { PlantsService } from './plants.service.js';
 import { ResolvePlantDto } from './dto/resolve-plant.dto.js';
+import { CurrentUser } from '../users/current-user.decorator.js';
 
 @ApiTags('plants')
 @Controller('api/plants')
@@ -21,5 +30,16 @@ export class PlantsController {
   @ApiOperation({ summary: 'Find a plant or fill it with AI' })
   resolve(@Body() dto: ResolvePlantDto) {
     return this.plantsService.resolvePlant(dto.name, dto.aliases ?? []);
+  }
+
+  @Get(':id/suitability')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Check plant and weather suitability' })
+  suitability(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: { adm4: string },
+  ) {
+    return this.plantsService.checkSuitability(id, user.adm4);
   }
 }

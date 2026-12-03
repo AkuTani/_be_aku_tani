@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { PlantsService } from './plants.service.js';
 import { PLANT_PROFILE_GENERATOR } from '../ai/plant-profile.generator.js';
 import { PlantPhotoFinder } from './plant-photo.finder.js';
+import { BmkgService } from '../bmkg/bmkg.service.js';
 
 describe('PlantsService', () => {
   let service: PlantsService;
@@ -13,11 +14,15 @@ describe('PlantsService', () => {
     },
     plant: {
       create: vi.fn(),
+      findUnique: vi.fn(),
       findUniqueOrThrow: vi.fn(),
+      findMany: vi.fn(),
     },
   };
 
   const generator = { generate: vi.fn() };
+  const photos = { find: vi.fn() };
+  const bmkg = { getWeather: vi.fn() };
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -26,7 +31,8 @@ describe('PlantsService', () => {
         PlantsService,
         { provide: PrismaService, useValue: prisma },
         { provide: PLANT_PROFILE_GENERATOR, useValue: generator },
-        { provide: PlantPhotoFinder, useValue: { find: vi.fn() } },
+        { provide: PlantPhotoFinder, useValue: photos },
+        { provide: BmkgService, useValue: bmkg },
       ],
     }).compile();
 

@@ -1,6 +1,7 @@
 import { RainTolerance } from '../generated/prisma/enums.js';
 
 export type ForecastSlot = {
+  time: number;
   localDatetime: string;
   temperatureC: number;
   humidityPct: number;
@@ -14,6 +15,7 @@ export type ForecastLocation = {
   desa?: string;
   kecamatan?: string;
   kotkab?: string;
+  timezone?: string;
 };
 
 export type PlantRules = {
@@ -23,10 +25,13 @@ export type PlantRules = {
   humidity_max_pct: number | null;
   wind_max_kmh: number | null;
   rain_tolerance: RainTolerance | null;
+  light_need?: string | null;
   suitable_months: string | null;
+  verified?: boolean;
 };
 
 export type SuitabilityCheck = {
+  group: 'weather' | 'season';
   field: 'temperature' | 'humidity' | 'wind' | 'rain' | 'month';
   status: 'pass' | 'fail' | 'skipped';
   reason: string;
@@ -39,41 +44,75 @@ const RAIN_RANK: Record<RainTolerance, number> = {
   HEAVY: 3,
 };
 
-export function parseBmkgForecast(body: unknown): {
+const SLOTS_PER_DAY = 8;
+const OUTSIDE_TOLERANCE = 0.25;
+
+export function parseBmkgForecast(
+  body: unknown,
+  now: Date = new Date(),
+  windowHours = 24,
+): {
   location: ForecastLocation;
   slots: ForecastSlot[];
+  localMonth: number;
+  warnings: string[];
 } {
   const record = body as {
     lokasi?: ForecastLocation;
-    data?: Array<{ cuaca?: Array<Array<BmkgSlot>> }>;
+    data?: Array<{ cuaca?: BmkgSlot[][] }>;
   };
-  const today = record.data?.[0]?.cuaca?.[0] ?? [];
+  const timezone = record.lokasi?.timezone;
+  const offset = offsetFor(timezone);
+  const all = (record.data?.[0]?.cuaca ?? []).flat();
+  const slots = all
+    .map((slot) => toSlot(slot, offset))
+    .filter((slot): slot is ForecastSlot => slot !== null)
+    .sort((a, b) => a.time - b.time);
+
+  const start = now.getTime();
+  const end = start + windowHours * 60 * 60 * 1000;
+  const maxSlots = Math.ceil(windowHours / 3);
+  const inWindow = slots
+    .filter((slot) => slot.time >= start && slot.time < end)
+    .slice(0, maxSlots);
+
+  const warnings: string[] = [];
+  let selected = inWindow;
+  if (inWindow.length === 0) {
+    selected = [];
+    warnings.push('stale_forecast');
+  } else if (selected.length < Math.min(SLOTS_PER_DAY, maxSlots)) {
+    warnings.push('partial_window');
+  }
+
   return {
     location: {
       adm4: record.lokasi?.adm4 ?? '',
       desa: record.lokasi?.desa,
       kecamatan: record.lokasi?.kecamatan,
       kotkab: record.lokasi?.kotkab,
+      timezone,
     },
-    slots: today.flatMap((slot) => {
-      const parsed = toSlot(slot);
-      return parsed ? [parsed] : [];
-    }),
+    slots: selected,
+    localMonth: localMonthFor(selected[0]?.localDatetime, now, timezone),
+    warnings,
   };
 }
 
 export function evaluateSuitability(
   plant: PlantRules,
   slots: ForecastSlot[],
+  localMonth: number,
 ): { suitable: boolean; checks: SuitabilityCheck[] } {
   if (slots.length === 0) {
     return {
       suitable: false,
       checks: [
         {
+          group: 'weather',
           field: 'temperature',
           status: 'fail',
-          reason: 'Prakiraan BMKG untuk 24 jam pertama kosong',
+          reason: 'Prakiraan BMKG tidak tersedia untuk 24 jam ke depan',
         },
       ],
     };
@@ -84,14 +123,45 @@ export function evaluateSuitability(
     humidityCheck(plant, slots),
     windCheck(plant, slots),
     rainCheck(plant, slots),
-    monthCheck(plant, slots),
+    monthCheck(plant, localMonth),
   ];
+
+  const requiredFields = ['temperature', 'humidity', 'rain', 'month'] as const;
+  const requiredPassed = requiredFields.every(
+    (field) => checks.find((check) => check.field === field)?.status === 'pass',
+  );
   const judged = checks.filter((check) => check.status !== 'skipped');
+
   return {
     suitable:
-      judged.length > 0 && judged.every((check) => check.status === 'pass'),
+      requiredPassed && judged.every((check) => check.status === 'pass'),
     checks,
   };
+}
+
+export function profileFlags(
+  plant: PlantRules,
+  others: PlantRules[],
+): string[] {
+  const flags: string[] = [];
+  const months = monthsOf(plant.suitable_months);
+  if (months.length === 12) {
+    flags.push('year_round_months');
+  }
+
+  const signature = profileSignature(plant);
+  if (
+    signature &&
+    others.some((other) => profileSignature(other) === signature)
+  ) {
+    flags.push('duplicate_profile');
+  }
+
+  if (plant.verified === false) {
+    flags.push('unverified_profile');
+  }
+
+  return flags;
 }
 
 export function rainFromDescription(description: string): RainTolerance {
@@ -124,18 +194,19 @@ function temperatureCheck(
       slot.temperatureC < plant.temp_min_c! ||
       slot.temperatureC > plant.temp_max_c!,
   );
-  if (outside.length === 0) {
-    return {
-      field: 'temperature',
-      status: 'pass',
-      reason: `Suhu ${range(slots.map((slot) => slot.temperatureC))}°C ada di dalam ${plant.temp_min_c}–${plant.temp_max_c}°C`,
-    };
+  const ratio = outside.length / slots.length;
+  if (ratio <= OUTSIDE_TOLERANCE) {
+    return pass(
+      'temperature',
+      outside.length === 0
+        ? `Suhu ${range(slots.map((slot) => slot.temperatureC))}°C ada di dalam ${plant.temp_min_c}–${plant.temp_max_c}°C`
+        : `${outside.length} dari ${slots.length} slot di luar ${plant.temp_min_c}–${plant.temp_max_c}°C, masih dalam toleransi`,
+    );
   }
-  return {
-    field: 'temperature',
-    status: 'fail',
-    reason: `Suhu ${outside[0].temperatureC}°C di luar ${plant.temp_min_c}–${plant.temp_max_c}°C`,
-  };
+  return fail(
+    'temperature',
+    `${outside.length} dari ${slots.length} slot di luar ${plant.temp_min_c}–${plant.temp_max_c}°C`,
+  );
 }
 
 function humidityCheck(
@@ -150,18 +221,19 @@ function humidityCheck(
       slot.humidityPct < plant.humidity_min_pct! ||
       slot.humidityPct > plant.humidity_max_pct!,
   );
-  if (outside.length === 0) {
-    return {
-      field: 'humidity',
-      status: 'pass',
-      reason: `Kelembapan ${range(slots.map((slot) => slot.humidityPct))}% ada di dalam ${plant.humidity_min_pct}–${plant.humidity_max_pct}%`,
-    };
+  const ratio = outside.length / slots.length;
+  if (ratio <= OUTSIDE_TOLERANCE) {
+    return pass(
+      'humidity',
+      outside.length === 0
+        ? `Kelembapan ${range(slots.map((slot) => slot.humidityPct))}% ada di dalam ${plant.humidity_min_pct}–${plant.humidity_max_pct}%`
+        : `${outside.length} dari ${slots.length} slot di luar ${plant.humidity_min_pct}–${plant.humidity_max_pct}%, masih dalam toleransi`,
+    );
   }
-  return {
-    field: 'humidity',
-    status: 'fail',
-    reason: `Kelembapan ${outside[0].humidityPct}% di luar ${plant.humidity_min_pct}–${plant.humidity_max_pct}%`,
-  };
+  return fail(
+    'humidity',
+    `${outside.length} dari ${slots.length} slot di luar ${plant.humidity_min_pct}–${plant.humidity_max_pct}%`,
+  );
 }
 
 function windCheck(plant: PlantRules, slots: ForecastSlot[]): SuitabilityCheck {
@@ -170,17 +242,15 @@ function windCheck(plant: PlantRules, slots: ForecastSlot[]): SuitabilityCheck {
   }
   const maxWind = Math.max(...slots.map((slot) => slot.windKmh));
   if (maxWind <= plant.wind_max_kmh) {
-    return {
-      field: 'wind',
-      status: 'pass',
-      reason: `Angin maksimum ${maxWind} km/jam tidak melebihi ${plant.wind_max_kmh} km/jam`,
-    };
+    return pass(
+      'wind',
+      `Angin maksimum ${maxWind} km/jam tidak melebihi ${plant.wind_max_kmh} km/jam`,
+    );
   }
-  return {
-    field: 'wind',
-    status: 'fail',
-    reason: `Angin maksimum ${maxWind} km/jam melebihi ${plant.wind_max_kmh} km/jam`,
-  };
+  return fail(
+    'wind',
+    `Angin maksimum ${maxWind} km/jam melebihi ${plant.wind_max_kmh} km/jam`,
+  );
 }
 
 function rainCheck(plant: PlantRules, slots: ForecastSlot[]): SuitabilityCheck {
@@ -190,48 +260,93 @@ function rainCheck(plant: PlantRules, slots: ForecastSlot[]): SuitabilityCheck {
   const worst = slots.reduce((current, slot) =>
     RAIN_RANK[slot.rain] > RAIN_RANK[current.rain] ? slot : current,
   );
+  const label = `${worst.rain} (${worst.weatherDesc})`;
   if (RAIN_RANK[worst.rain] <= RAIN_RANK[plant.rain_tolerance]) {
+    return pass(
+      'rain',
+      `Hujan terberat ${label} masih dalam toleransi ${plant.rain_tolerance}`,
+    );
+  }
+  return fail('rain', `label melebihi toleransi ${plant.rain_tolerance}`);
+}
+
+function monthCheck(plant: PlantRules, localMonth: number): SuitabilityCheck {
+  const months = monthsOf(plant.suitable_months);
+  if (months.length === 0) {
     return {
-      field: 'rain',
+      group: 'season',
+      field: 'month',
+      status: 'skipped',
+      reason: 'Bulan tanam belum ada',
+    };
+  }
+  if (months.includes(localMonth)) {
+    return {
+      group: 'season',
+      field: 'month',
       status: 'pass',
-      reason: `Hujan terberat ${worst.weatherDesc} masih dalam toleransi ${plant.rain_tolerance}`,
+      reason: `Bulan ${localMonth} ada di daftar bulan tanam`,
     };
   }
   return {
-    field: 'rain',
+    group: 'season',
+    field: 'month',
     status: 'fail',
-    reason: `${worst.weatherDesc} melebihi toleransi ${plant.rain_tolerance}`,
+    reason: `Bulan ${localMonth} tidak ada di daftar bulan tanam`,
   };
 }
 
-function monthCheck(
-  plant: PlantRules,
-  slots: ForecastSlot[],
+function pass(
+  field: SuitabilityCheck['field'],
+  reason: string,
 ): SuitabilityCheck {
-  if (!plant.suitable_months) {
-    return skipped('month', 'Bulan tanam belum ada');
-  }
-  const month = Number(slots[0].localDatetime.slice(5, 7));
-  const months = plant.suitable_months.split(',').map((part) => Number(part));
-  if (months.includes(month)) {
-    return {
-      field: 'month',
-      status: 'pass',
-      reason: `Bulan ${month} ada di daftar bulan tanam`,
-    };
-  }
-  return {
-    field: 'month',
-    status: 'fail',
-    reason: `Bulan ${month} tidak ada di daftar bulan tanam`,
-  };
+  return { group: 'weather', field, status: 'pass', reason };
+}
+
+function fail(
+  field: SuitabilityCheck['field'],
+  reason: string,
+): SuitabilityCheck {
+  return { group: 'weather', field, status: 'fail', reason };
 }
 
 function skipped(
   field: SuitabilityCheck['field'],
   reason: string,
 ): SuitabilityCheck {
-  return { field, status: 'skipped', reason };
+  return { group: 'weather', field, status: 'skipped', reason };
+}
+
+function monthsOf(value: string | null): number[] {
+  if (!value) {
+    return [];
+  }
+  return [
+    ...new Set(
+      value
+        .split(',')
+        .map((part) => Number(part.trim()))
+        .filter(
+          (month) => Number.isInteger(month) && month >= 1 && month <= 12,
+        ),
+    ),
+  ];
+}
+
+function profileSignature(plant: PlantRules): string | null {
+  if (plant.temp_min_c == null || plant.temp_max_c == null) {
+    return null;
+  }
+  return [
+    plant.temp_min_c,
+    plant.temp_max_c,
+    plant.humidity_min_pct,
+    plant.humidity_max_pct,
+    plant.wind_max_kmh,
+    plant.rain_tolerance,
+    plant.light_need,
+    plant.suitable_months,
+  ].join('|');
 }
 
 function range(values: number[]): string {
@@ -240,15 +355,58 @@ function range(values: number[]): string {
   return min === max ? String(min) : `${min}–${max}`;
 }
 
+function localMonthFor(
+  localDatetime: string | undefined,
+  now: Date,
+  timezone?: string,
+): number {
+  if (localDatetime) {
+    const month = Number(localDatetime.slice(5, 7));
+    if (Number.isInteger(month) && month >= 1 && month <= 12) {
+      return month;
+    }
+  }
+
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone ?? 'Asia/Jakarta',
+      month: 'numeric',
+    }).formatToParts(now);
+    const month = Number(parts.find((part) => part.type === 'month')?.value);
+    return Number.isInteger(month) ? month : now.getUTCMonth() + 1;
+  } catch {
+    return now.getUTCMonth() + 1;
+  }
+}
+
+function offsetFor(timezone?: string): string {
+  if (
+    timezone?.includes('Jayapura') ||
+    timezone === '+0900' ||
+    timezone === '+09:00'
+  ) {
+    return '+09:00';
+  }
+  if (
+    timezone?.includes('Makassar') ||
+    timezone === '+0800' ||
+    timezone === '+08:00'
+  ) {
+    return '+08:00';
+  }
+  return '+07:00';
+}
+
 type BmkgSlot = {
   local_datetime?: string;
   t?: number;
   hu?: number;
   ws?: number;
+  tp?: number;
   weather_desc?: string;
 };
 
-function toSlot(slot: BmkgSlot): ForecastSlot | null {
+function toSlot(slot: BmkgSlot, offset: string): ForecastSlot | null {
   if (
     !slot.local_datetime ||
     typeof slot.t !== 'number' ||
@@ -257,13 +415,39 @@ function toSlot(slot: BmkgSlot): ForecastSlot | null {
   ) {
     return null;
   }
+  const iso = `${slot.local_datetime.replace(' ', 'T')}${offset}`;
+  const time = new Date(iso).getTime();
+  if (Number.isNaN(time)) {
+    return null;
+  }
   const weatherDesc = slot.weather_desc ?? 'Tidak diketahui';
   return {
+    time,
     localDatetime: slot.local_datetime,
     temperatureC: slot.t,
     humidityPct: slot.hu,
     windKmh: slot.ws,
-    rain: rainFromDescription(weatherDesc),
+    rain: rainFromSlot(weatherDesc, slot.tp),
     weatherDesc,
   };
+}
+
+function rainFromSlot(
+  description: string,
+  tp: number | undefined,
+): RainTolerance {
+  const base = rainFromDescription(description);
+  if (tp == null || tp <= 0) {
+    return base;
+  }
+  if (tp >= 8) {
+    return RainTolerance.HEAVY;
+  }
+  if (tp >= 4 && RAIN_RANK[base] < RAIN_RANK[RainTolerance.MODERATE]) {
+    return RainTolerance.MODERATE;
+  }
+  if (tp >= 0.5 && base === RainTolerance.NONE) {
+    return RainTolerance.LIGHT;
+  }
+  return base;
 }

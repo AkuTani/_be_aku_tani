@@ -4,9 +4,10 @@ import { PlantsService } from './plants.service.js';
 import { PlantsController } from './plants.controller.js';
 import { AiModule } from '../ai/ai.module.js';
 import { PlantPhotoFinder } from './plant-photo.finder.js';
+import { BmkgModule } from '../bmkg/bmkg.module.js';
 
 @Module({
-  imports: [PrismaModule, AiModule],
+  imports: [PrismaModule, AiModule, BmkgModule],
   providers: [PlantsService, PlantPhotoFinder],
   exports: [PlantsService],
   controllers: [PlantsController],

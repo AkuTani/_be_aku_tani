@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma, Source } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreatePlantDto } from './dto/plants.dto.js';
@@ -8,6 +8,12 @@ import {
 } from '../ai/plant-profile.generator.js';
 import { AiPlantProfileDto } from './dto/ai-plant-profile.dto.js';
 import { PlantPhotoFinder } from './plant-photo.finder.js';
+import {
+  evaluateSuitability,
+  parseBmkgForecast,
+  profileFlags,
+} from './plant-suitability.js';
+import { BmkgService } from '../bmkg/bmkg.service.js';
 
 export function normalizePlantName(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -35,6 +41,8 @@ export class PlantsService {
     private readonly generator: PlantProfileGenerator,
 
     private readonly photos: PlantPhotoFinder,
+
+    private readonly bmkg: BmkgService,
   ) {}
 
   async findByName(rawName: string) {
@@ -174,5 +182,49 @@ export class PlantsService {
       orderBy: { canonical_name: 'asc' },
       include: { aliases: true },
     });
+  }
+
+  async checkSuitability(plantId: number, adm4: string) {
+    const plant = await this.prisma.plant.findUnique({
+      where: { id: plantId },
+    });
+    if (!plant) {
+      throw new NotFoundException('Plant not found');
+    }
+
+    const others = await this.prisma.plant.findMany({
+      where: { id: { not: plantId } },
+    });
+    const forecast = parseBmkgForecast(await this.bmkg.getWeather({ adm4 }));
+    const result = evaluateSuitability(
+      plant,
+      forecast.slots,
+      forecast.localMonth,
+    );
+    const flags = profileFlags(plant, others);
+
+    return {
+      suitable: result.suitable,
+      confidence:
+        flags.includes('unverified_profile') ||
+        flags.includes('duplicate_profile') ||
+        flags.includes('year_round_months')
+          ? 'low'
+          : 'normal',
+      warnings: [...flags, ...forecast.warnings],
+      plant: {
+        id: plant.id,
+        canonical_name: plant.canonical_name,
+        verified: plant.verified,
+        photo_url: plant.photo_url,
+      },
+      location: forecast.location,
+      window: {
+        from: forecast.slots[0]?.localDatetime ?? null,
+        to: forecast.slots.at(-1)?.localDatetime ?? null,
+        slots: forecast.slots.length,
+      },
+      checks: result.checks,
+    };
   }
 }
