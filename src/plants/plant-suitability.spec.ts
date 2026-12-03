@@ -1,6 +1,7 @@
 import {
   evaluateSuitability,
   parseBmkgForecast,
+  parseBmkgForecastDays,
   rainFromDescription,
 } from './plant-suitability.js';
 
@@ -131,5 +132,60 @@ describe('plant suitability', () => {
     );
 
     expect(forecast.slots[0].rain).toBe('MODERATE');
+  });
+
+  it('splits the forecast into three local days', () => {
+    const daySlots = (date: string) =>
+      Array.from({ length: 8 }, (_, index) =>
+        slot(
+          `${date} ${String(index * 3).padStart(2, '0')}:00:00`,
+          30,
+          70,
+          5,
+          'Cerah',
+        ),
+      );
+
+    const multiDay = {
+      lokasi: {
+        adm4: '31.75.09.1001',
+        desa: 'Ciracas',
+        timezone: 'Asia/Jakarta',
+      },
+      data: [
+        {
+          cuaca: [
+            daySlots('2026-12-03').slice(3),
+            daySlots('2026-12-04'),
+            daySlots('2026-12-05'),
+          ],
+        },
+      ],
+    };
+
+    const forecast = parseBmkgForecastDays(
+      multiDay,
+      new Date('2026-12-03T00:00:00Z'),
+      3,
+    );
+
+    expect(forecast.days.map((day) => day.date)).toEqual([
+      '2026-12-03',
+      '2026-12-04',
+      '2026-12-05',
+    ]);
+    expect(forecast.days[0].warnings).toContain('partial_day');
+    expect(forecast.days[1].slots).toHaveLength(8);
+  });
+
+  it('marks days without slots as no_data', () => {
+    const forecast = parseBmkgForecastDays(
+      body,
+      new Date('2026-12-02T00:00:00Z'),
+      3,
+    );
+
+    expect(forecast.days[1].warnings).toContain('no_data');
+    expect(forecast.days[2].warnings).toContain('no_data');
   });
 });

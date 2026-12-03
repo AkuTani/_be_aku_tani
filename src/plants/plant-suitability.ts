@@ -37,6 +37,13 @@ export type SuitabilityCheck = {
   reason: string;
 };
 
+export type ForecastDay = {
+  date: string;
+  localMonth: number;
+  slots: ForecastSlot[];
+  warnings: string[];
+};
+
 const RAIN_RANK: Record<RainTolerance, number> = {
   NONE: 0,
   LIGHT: 1,
@@ -99,6 +106,62 @@ export function parseBmkgForecast(
   };
 }
 
+export function parseBmkgForecastDays(
+  body: unknown,
+  now: Date = new Date(),
+  days = 3,
+): { location: ForecastLocation; days: ForecastDay[] } {
+  const record = body as {
+    lokasi?: ForecastLocation;
+    data?: Array<{ cuaca?: BmkgSlot[][] }>;
+  };
+  const timezone = record.lokasi?.timezone;
+  const offset = offsetFor(timezone);
+  const all = (record.data?.[0]?.cuaca ?? []).flat();
+  const slots = all
+    .map((slot) => toSlot(slot, offset))
+    .filter((slot): slot is ForecastSlot => slot !== null)
+    .sort((a, b) => a.time - b.time);
+
+  const totalDays = Math.min(Math.max(days, 1), 3);
+  const today = localDateFor(now, timezone);
+  const dates = Array.from({ length: totalDays }, (_, index) =>
+    addDays(today, index),
+  );
+  const nowTime = now.getTime();
+
+  return {
+    location: {
+      adm4: record.lokasi?.adm4 ?? '',
+      desa: record.lokasi?.desa,
+      kecamatan: record.lokasi?.kecamatan,
+      kotkab: record.lokasi?.kotkab,
+      timezone,
+    },
+    days: dates.map((date) => {
+      const daySlots = slots.filter((slot) => {
+        if (slot.localDatetime.slice(0, 10) !== date) {
+          return false;
+        }
+        return date !== today || slot.time >= nowTime;
+      });
+      const warnings: string[] = [];
+      if (daySlots.length === 0) {
+        warnings.push('no_data');
+      } else if (daySlots.length < SLOTS_PER_DAY) {
+        warnings.push('partial_day');
+      }
+
+      return {
+        date,
+        localMonth: Number(date.slice(5, 7)),
+        slots: daySlots,
+        warnings,
+      };
+    }),
+  };
+}
+
 export function evaluateSuitability(
   plant: PlantRules,
   slots: ForecastSlot[],
@@ -112,7 +175,7 @@ export function evaluateSuitability(
           group: 'weather',
           field: 'temperature',
           status: 'fail',
-          reason: 'Prakiraan BMKG tidak tersedia untuk 24 jam ke depan',
+          reason: 'Prakiraan BMKG untuk periode ini tidak tersedia',
         },
       ],
     };
@@ -353,6 +416,26 @@ function range(values: number[]): string {
   const min = Math.min(...values);
   const max = Math.max(...values);
   return min === max ? String(min) : `${min}–${max}`;
+}
+
+function localDateFor(now: Date, timezone?: string): string {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: timezone ?? 'Asia/Jakarta',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(now);
+  } catch {
+    return now.toISOString().slice(0, 10);
+  }
+}
+
+function addDays(date: string, offset: number): string {
+  const [year, month, day] = date.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day + offset))
+    .toISOString()
+    .slice(0, 10);
 }
 
 function localMonthFor(

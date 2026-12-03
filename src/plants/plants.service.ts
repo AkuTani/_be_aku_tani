@@ -11,6 +11,7 @@ import { PlantPhotoFinder } from './plant-photo.finder.js';
 import {
   evaluateSuitability,
   parseBmkgForecast,
+  parseBmkgForecastDays,
   profileFlags,
 } from './plant-suitability.js';
 import { BmkgService } from '../bmkg/bmkg.service.js';
@@ -225,6 +226,104 @@ export class PlantsService {
         slots: forecast.slots.length,
       },
       checks: result.checks,
+    };
+  }
+
+  async checkSuitabilityForecast(
+    plantId: number,
+    adm4: string,
+    days = 3,
+    now = new Date(),
+  ) {
+    const plant = await this.prisma.plant.findUnique({
+      where: { id: plantId },
+    });
+    if (!plant) {
+      throw new NotFoundException('Plant not found');
+    }
+
+    const others = await this.prisma.plant.findMany({
+      where: { id: { not: plantId } },
+    });
+    const forecast = parseBmkgForecastDays(
+      await this.bmkg.getWeather({ adm4 }),
+      now,
+      days,
+    );
+    const flags = profileFlags(plant, others);
+
+    const results = forecast.days.map((day) => {
+      const unknown = day.slots.length === 0;
+      const partial = day.warnings.includes('partial_day');
+      const result = unknown
+        ? {
+            suitable: false,
+            checks: [
+              {
+                group: 'weather' as const,
+                field: 'temperature' as const,
+                status: 'skipped' as const,
+                reason: 'Prakiraan BMKG untuk tanggal ini belum tersedia',
+              },
+            ],
+          }
+        : evaluateSuitability(plant, day.slots, day.localMonth);
+      const status: 'suitable' | 'not_suitable' | 'unknown' = unknown
+        ? 'unknown'
+        : result.suitable
+          ? 'suitable'
+          : 'not_suitable';
+      const confidence = unknown
+        ? 'unknown'
+        : flags.length > 0 || partial
+          ? 'low'
+          : 'normal';
+
+      return {
+        date: day.date,
+        status,
+        suitable: unknown ? null : result.suitable,
+        confidence,
+        warnings: [...flags, ...day.warnings],
+        window: {
+          from: day.slots[0]?.localDatetime ?? null,
+          to: day.slots.at(-1)?.localDatetime ?? null,
+          slots: day.slots.length,
+        },
+        checks: result.checks,
+      };
+    });
+
+    const suitableDays = results.filter(
+      (day) => day.status === 'suitable',
+    ).length;
+    const notSuitableDays = results.filter(
+      (day) => day.status === 'not_suitable',
+    ).length;
+    const unknownDays = results.filter(
+      (day) => day.status === 'unknown',
+    ).length;
+    const partialDays = results.filter((day) =>
+      day.warnings.includes('partial_day'),
+    ).length;
+
+    return {
+      plant: {
+        id: plant.id,
+        canonical_name: plant.canonical_name,
+        verified: plant.verified,
+        photo_url: plant.photo_url,
+      },
+      location: forecast.location,
+      summary: {
+        days: results.length,
+        suitableDays,
+        notSuitableDays,
+        unknownDays,
+        partialDays,
+        allSuitable: unknownDays === 0 && notSuitableDays === 0,
+      },
+      days: results,
     };
   }
 }

@@ -122,4 +122,60 @@ describe('PlantsService', () => {
       }),
     ).resolves.toMatchObject({ id: 4, canonical_name: 'padi' });
   });
+
+  it('separates suitable, partial, and unknown days', async () => {
+    const daySlots = (date: string) =>
+      Array.from({ length: 8 }, (_, index) => ({
+        local_datetime: `${date} ${String(index * 3).padStart(2, '0')}:00:00`,
+        t: 30,
+        hu: 70,
+        ws: 5,
+        weather_desc: 'Cerah',
+        tp: 0,
+      }));
+
+    prisma.plant.findUnique.mockResolvedValue({
+      id: 1,
+      canonical_name: 'padi',
+      verified: false,
+      photo_url: null,
+      temp_min_c: 20,
+      temp_max_c: 35,
+      humidity_min_pct: 60,
+      humidity_max_pct: 90,
+      wind_max_kmh: 25,
+      rain_tolerance: 'MODERATE',
+      light_need: 'FULL_SUN',
+      suitable_months: '12',
+    });
+    prisma.plant.findMany.mockResolvedValue([]);
+    bmkg.getWeather.mockResolvedValue({
+      lokasi: {
+        adm4: '31.75.09.1001',
+        timezone: 'Asia/Jakarta',
+      },
+      data: [
+        {
+          cuaca: [daySlots('2026-12-03').slice(3), daySlots('2026-12-04')],
+        },
+      ],
+    });
+
+    const result = await service.checkSuitabilityForecast(
+      1,
+      '31.75.09.1001',
+      3,
+      new Date('2026-12-03T00:00:00Z'),
+    );
+
+    expect(result.days[0].status).toBe('suitable');
+    expect(result.days[0].warnings).toContain('partial_day');
+    expect(result.days[1].status).toBe('suitable');
+    expect(result.days[2].status).toBe('unknown');
+    expect(result.summary).toMatchObject({
+      suitableDays: 2,
+      unknownDays: 1,
+      partialDays: 1,
+    });
+  });
 });
