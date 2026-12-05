@@ -7,6 +7,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { PlantsModule } from './plants/plants.module.js';
 import { BmkgModule } from './bmkg/bmkg.module.js';
 import { AiModule } from './ai/ai.module.js';
+import { ChatModule } from './chat/chat.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { AiModule } from './ai/ai.module.js';
     PlantsModule,
     BmkgModule,
     AiModule,
+    ChatModule,
   ],
   controllers: [AppController],
   providers: [AppService],
