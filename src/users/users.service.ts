@@ -1,6 +1,8 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -11,6 +13,9 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { UserLoginDto } from './dto/user_login.dto.js';
 import { UserRegisterDto } from './dto/user_register.dto.js';
 import type { JwtPayload } from './jwt-payload.js';
+import { UpdateUserDto } from './dto/user_update.dto.js';
+import { Prisma } from '../generated/prisma/client.js';
+import { UpdatePasswordDto } from './dto/update_password.dto.js';
 
 @Injectable()
 export class UsersService {
@@ -105,6 +110,101 @@ export class UsersService {
         OR: [{ email: identifier }, { username: identifier }],
       },
     });
+  }
+
+  async updateProfile(userId: number, dto: UpdateUserDto) {
+    const data: Prisma.UserUpdateInput = {};
+
+    if (dto.username !== undefined) data.username = dto.username;
+    if (dto.email !== undefined) data.email = dto.email;
+    if (dto.province_id !== undefined) data.province_id = dto.province_id;
+    if (dto.regency_id !== undefined) data.regency_id = dto.regency_id;
+    if (dto.district_id !== undefined) data.district_id = dto.district_id;
+    if (dto.village_id !== undefined) data.village_id = dto.village_id;
+    if (dto.adm4 !== undefined) data.adm4 = dto.adm4;
+    if (dto.address !== undefined) data.address = dto.address;
+
+    if (Object.keys(data).length === 0) {
+      throw new BadRequestException('Tidak ada data yang diubah');
+    }
+
+    const locationFields = [
+      dto.province_id,
+      dto.regency_id,
+      dto.district_id,
+      dto.village_id,
+      dto.adm4,
+    ].filter((value) => value !== undefined);
+
+    if (locationFields.length > 0 && locationFields.length < 5) {
+      throw new BadRequestException(
+        'Kirim province_id, regency_id, district_id, village_id, dan adm4 sekaligus',
+      );
+    }
+
+    const conflicts: Prisma.UserWhereInput[] = [];
+    if (dto.username !== undefined) conflicts.push({ username: dto.username });
+    if (dto.email !== undefined) conflicts.push({ email: dto.email });
+
+    if (conflicts.length > 0) {
+      const existing = await this.prisma.user.findFirst({
+        where: {
+          AND: [{ id: { not: userId } }, { OR: conflicts }],
+        },
+      });
+
+      if (existing) {
+        throw new ConflictException('Username atau email sudah dipakai');
+      }
+    }
+
+    try {
+      const user = await this.prisma.user.update({
+        where: { id: userId },
+        data,
+      });
+
+      const { password: _password, ...safeUser } = user;
+      return {
+        user: safeUser,
+        message: 'Profile updated successfully!',
+      };
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Username atau email sudah dipakai');
+      }
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new NotFoundException('User not found');
+      }
+      throw error;
+    }
+  }
+
+  async updatePassword(userId: number, dto: UpdatePasswordDto) {
+    const user = await this.findById(userId);
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const matches = await bcrypt.compare(dto.current_password, user.password);
+    if (!matches) {
+      throw new UnauthorizedException('Password saat ini salah');
+    }
+
+    const password = await bcrypt.hash(dto.new_password, 12);
+
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { password },
+    });
+
+    return { message: 'Password updated successfully!' };
   }
 
   findById(id: number) {
