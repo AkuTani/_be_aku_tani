@@ -167,7 +167,7 @@ export class UsersService {
       const { password: _password, ...safeUser } = user;
       return {
         user: safeUser,
-        message: 'Profile updated successfully!',
+        message: 'Profile berhasil diupdate!',
       };
     } catch (error) {
       if (
@@ -180,7 +180,7 @@ export class UsersService {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2025'
       ) {
-        throw new NotFoundException('User not found');
+        throw new NotFoundException('Pengguna tidak ditemukan');
       }
       throw error;
     }
@@ -189,7 +189,7 @@ export class UsersService {
   async updatePassword(userId: number, dto: UpdatePasswordDto) {
     const user = await this.findById(userId);
     if (!user) {
-      throw new NotFoundException('User not found');
+      throw new NotFoundException('Pengguna tidak ditemukan');
     }
 
     const matches = await bcrypt.compare(dto.current_password, user.password);
@@ -204,7 +204,7 @@ export class UsersService {
       data: { password },
     });
 
-    return { message: 'Password updated successfully!' };
+    return { message: 'Password berhasil diupdate!' };
   }
 
   findById(id: number) {
