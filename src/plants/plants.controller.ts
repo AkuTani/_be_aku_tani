@@ -14,6 +14,7 @@ import { PlantsService } from './plants.service.js';
 import { ResolvePlantDto } from './dto/resolve-plant.dto.js';
 import { CurrentUser } from '../users/current-user.decorator.js';
 import { SuitabilityForecastDto } from './dto/suitability-forecast.dto.js';
+import { Throttle } from '@nestjs/throttler';
 
 @ApiTags('plants')
 @Controller('api/plants')
@@ -27,6 +28,7 @@ export class PlantsController {
   }
 
   @Post('resolve')
+  @Throttle({ default: { limit: 5, ttl: 3_600_000 } })
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Find a plant or fill it with AI' })
