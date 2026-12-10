@@ -9,9 +9,9 @@ import { BmkgModule } from './bmkg/bmkg.module.js';
 import { AiModule } from './ai/ai.module.js';
 import { ChatModule } from './chat/chat.module.js';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
-import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
 import { APP_GUARD } from '@nestjs/core';
 import { Redis } from 'ioredis';
+import { RedisThrottlerStorage } from './throttler/redis-throttler.storage.js';
 
 @Module({
   imports: [
@@ -27,7 +27,8 @@ import { Redis } from 'ioredis';
             limit: Number(config.get('THROTTLE_LIMIT') ?? 100),
           },
         ],
-        storage: new ThrottlerStorageRedisService(
+
+        storage: new RedisThrottlerStorage(
           new Redis(config.getOrThrow<string>('REDIS_URL')),
         ),
       }),
