@@ -41,27 +41,3 @@
 | train |  11502 |  11502 |
 | valid |   1095 |   1095 |
 | test  |    546 |    546 |
-
-## Format label
-
-YOLO detection: `class_id x_center y_center width height`, koordinat normalized 0–1.
-
-## Catatan teknis
-
-- `data.yaml` bawaan memakai path relatif `../train/images`; gunakan `ml/data/agropest12.yaml` dengan `path` absolut.
-- Dataset berisi 12 kelas fauna umum, bukan semuanya hama tanaman.
-- Kelas `Bees`, `Earthworms`, dan `Wasps` tidak boleh diberi rekomendasi pengendalian.
-- Lisensi MIT; tetap cantumkan sitasi.
-
-## Risiko
-
-- Domain shift: foto Kaggle belum tentu mewakili foto HP pengguna.
-- Class imbalance: dicek di F1-3.
-- Tidak ada kelas hama spesifik Indonesia seperti wereng, thrips, atau aphid.
-- Kualitas bbox/label perlu diaudit di F1-3.
-
-## Rencana F1
-
-- Audit distribusi kelas, duplikat pHash, gambar rusak, dan pasangan image-label.
-- Pertahankan split bawaan untuk baseline.
-- Train baseline `yolo11n` dengan `ml/data/agropest12.yaml`.

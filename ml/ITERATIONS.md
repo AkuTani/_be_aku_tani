@@ -5,24 +5,24 @@ pada test set yang sama: 546 gambar, 12 kelas. Test set tidak diubah.
 
 ## Setup
 
-| Item | Nilai |
-|---|---|
-| Dataset | AgroPest-12 |
-| Train / Valid / Test | 11.494 / 1.095 / 546 |
-| Input size | 640 |
-| Seed | 42 |
-| GPU | Kaggle Tesla T4 16 GB |
-| Ultralytics | 8.4.234 (YOLO11n), 8.4.235 (YOLO11s) |
-| Torch | 2.11.0+cu130 |
-| AMP | Ya |
-| Batch | 32 |
+| Item                 | Nilai                                |
+| -------------------- | ------------------------------------ |
+| Dataset              | AgroPest-12                          |
+| Train / Valid / Test | 11.494 / 1.095 / 546                 |
+| Input size           | 640                                  |
+| Seed                 | 42                                   |
+| GPU                  | Kaggle Tesla T4 16 GB                |
+| Ultralytics          | 8.4.234 (YOLO11n), 8.4.235 (YOLO11s) |
+| Torch                | 2.11.0+cu130                         |
+| AMP                  | Ya                                   |
+| Batch                | 32                                   |
 
 ## Hasil Test
 
-| Run | Model | Epochs | Best epoch | Precision | Recall | mAP50 | mAP50-95 | Macro F1 |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Baseline | YOLO11n | 50 | 33 | 0.777 | 0.748 | 0.751 | 0.441 | 0.757 |
-| Iterasi 1 | YOLO11s | 46 | 26 | 0.876 | 0.691 | 0.769 | 0.461 | 0.760 |
+| Run       | Model   | Epochs | Best epoch | Precision | Recall | mAP50 | mAP50-95 | Macro F1 |
+| --------- | ------- | -----: | ---------: | --------: | -----: | ----: | -------: | -------: |
+| Baseline  | YOLO11n |     50 |         33 |     0.777 |  0.748 | 0.751 |    0.441 |    0.757 |
+| Iterasi 1 | YOLO11s |     46 |         26 |     0.876 |  0.691 | 0.769 |    0.461 |    0.760 |
 
 Catatan:
 
@@ -34,40 +34,40 @@ Catatan:
 
 ## Per-class AP50-95
 
-| Kelas | YOLO11n | YOLO11s | Selisih |
-|---|---:|---:|---:|
-| Ants | 0.285 | 0.340 | +0.054 |
-| Bees | 0.422 | 0.424 | +0.002 |
-| Beetles | 0.388 | 0.396 | +0.008 |
-| Caterpillars | 0.264 | 0.239 | −0.025 |
-| Earthworms | 0.213 | 0.268 | +0.054 |
-| Earwigs | 0.335 | 0.409 | +0.074 |
-| Grasshoppers | 0.318 | 0.346 | +0.028 |
-| Moths | 0.744 | 0.764 | +0.020 |
-| Slugs | 0.393 | 0.397 | +0.005 |
-| Snails | 0.599 | 0.640 | +0.041 |
-| Wasps | 0.621 | 0.627 | +0.007 |
-| Weevils | 0.704 | 0.688 | −0.016 |
+| Kelas        | YOLO11n | YOLO11s | Selisih |
+| ------------ | ------: | ------: | ------: |
+| Ants         |   0.285 |   0.340 |  +0.054 |
+| Bees         |   0.422 |   0.424 |  +0.002 |
+| Beetles      |   0.388 |   0.396 |  +0.008 |
+| Caterpillars |   0.264 |   0.239 |  −0.025 |
+| Earthworms   |   0.213 |   0.268 |  +0.054 |
+| Earwigs      |   0.335 |   0.409 |  +0.074 |
+| Grasshoppers |   0.318 |   0.346 |  +0.028 |
+| Moths        |   0.744 |   0.764 |  +0.020 |
+| Slugs        |   0.393 |   0.397 |  +0.005 |
+| Snails       |   0.599 |   0.640 |  +0.041 |
+| Wasps        |   0.621 |   0.627 |  +0.007 |
+| Weevils      |   0.704 |   0.688 |  −0.016 |
 
 YOLO11s menang di 10 dari 12 kelas. Peningkatan terbesar ada di Earwigs,
 Ants, Earthworms, dan Snails. Penurunan terjadi di Caterpillars dan Weevils.
 
 ## Per-class F1
 
-| Kelas | YOLO11n | YOLO11s |
-|---|---:|---:|
-| Ants | 0.765 | 0.809 |
-| Bees | 0.918 | 0.850 |
-| Beetles | 0.669 | 0.710 |
-| Caterpillars | 0.545 | 0.479 |
-| Earthworms | 0.452 | 0.574 |
-| Earwigs | 0.716 | 0.714 |
-| Grasshoppers | 0.677 | 0.653 |
-| Moths | 0.911 | 0.940 |
-| Slugs | 0.666 | 0.619 |
-| Snails | 0.842 | 0.846 |
-| Wasps | 0.966 | 0.966 |
-| Weevils | 0.962 | 0.961 |
+| Kelas        | YOLO11n | YOLO11s |
+| ------------ | ------: | ------: |
+| Ants         |   0.765 |   0.809 |
+| Bees         |   0.918 |   0.850 |
+| Beetles      |   0.669 |   0.710 |
+| Caterpillars |   0.545 |   0.479 |
+| Earthworms   |   0.452 |   0.574 |
+| Earwigs      |   0.716 |   0.714 |
+| Grasshoppers |   0.677 |   0.653 |
+| Moths        |   0.911 |   0.940 |
+| Slugs        |   0.666 |   0.619 |
+| Snails       |   0.842 |   0.846 |
+| Wasps        |   0.966 |   0.966 |
+| Weevils      |   0.962 |   0.961 |
 
 ## Analisis
 
@@ -112,10 +112,3 @@ YOLO11s:
 - Per-class: `ml/results/iterations/yolo11s/test-per-class.csv`
 - Gambar: `ml/results/figures/yolo11s/`
 - Bobot: `ml/runs/baseline-yolo11s-e50/weights/best.pt` (gitignored)
-
-## Langkah Berikutnya
-
-1. F1-8: uji 20–50 foto HP asli, termasuk 10–15 foto tanpa hama.
-2. Catat precision, recall, dan F1 lapangan.
-3. Tentukan threshold final berdasarkan hasil field test.
-4. F1-9: export `best.pt`, `best.onnx`, `classes.json`, dan `model_card.md`.
