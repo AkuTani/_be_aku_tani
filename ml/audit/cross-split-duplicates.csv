@@ -1,7 +1,2 @@
 split_a,image_a,split_b,image_b,distance
-train,moth-220-_jpg.rf.92c7e85a9b39a8bad9c578144ed75301,valid,moth-241-_jpg.rf.d8c66fc664a51ec9191d90ae8a1df02c,0
-train,Weevil-468-_jpg.rf.f29ac0b0732f3aaaef210a3d19655982,test,Weevil-469-_jpg.rf.4313ba8b6e1498d9f1e2cc1bd08a4825,0
-train,bees-215-_jpg.rf.63e643d61a13f99eeb4ad8f83cd8f3ed,test,bees-213-_jpg.rf.b84a53668eb4298be41d81b270428049,0
 train,beetle-304-_jpg.rf.3200ba5c38618d69427d9e7fb147bb14,test,earwig-152-_jpg.rf.387666e54d75008d02a86a68381f0185,6
-train,slug-48-_jpg.rf.33ec758a183a5ebdb9833c258f450bbe,test,slug-93-_jpg.rf.57196a9227831aadb00bba97e6c8e59e,0
-train,slug-48-_jpg.rf.a16a45a49b99c6c68f3bfad3a7b2912a,test,slug-93-_jpg.rf.57196a9227831aadb00bba97e6c8e59e,4

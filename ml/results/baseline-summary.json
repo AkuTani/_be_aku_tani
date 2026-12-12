@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-12T12:28:11+00:00",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "ultralytics": "8.4.234",
+  "device": "0",
+  "args": {
+    "model": "yolo11n.pt",
+    "data": "/kaggle/working/agropest12.yaml",
+    "epochs": 50,
+    "imgsz": 640,
+    "batch": 32,
+    "workers": 4,
+    "patience": 20,
+    "seed": 42,
+    "cache": false,
+    "amp": true
+  },
+  "train": {
+    "save_dir": "/kaggle/working/aku-tani/ml/runs/baseline-yolo11n-e50",
+    "best": "/kaggle/working/aku-tani/ml/runs/baseline-yolo11n-e50/weights/best.pt",
+    "metrics": {
+      "metrics/precision(B)": 0.8496099205630983,
+      "metrics/recall(B)": 0.707168634991556,
+      "metrics/mAP50(B)": 0.7599117228267421,
+      "metrics/mAP50-95(B)": 0.4529542569709537
+    }
+  },
+  "test": {
+    "save_dir": "/kaggle/working/aku-tani/ml/runs/baseline-yolo11n-e50-test",
+    "metrics": {
+      "metrics/precision(B)": 0.7768547686835406,
+      "metrics/recall(B)": 0.7480707794070399,
+      "metrics/mAP50(B)": 0.7512784718510482,
+      "metrics/mAP50-95(B)": 0.4405110600725477,
+      "fitness": 0.4405110600725477
+    },
+    "per_class_map50_95": {
+      "Ants": 0.2853452310881849,
+      "Bees": 0.4219841875983934,
+      "Beetles": 0.38763957655770126,
+      "Caterpillars": 0.2642940254904016,
+      "Earthworms": 0.21337319743320066,
+      "Earwigs": 0.3354333560757909,
+      "Grasshoppers": 0.3176610736293413,
+      "Moths": 0.7440204924249837,
+      "Slugs": 0.39265020188131083,
+      "Snails": 0.5994887313633668,
+      "Wasps": 0.6205545761336633,
+      "Weevils": 0.7036880711942338
+    }
+  }
+}

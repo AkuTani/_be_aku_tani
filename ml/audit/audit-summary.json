@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T09:59:01+00:00",
-  "data_root": "/Users/rutherford/Development/_be_aku_tani/ml/data/raw",
-  "data_yaml": "/Users/rutherford/Development/_be_aku_tani/ml/data/raw/data.yaml",
+  "generated_at": "2026-12-12T11:14:28+00:00",
+  "data_root": "/kaggle/working/data",
+  "data_yaml": "/kaggle/working/data/data.yaml",
   "class_names": [
     "Ants",
     "Bees",
@@ -20,14 +20,10 @@
   "near_duplicate_threshold": 6,
   "splits": {
     "train": {
-      "images": 11502,
-      "labels": 11502,
-      "boxes": 15282,
-      "empty_labels": [
-        "slug-282-_jpg.rf.5f6074ccbe7eafd8f3ee405c312e0951",
-        "slug-282-_jpg.rf.9d88ec66f2fbf9f7b9b3919165d49632",
-        "slug-282-_jpg.rf.e7bb0a44539ffb50022c142019fe0737"
-      ],
+      "images": 11494,
+      "labels": 11494,
+      "boxes": 15277,
+      "empty_labels": [],
       "missing_labels": [],
       "missing_images": [],
       "duplicate_stems": [],
@@ -38,17 +34,17 @@
       "degenerate_bbox": [],
       "class_counts": {
         "0": 2231,
-        "1": 1596,
+        "1": 1595,
         "2": 1058,
         "3": 1740,
         "4": 1083,
         "5": 1182,
         "6": 1071,
-        "7": 1062,
-        "8": 918,
+        "7": 1061,
+        "8": 916,
         "9": 1199,
         "10": 1167,
-        "11": 975
+        "11": 974
       }
     },
     "valid": {
@@ -109,55 +105,19 @@
     }
   },
   "duplicates": {
-    "exact_groups": 104,
-    "cross_split_exact_groups": 4,
-    "cross_split_near_pairs": 6,
+    "exact_groups": 100,
+    "cross_split_exact_groups": 0,
+    "cross_split_near_pairs": 1,
     "cross_split_near_by_pair": {
-      "train-test": 5,
-      "train-valid": 1
+      "train-test": 1
     },
     "examples": [
-      {
-        "split_a": "train",
-        "image_a": "moth-220-_jpg.rf.92c7e85a9b39a8bad9c578144ed75301",
-        "split_b": "valid",
-        "image_b": "moth-241-_jpg.rf.d8c66fc664a51ec9191d90ae8a1df02c",
-        "distance": 0
-      },
-      {
-        "split_a": "train",
-        "image_a": "Weevil-468-_jpg.rf.f29ac0b0732f3aaaef210a3d19655982",
-        "split_b": "test",
-        "image_b": "Weevil-469-_jpg.rf.4313ba8b6e1498d9f1e2cc1bd08a4825",
-        "distance": 0
-      },
-      {
-        "split_a": "train",
-        "image_a": "bees-215-_jpg.rf.63e643d61a13f99eeb4ad8f83cd8f3ed",
-        "split_b": "test",
-        "image_b": "bees-213-_jpg.rf.b84a53668eb4298be41d81b270428049",
-        "distance": 0
-      },
       {
         "split_a": "train",
         "image_a": "beetle-304-_jpg.rf.3200ba5c38618d69427d9e7fb147bb14",
         "split_b": "test",
         "image_b": "earwig-152-_jpg.rf.387666e54d75008d02a86a68381f0185",
         "distance": 6
-      },
-      {
-        "split_a": "train",
-        "image_a": "slug-48-_jpg.rf.33ec758a183a5ebdb9833c258f450bbe",
-        "split_b": "test",
-        "image_b": "slug-93-_jpg.rf.57196a9227831aadb00bba97e6c8e59e",
-        "distance": 0
-      },
-      {
-        "split_a": "train",
-        "image_a": "slug-48-_jpg.rf.a16a45a49b99c6c68f3bfad3a7b2912a",
-        "split_b": "test",
-        "image_b": "slug-93-_jpg.rf.57196a9227831aadb00bba97e6c8e59e",
-        "distance": 4
       }
     ]
   }
