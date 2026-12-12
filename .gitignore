@@ -59,3 +59,14 @@ pids
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 /generated/prisma
+
+# ML / Python
+ml/data/
+ml/runs/
+ml/artifacts/
+*.pt
+*.onnx
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
