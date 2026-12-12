@@ -61,7 +61,7 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 /generated/prisma
 
 # ML / Python
-ml/data/
+ml/data/raw
 ml/runs/
 ml/artifacts/
 *.pt

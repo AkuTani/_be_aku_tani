@@ -1,0 +1,164 @@
+{
+  "generated_at": "2026-12-12T09:59:01+00:00",
+  "data_root": "/Users/rutherford/Development/_be_aku_tani/ml/data/raw",
+  "data_yaml": "/Users/rutherford/Development/_be_aku_tani/ml/data/raw/data.yaml",
+  "class_names": [
+    "Ants",
+    "Bees",
+    "Beetles",
+    "Caterpillars",
+    "Earthworms",
+    "Earwigs",
+    "Grasshoppers",
+    "Moths",
+    "Slugs",
+    "Snails",
+    "Wasps",
+    "Weevils"
+  ],
+  "hash": "phash-64",
+  "near_duplicate_threshold": 6,
+  "splits": {
+    "train": {
+      "images": 11502,
+      "labels": 11502,
+      "boxes": 15282,
+      "empty_labels": [
+        "slug-282-_jpg.rf.5f6074ccbe7eafd8f3ee405c312e0951",
+        "slug-282-_jpg.rf.9d88ec66f2fbf9f7b9b3919165d49632",
+        "slug-282-_jpg.rf.e7bb0a44539ffb50022c142019fe0737"
+      ],
+      "missing_labels": [],
+      "missing_images": [],
+      "duplicate_stems": [],
+      "corrupt": [],
+      "malformed_lines": [],
+      "bad_class": [],
+      "bad_bbox": [],
+      "degenerate_bbox": [],
+      "class_counts": {
+        "0": 2231,
+        "1": 1596,
+        "2": 1058,
+        "3": 1740,
+        "4": 1083,
+        "5": 1182,
+        "6": 1071,
+        "7": 1062,
+        "8": 918,
+        "9": 1199,
+        "10": 1167,
+        "11": 975
+      }
+    },
+    "valid": {
+      "images": 1095,
+      "labels": 1095,
+      "boxes": 1341,
+      "empty_labels": [],
+      "missing_labels": [],
+      "missing_images": [],
+      "duplicate_stems": [],
+      "corrupt": [],
+      "malformed_lines": [],
+      "bad_class": [],
+      "bad_bbox": [],
+      "degenerate_bbox": [],
+      "class_counts": {
+        "0": 178,
+        "1": 110,
+        "2": 100,
+        "3": 139,
+        "4": 72,
+        "5": 104,
+        "6": 102,
+        "7": 101,
+        "8": 91,
+        "9": 107,
+        "10": 132,
+        "11": 105
+      }
+    },
+    "test": {
+      "images": 546,
+      "labels": 546,
+      "boxes": 689,
+      "empty_labels": [],
+      "missing_labels": [],
+      "missing_images": [],
+      "duplicate_stems": [],
+      "corrupt": [],
+      "malformed_lines": [],
+      "bad_class": [],
+      "bad_bbox": [],
+      "degenerate_bbox": [],
+      "class_counts": {
+        "0": 87,
+        "1": 44,
+        "2": 44,
+        "3": 93,
+        "4": 40,
+        "5": 73,
+        "6": 55,
+        "7": 47,
+        "8": 51,
+        "9": 50,
+        "10": 47,
+        "11": 58
+      }
+    }
+  },
+  "duplicates": {
+    "exact_groups": 104,
+    "cross_split_exact_groups": 4,
+    "cross_split_near_pairs": 6,
+    "cross_split_near_by_pair": {
+      "train-test": 5,
+      "train-valid": 1
+    },
+    "examples": [
+      {
+        "split_a": "train",
+        "image_a": "moth-220-_jpg.rf.92c7e85a9b39a8bad9c578144ed75301",
+        "split_b": "valid",
+        "image_b": "moth-241-_jpg.rf.d8c66fc664a51ec9191d90ae8a1df02c",
+        "distance": 0
+      },
+      {
+        "split_a": "train",
+        "image_a": "Weevil-468-_jpg.rf.f29ac0b0732f3aaaef210a3d19655982",
+        "split_b": "test",
+        "image_b": "Weevil-469-_jpg.rf.4313ba8b6e1498d9f1e2cc1bd08a4825",
+        "distance": 0
+      },
+      {
+        "split_a": "train",
+        "image_a": "bees-215-_jpg.rf.63e643d61a13f99eeb4ad8f83cd8f3ed",
+        "split_b": "test",
+        "image_b": "bees-213-_jpg.rf.b84a53668eb4298be41d81b270428049",
+        "distance": 0
+      },
+      {
+        "split_a": "train",
+        "image_a": "beetle-304-_jpg.rf.3200ba5c38618d69427d9e7fb147bb14",
+        "split_b": "test",
+        "image_b": "earwig-152-_jpg.rf.387666e54d75008d02a86a68381f0185",
+        "distance": 6
+      },
+      {
+        "split_a": "train",
+        "image_a": "slug-48-_jpg.rf.33ec758a183a5ebdb9833c258f450bbe",
+        "split_b": "test",
+        "image_b": "slug-93-_jpg.rf.57196a9227831aadb00bba97e6c8e59e",
+        "distance": 0
+      },
+      {
+        "split_a": "train",
+        "image_a": "slug-48-_jpg.rf.a16a45a49b99c6c68f3bfad3a7b2912a",
+        "split_b": "test",
+        "image_b": "slug-93-_jpg.rf.57196a9227831aadb00bba97e6c8e59e",
+        "distance": 4
+      }
+    ]
+  }
+}
