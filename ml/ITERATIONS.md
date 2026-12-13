@@ -85,15 +85,35 @@ Trade-off utama:
 - YOLO11n lebih sensitif: lebih banyak hama tertangkap, tetapi lebih banyak
   false positive.
 
+## External Validation 20 Gambar
+
+Kedua model diuji pada 20 gambar eksternal: 12 positif dari iNaturalist dan 8
+daun sehat dari PlantVillage. Evaluasi dilakukan pada level gambar.
+
+| Model | Confidence | TP | FP | FN | TN | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| YOLO11n | 0.25 | 10 | 0 | 2 | 8 | 1.000 | 0.833 | 0.909 |
+| YOLO11n | 0.40 | 10 | 0 | 2 | 8 | 1.000 | 0.833 | 0.909 |
+| YOLO11s | 0.25 | 7 | 10 | 5 | 3 | 0.412 | 0.583 | 0.483 |
+| YOLO11s | 0.40 | 6 | 7 | 6 | 4 | 0.462 | 0.500 | 0.480 |
+
+Hasil ini berlawanan dengan test Kaggle. YOLO11s lebih baik di test Kaggle,
+tetapi YOLO11n jauh lebih baik pada 20 gambar eksternal. YOLO11s menghasilkan
+false positive pada 5 dari 8 daun sehat.
+
+Detail: `ml/FIELD_TEST.md`.
+
 ## Keputusan
 
-- **Kandidat utama: YOLO11s.**
-- Alasan: mAP50-95 naik 0,020, precision naik 0,099, dan macro F1 tidak turun.
-- Risiko: recall turun 0,057. Ini perlu divalidasi di F1-8 field test.
-- Threshold deployment belum ditetapkan. Pilih dari `BoxF1_curve.png` YOLO11s,
-  lalu evaluasi precision/recall pada threshold tersebut.
-- Jika recall pada field test terlalu rendah dan melewatkan hama tidak dapat
-  diterima, fallback ke YOLO11n.
+- Kandidat awal berdasarkan test Kaggle: YOLO11s.
+- Setelah external validation: **kandidat sementara YOLO11n**.
+- Alasan: F1 external 0,909 vs 0,483; precision 1,000 vs 0,412; tidak ada false
+  positive pada 8 daun sehat.
+- YOLO11s belum dipilih meskipun mAP Kaggle lebih tinggi.
+- Keputusan final menunggu field test 20–50 foto HP.
+- Threshold awal YOLO11n: 0.25–0.40.
+- Catatan: sampel external hanya 20 gambar; jangan jadikan satu-satunya dasar
+  keputusan.
 
 ## Artefak
 
