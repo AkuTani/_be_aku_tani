@@ -70,11 +70,13 @@ jauh lebih baik daripada YOLO11s. Keputusan final menunggu field test foto HP.
 
 ## Artefak
 
-- `ml/artifacts/yolo11n/best.pt`
-- `ml/artifacts/yolo11n/best.onnx`
-- `ml/classes.json`
-- SHA256 `best.pt`: `92410c9438abeddeaa257136c7f4af08b596169b7cb605f7dbed0834e0dc9582`
-- SHA256 `best.onnx`: `d465b7bc000d93e78692a7bcd6c867f196babb904ece72a65afd11ab22e1d4b8`
+Bobot tersedia di GitHub Release:
+
+https://github.com/AkuTani/_be_aku_tani/releases/tag/v1.0.0
+
+- `best.pt` — PyTorch
+- `best.onnx` — ONNX
+- `ml/classes.json` — mapping 12 kelas
 
 ## Contoh Penggunaan
 
