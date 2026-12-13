@@ -1,37 +1,45 @@
-import { ConfigService } from '@nestjs/config';
-import { GeneratedPlantProfile } from './plant-profile.generator.js';
-import {
-  AI_PLANT_PROFILE_SCHEMA,
-  AiPlantProfileDto,
-} from '../plants/dto/ai-plant-profile.dto.js';
 import {
   BadGatewayException,
   BadRequestException,
   Injectable,
   Logger,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
+import { profileFromEvidence } from '../plants/plant-profile.from-evidence.js';
+import { PlantEvidence } from '../plant-sources/plant-source.types.js';
+import { PlantDescriptionDto } from './dto/plant-description.dto.js';
 import {
+  GeneratedPlantProfile,
+  PlantProfileGenerator,
+} from './plant-profile.generator.js';
+import {
+  PLANT_DESCRIPTION_SCHEMA,
+  PLANT_DESCRIPTION_SYSTEM,
   PLANT_PROFILE_PROMPT_VERSION,
-  PLANT_PROFILE_SYSTEM,
   omittedGroundedFields,
-  plantProfileInput,
+  plantDescriptionInput,
 } from './plant-profile.prompt.js';
 
 @Injectable()
-export class GeminiPlantGenerator {
+export class GeminiPlantGenerator implements PlantProfileGenerator {
   private readonly logger = new Logger(GeminiPlantGenerator.name);
 
   constructor(private readonly config: ConfigService) {}
 
-  async generate(name: string): Promise<GeneratedPlantProfile> {
-    const apiKey = this.config.getOrThrow<string>('GEMINI_API_KEY');
+  async generate(evidence: PlantEvidence): Promise<GeneratedPlantProfile> {
     const modelId = this.config.getOrThrow<string>('GEMINI_MODEL');
     const promptVersion = this.config.get<string>(
       'AI_PROMPT_VERSION',
       PLANT_PROFILE_PROMPT_VERSION,
     );
+
+    const profile = profileFromEvidence(evidence);
+
+    if (evidence.grounding === 'TAXONOMY_ONLY') {
+      return { profile, modelId: 'none', promptVersion };
+    }
 
     const response = await fetch(
       'https://generativelanguage.googleapis.com/v1beta/interactions',
@@ -39,60 +47,51 @@ export class GeminiPlantGenerator {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          'x-goog-api-key': apiKey,
+          'x-goog-api-key': this.config.getOrThrow<string>('GEMINI_API_KEY'),
         },
         body: JSON.stringify({
           model: modelId,
           store: false,
-          system_instruction: PLANT_PROFILE_SYSTEM,
-          input: plantProfileInput(name),
-          tools: [{ type: 'google_search' }],
-          generation_config: { max_output_tokens: 4096 },
+          system_instruction: PLANT_DESCRIPTION_SYSTEM,
+          input: plantDescriptionInput(evidence),
+          generation_config: { max_output_tokens: 1024 },
           response_format: {
             type: 'text',
             mime_type: 'application/json',
-            schema: AI_PLANT_PROFILE_SCHEMA,
+            schema: PLANT_DESCRIPTION_SCHEMA,
           },
         }),
-        signal: AbortSignal.timeout(120_000),
+        signal: AbortSignal.timeout(60_000),
       },
     );
 
     if (!response.ok) {
       const detail = (await response.text()).slice(0, 300);
       throw new BadGatewayException(
-        `Failed to generate plant profile: ${detail}`,
-      );
-    }
-
-    const body: unknown = await response.json();
-    if (!geminiSearched(body)) {
-      this.logger.warn('Gemini plant profile was not grounded with search');
-      throw new BadGatewayException(
-        'Gemini did not search before filling the plant profile',
+        `Failed to generate plant description: ${detail}`,
       );
     }
 
     const dto = plainToInstance(
-      AiPlantProfileDto,
-      JSON.parse(extractOutputText(body)),
+      PlantDescriptionDto,
+      JSON.parse(extractOutputText(await response.json())),
     );
 
-    const errors = await validate(dto, {
-      whitelist: true,
-      forbidNonWhitelisted: true,
-    });
-
+    const errors = await validate(dto);
     if (errors.length > 0) {
-      throw new BadRequestException('Plant profile from Gemini is invalid');
+      throw new BadRequestException('Plant description from Gemini is invalid');
     }
 
-    const omitted = omittedGroundedFields(dto);
+    profile.description = dto.description.trim();
+
+    const omitted = omittedGroundedFields(profile);
     if (omitted.length > 0) {
-      this.logger.warn(`Gemini omitted ungrounded fields: ${omitted.join(', ')}`);
+      this.logger.log(
+        `Profile has no grounded value for: ${omitted.join(', ')}`,
+      );
     }
 
-    return { profile: dto, modelId, promptVersion };
+    return { profile, modelId, promptVersion };
   }
 }
 
@@ -100,6 +99,7 @@ function extractOutputText(body: unknown): string {
   if (!body || typeof body !== 'object') {
     throw new BadGatewayException('Respons Gemini kosong');
   }
+
   const record = body as {
     status?: string;
     steps?: Array<{
@@ -107,24 +107,21 @@ function extractOutputText(body: unknown): string {
       content?: Array<{ type?: string; text?: string }>;
     }>;
   };
+
   if (record.status && record.status !== 'completed') {
-    throw new BadGatewayException('Gemini tidak menyelesaikan profil tanaman');
+    throw new BadGatewayException(
+      'Gemini tidak menyelesaikan deskripsi tanaman',
+    );
   }
+
   const text = (record.steps ?? [])
     .filter((step) => step.type === 'model_output')
     .flatMap((step) => step.content ?? [])
     .find((part) => part.type === 'text' && part.text)?.text;
+
   if (!text) {
     throw new BadGatewayException('Gemini tidak mengembalikan teks');
   }
 
   return text;
-}
-
-function geminiSearched(body: unknown): boolean {
-  if (!body || typeof body !== 'object') {
-    return false;
-  }
-  const steps = (body as { steps?: Array<{ type?: string }> }).steps ?? [];
-  return steps.some((step) => /search|ground|tool/i.test(step.type ?? ''));
 }

@@ -28,10 +28,10 @@ export class PlantsController {
   }
 
   @Post('resolve')
-  @Throttle({ default: { limit: 5, ttl: 3_600_000 } })
+  @Throttle({ default: { limit: 10, ttl: 3_600_000 } })
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Find a plant or fill it with AI' })
+  @ApiOperation({ summary: 'Find a plant or create it from grounded sources' })
   resolve(@Body() dto: ResolvePlantDto) {
     return this.plantsService.resolvePlant(dto.name, dto.aliases ?? []);
   }

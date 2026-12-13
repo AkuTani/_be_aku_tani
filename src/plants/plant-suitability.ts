@@ -1,4 +1,4 @@
-import { RainTolerance } from '../generated/prisma/enums.js';
+import { LightNeed, RainTolerance } from '../generated/prisma/enums.js';
 
 export type ForecastSlot = {
   time: number;
@@ -28,12 +28,13 @@ export type PlantRules = {
   light_need?: string | null;
   suitable_months: string | null;
   verified?: boolean;
+  source_refs?: unknown;
 };
 
 export type SuitabilityCheck = {
   group: 'weather' | 'season';
-  field: 'temperature' | 'humidity' | 'wind' | 'rain' | 'month';
-  status: 'pass' | 'fail' | 'skipped';
+  field: 'temperature' | 'humidity' | 'wind' | 'rain' | 'light' | 'month';
+  status: 'pass' | 'warn' | 'fail' | 'skipped';
   reason: string;
 };
 
@@ -53,6 +54,19 @@ const RAIN_RANK: Record<RainTolerance, number> = {
 
 const SLOTS_PER_DAY = 8;
 const OUTSIDE_TOLERANCE = 0.25;
+
+type SourceRefsShape = {
+  values?: {
+    temp_absolute_min_c?: { value?: number };
+    temp_absolute_max_c?: { value?: number };
+  };
+};
+
+const LIGHT_RANK = {
+  FULL_SUN: 2,
+  PARTIAL_SHADE: 1,
+  SHADE: 0,
+} as const;
 
 export function parseBmkgForecast(
   body: unknown,
@@ -183,21 +197,19 @@ export function evaluateSuitability(
 
   const checks = [
     temperatureCheck(plant, slots),
+    lightCheck(plant, slots),
     humidityCheck(plant, slots),
     windCheck(plant, slots),
     rainCheck(plant, slots),
     monthCheck(plant, localMonth),
   ];
 
-  const requiredFields = ['temperature', 'humidity', 'rain', 'month'] as const;
-  const requiredPassed = requiredFields.every(
-    (field) => checks.find((check) => check.field === field)?.status === 'pass',
-  );
-  const judged = checks.filter((check) => check.status !== 'skipped');
+  const failed = checks.some((check) => check.status === 'fail');
+  const temperatureChecked =
+    checks.find((check) => check.field === 'temperature')?.status !== 'skipped';
 
   return {
-    suitable:
-      requiredPassed && judged.every((check) => check.status === 'pass'),
+    suitable: temperatureChecked && !failed,
     checks,
   };
 }
@@ -249,26 +261,111 @@ function temperatureCheck(
   plant: PlantRules,
   slots: ForecastSlot[],
 ): SuitabilityCheck {
-  if (plant.temp_min_c == null || plant.temp_max_c == null) {
-    return skipped('temperature', 'Rentang suhu tanaman belum ada');
+  const optimalMin = plant.temp_min_c;
+  const optimalMax = plant.temp_max_c;
+  const absolute = absoluteTemperatureRange(plant);
+
+  if (optimalMin == null || optimalMax == null || optimalMin >= optimalMax) {
+    if (!absolute) {
+      return skipped('temperature', 'Rentang suhu tanaman belum ada');
+    }
+
+    const outside = slots.filter(
+      (slot) =>
+        slot.temperatureC < absolute.min || slot.temperatureC > absolute.max,
+    );
+
+    if (outside.length === 0) {
+      return pass(
+        'temperature',
+        `Suhu ${range(slots.map((slot) => slot.temperatureC))}°C ada di dalam batas absolut ${absolute.min}–${absolute.max}°C`,
+      );
+    }
+
+    return fail(
+      'temperature',
+      `${outside.length} dari ${slots.length} slot di luar batas absolut ${absolute.min}–${absolute.max}°C`,
+    );
   }
+
+  if (absolute) {
+    const outsideAbsolute = slots.filter(
+      (slot) =>
+        slot.temperatureC < absolute.min || slot.temperatureC > absolute.max,
+    );
+
+    if (outsideAbsolute.length > 0) {
+      return fail(
+        'temperature',
+        `${outsideAbsolute.length} dari ${slots.length} slot di luar batas absolut ${absolute.min}–${absolute.max}°C`,
+      );
+    }
+  }
+
   const outside = slots.filter(
-    (slot) =>
-      slot.temperatureC < plant.temp_min_c! ||
-      slot.temperatureC > plant.temp_max_c!,
+    (slot) => slot.temperatureC < optimalMin || slot.temperatureC > optimalMax,
   );
   const ratio = outside.length / slots.length;
+
+  if (ratio === 0) {
+    return pass(
+      'temperature',
+      `Suhu ${range(slots.map((slot) => slot.temperatureC))}°C ada di dalam rentang optimal ${optimalMin}–${optimalMax}°C`,
+    );
+  }
+
   if (ratio <= OUTSIDE_TOLERANCE) {
     return pass(
       'temperature',
-      outside.length === 0
-        ? `Suhu ${range(slots.map((slot) => slot.temperatureC))}°C ada di dalam ${plant.temp_min_c}–${plant.temp_max_c}°C`
-        : `${outside.length} dari ${slots.length} slot di luar ${plant.temp_min_c}–${plant.temp_max_c}°C, masih dalam toleransi`,
+      `${outside.length} dari ${slots.length} slot di luar optimal ${optimalMin}–${optimalMax}°C, masih dalam toleransi`,
     );
   }
+
+  if (absolute) {
+    return warn(
+      'temperature',
+      `${outside.length} dari ${slots.length} slot di luar optimal ${optimalMin}–${optimalMax}°C, tetapi masih dalam batas absolut ${absolute.min}–${absolute.max}°C`,
+    );
+  }
+
   return fail(
     'temperature',
-    `${outside.length} dari ${slots.length} slot di luar ${plant.temp_min_c}–${plant.temp_max_c}°C`,
+    `${outside.length} dari ${slots.length} slot di luar rentang optimal ${optimalMin}–${optimalMax}°C`,
+  );
+}
+
+function lightCheck(
+  plant: PlantRules,
+  slots: ForecastSlot[],
+): SuitabilityCheck {
+  const required = lightNeedRank(plant.light_need);
+
+  if (required == null) {
+    return skipped('light', 'Kebutuhan cahaya tanaman belum ada');
+  }
+
+  const below = slots.filter(
+    (slot) => weatherLightRank(slot.weatherDesc) < required,
+  ).length;
+  const ratio = below / slots.length;
+
+  if (ratio === 0) {
+    return pass(
+      'light',
+      `Cuaca mendukung kebutuhan cahaya ${plant.light_need}`,
+    );
+  }
+
+  if (ratio <= 0.5) {
+    return pass(
+      'light',
+      `${below} dari ${slots.length} slot kurang cahaya, masih dalam toleransi`,
+    );
+  }
+
+  return warn(
+    'light',
+    `${below} dari ${slots.length} slot kurang cahaya untuk kebutuhan ${plant.light_need}`,
   );
 }
 
@@ -373,11 +470,50 @@ function fail(
   return { group: 'weather', field, status: 'fail', reason };
 }
 
+function warn(
+  field: SuitabilityCheck['field'],
+  reason: string,
+): SuitabilityCheck {
+  return { group: 'weather', field, status: 'warn', reason };
+}
+
 function skipped(
   field: SuitabilityCheck['field'],
   reason: string,
 ): SuitabilityCheck {
   return { group: 'weather', field, status: 'skipped', reason };
+}
+
+function absoluteTemperatureRange(
+  plant: PlantRules,
+): { min: number; max: number } | null {
+  const refs = plant.source_refs as SourceRefsShape | null | undefined;
+  const min = refs?.values?.temp_absolute_min_c?.value;
+  const max = refs?.values?.temp_absolute_max_c?.value;
+
+  if (typeof min !== 'number' || typeof max !== 'number' || min >= max) {
+    return null;
+  }
+
+  return { min, max };
+}
+
+function lightNeedRank(value: string | null | undefined): number | null {
+  if (value === LightNeed.FULL_SUN) return LIGHT_RANK.FULL_SUN;
+  if (value === LightNeed.PARTIAL_SHADE) return LIGHT_RANK.PARTIAL_SHADE;
+  if (value === LightNeed.SHADE) return LIGHT_RANK.SHADE;
+  return null;
+}
+
+function weatherLightRank(description: string): number {
+  const text = description.toLowerCase();
+
+  if (text.includes('mendung')) return 0;
+  if (text.includes('hujan') || text.includes('petir')) return 0;
+  if (text.includes('cerah')) return 2;
+  if (text.includes('berawan')) return 1;
+
+  return 1;
 }
 
 function monthsOf(value: string | null): number[] {

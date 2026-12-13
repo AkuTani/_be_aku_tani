@@ -39,7 +39,8 @@ export type LightNeed = (typeof LightNeed)[keyof typeof LightNeed]
 
 export const Source = {
   AI: 'AI',
-  CURATED: 'CURATED'
+  CURATED: 'CURATED',
+  GROUNDED: 'GROUNDED'
 } as const
 
 export type Source = (typeof Source)[keyof typeof Source]

@@ -10,7 +10,6 @@ import { AiModule } from './ai/ai.module.js';
 import { ChatModule } from './chat/chat.module.js';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
-import { Redis } from 'ioredis';
 import { RedisThrottlerStorage } from './throttler/redis-throttler.storage.js';
 
 @Module({
@@ -19,19 +18,25 @@ import { RedisThrottlerStorage } from './throttler/redis-throttler.storage.js';
     ThrottlerModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        throttlers: [
+      useFactory: (config: ConfigService) => {
+        const throttlers = [
           {
             name: 'default',
             ttl: Number(config.get('THROTTLE_TTL_MS') ?? 60_000),
             limit: Number(config.get('THROTTLE_LIMIT') ?? 100),
           },
-        ],
+        ];
+        const redisUrl = config.get<string>('REDIS_URL')?.trim();
 
-        storage: new RedisThrottlerStorage(
-          new Redis(config.getOrThrow<string>('REDIS_URL')),
-        ),
-      }),
+        if (!redisUrl) {
+          return { throttlers };
+        }
+
+        return {
+          throttlers,
+          storage: new RedisThrottlerStorage(redisUrl),
+        };
+      },
     }),
     UsersModule,
     PrismaModule,

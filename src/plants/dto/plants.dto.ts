@@ -2,6 +2,7 @@ import {
   IsEnum,
   IsNotEmpty,
   IsNumber,
+  IsObject,
   IsOptional,
   IsString,
 } from 'class-validator';
@@ -84,4 +85,8 @@ export class CreatePlantDto {
   @IsString()
   @IsOptional()
   prompt_version?: string;
+
+  @IsOptional()
+  @IsObject()
+  source_refs?: Record<string, unknown>;
 }

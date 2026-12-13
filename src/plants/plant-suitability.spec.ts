@@ -69,6 +69,115 @@ describe('plant suitability', () => {
     expect(result.suitable).toBe(true);
   });
 
+  it('warns when slots leave the optimal range but stay within the absolute range', () => {
+    const forecast = parseBmkgForecast(body, new Date('2026-12-02T00:00:00Z'));
+    const result = evaluateSuitability(
+      {
+        temp_min_c: 20,
+        temp_max_c: 30,
+        humidity_min_pct: 60,
+        humidity_max_pct: 90,
+        wind_max_kmh: null,
+        rain_tolerance: 'MODERATE',
+        suitable_months: '12',
+        source_refs: {
+          values: {
+            temp_absolute_min_c: { value: 10 },
+            temp_absolute_max_c: { value: 36 },
+          },
+        },
+      },
+      forecast.slots,
+      forecast.localMonth,
+    );
+
+    expect(result.suitable).toBe(true);
+    expect(
+      result.checks.find((check) => check.field === 'temperature')?.status,
+    ).toBe('warn');
+  });
+
+  it('fails when a slot leaves the absolute temperature range', () => {
+    const hot = {
+      ...body,
+      data: [
+        {
+          cuaca: [[slot('2026-12-02 08:00:00', 40, 70, 5, 'Cerah')]],
+        },
+      ],
+    };
+    const forecast = parseBmkgForecast(hot, new Date('2026-12-02T00:00:00Z'));
+    const result = evaluateSuitability(
+      {
+        temp_min_c: 20,
+        temp_max_c: 30,
+        humidity_min_pct: null,
+        humidity_max_pct: null,
+        wind_max_kmh: null,
+        rain_tolerance: null,
+        suitable_months: '12',
+        source_refs: {
+          values: {
+            temp_absolute_min_c: { value: 10 },
+            temp_absolute_max_c: { value: 36 },
+          },
+        },
+      },
+      forecast.slots,
+      forecast.localMonth,
+    );
+
+    expect(result.suitable).toBe(false);
+    expect(
+      result.checks.find((check) => check.field === 'temperature')?.status,
+    ).toBe('fail');
+  });
+
+  it('warns when the weather provides too little light', () => {
+    const forecast = parseBmkgForecast(body, new Date('2026-12-02T00:00:00Z'));
+    const result = evaluateSuitability(
+      {
+        temp_min_c: 20,
+        temp_max_c: 35,
+        humidity_min_pct: 60,
+        humidity_max_pct: 90,
+        wind_max_kmh: null,
+        rain_tolerance: 'MODERATE',
+        light_need: 'FULL_SUN',
+        suitable_months: '12',
+      },
+      forecast.slots,
+      forecast.localMonth,
+    );
+
+    expect(result.suitable).toBe(true);
+    expect(result.checks.find((check) => check.field === 'light')?.status).toBe(
+      'warn',
+    );
+  });
+
+  it('fails when the month is outside the planting window', () => {
+    const forecast = parseBmkgForecast(body, new Date('2026-12-02T00:00:00Z'));
+    const result = evaluateSuitability(
+      {
+        temp_min_c: 20,
+        temp_max_c: 35,
+        humidity_min_pct: 60,
+        humidity_max_pct: 90,
+        wind_max_kmh: null,
+        rain_tolerance: 'MODERATE',
+        suitable_months: '1,2,3',
+      },
+      forecast.slots,
+      forecast.localMonth,
+    );
+
+    expect(result.suitable).toBe(false);
+    expect(result.checks.find((check) => check.field === 'month')?.status).toBe(
+      'fail',
+    );
+  });
+
   it('skips wind when the plant has no wind limit', () => {
     const forecast = parseBmkgForecast(body, new Date('2026-12-02T00:00:00Z'));
     const result = evaluateSuitability(

@@ -1,3 +1,4 @@
+import { PlantEvidence } from '../plant-sources/plant-source.types.js';
 import { AiPlantProfileDto } from '../plants/dto/ai-plant-profile.dto.js';
 
 export const PLANT_PROFILE_GENERATOR = Symbol('PLANT_PROFILE_GENERATOR');
@@ -9,5 +10,5 @@ export type GeneratedPlantProfile = {
 };
 
 export interface PlantProfileGenerator {
-  generate(name: string): Promise<GeneratedPlantProfile>;
+  generate(evidence: PlantEvidence): Promise<GeneratedPlantProfile>;
 }
