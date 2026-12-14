@@ -11,6 +11,7 @@ import { ChatModule } from './chat/chat.module.js';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
 import { RedisThrottlerStorage } from './throttler/redis-throttler.storage.js';
+import { PestsModule } from './pests/pests.module.js';
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { RedisThrottlerStorage } from './throttler/redis-throttler.storage.js';
     BmkgModule,
     AiModule,
     ChatModule,
+    PestsModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],

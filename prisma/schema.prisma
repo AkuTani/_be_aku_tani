@@ -28,6 +28,8 @@ model User {
   updated_at DateTime @updatedAt
 
   verified_plants Plant[]
+  verified_pests  Pest[]
+  pest_scans      PestScan[]
 
   @@map("users")
 }
@@ -85,6 +87,8 @@ model Plant {
   aliases PlantAlias[]
   verified_by User? @relation(fields: [verified_by_id], references: [id], onDelete: SetNull)
 
+  pest_scans  PestScan[]
+
   @@map("plants")
 }
 
@@ -97,4 +101,77 @@ model PlantAlias {
   plant Plant @relation(fields: [plant_id], references: [id], onDelete: Cascade)
 
   @@map("plant_aliases")
+}
+
+model Pest {
+  id                Int      @id @default(autoincrement())
+  class_key         String   @unique @db.VarChar(100)
+  name_id           String   @db.VarChar(255)
+  scientific_name   String?  @db.VarChar(255)
+  category          String?  @db.VarChar(100)
+  is_pest           Boolean  @default(true)
+  symptoms          String   @db.Text
+  affected_plants   String   @db.Text
+  organic_solution  String   @db.Text
+  chemical_solution String   @db.Text
+  prevention        String   @db.Text
+  sources           Json?
+  verified          Boolean  @default(false)
+  verified_by_id    Int?     @map("verified_by_id")
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  verified_by User?           @relation(fields: [verified_by_id], references: [id], onDelete: SetNull)
+  detections  PestDetection[]
+
+  @@map("pests")
+}
+
+model PestScan {
+  id                   Int      @id @default(autoincrement())
+  user_id              Int      @map("user_id")
+  plant_id             Int?     @map("plant_id")
+  image_key            String   @db.VarChar(500) @map("image_key")
+  image_hash           String   @db.VarChar(64) @map("image_hash")
+  image_mime           String   @db.VarChar(50) @map("image_mime")
+  image_size           Int      @map("image_size")
+  image_width          Int?     @map("image_width")
+  image_height         Int?     @map("image_height")
+  model_version        String   @db.VarChar(100) @map("model_version")
+  model_status         String?  @db.VarChar(50) @map("model_status")
+  inference_request_id String?  @db.VarChar(100) @map("inference_request_id")
+  inference_latency_ms Int?     @map("inference_latency_ms")
+  detection_count      Int      @default(0) @map("detection_count")
+  created_at           DateTime @default(now())
+  updated_at           DateTime @updatedAt
+
+  user       User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  plant      Plant?          @relation(fields: [plant_id], references: [id], onDelete: SetNull)
+  detections PestDetection[]
+
+  @@index([user_id, created_at])
+  @@index([plant_id])
+  @@map("pest_scans")
+}
+
+model PestDetection {
+  id          Int      @id @default(autoincrement())
+  scan_id     Int      @map("scan_id")
+  pest_id     Int?     @map("pest_id")
+  class_key   String   @db.VarChar(100) @map("class_key")
+  class_id    Int?     @map("class_id")
+  class_known Boolean  @default(true) @map("class_known")
+  confidence  Float    @db.Float
+  bbox_x1     Float    @db.Float @map("bbox_x1")
+  bbox_y1     Float    @db.Float @map("bbox_y1")
+  bbox_x2     Float    @db.Float @map("bbox_x2")
+  bbox_y2     Float    @db.Float @map("bbox_y2")
+  created_at  DateTime @default(now())
+
+  scan PestScan @relation(fields: [scan_id], references: [id], onDelete: Cascade)
+  pest Pest?    @relation(fields: [pest_id], references: [id], onDelete: SetNull)
+
+  @@index([scan_id])
+  @@index([pest_id])
+  @@map("pest_detections")
 }

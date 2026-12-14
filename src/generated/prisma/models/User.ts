@@ -273,6 +273,8 @@ export type UserWhereInput = {
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
   verified_plants?: Prisma.PlantListRelationFilter
+  verified_pests?: Prisma.PestListRelationFilter
+  pest_scans?: Prisma.PestScanListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -289,6 +291,8 @@ export type UserOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   verified_plants?: Prisma.PlantOrderByRelationAggregateInput
+  verified_pests?: Prisma.PestOrderByRelationAggregateInput
+  pest_scans?: Prisma.PestScanOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -309,6 +313,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
   verified_plants?: Prisma.PlantListRelationFilter
+  verified_pests?: Prisma.PestListRelationFilter
+  pest_scans?: Prisma.PestScanListRelationFilter
 }, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -362,6 +368,8 @@ export type UserCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   verified_plants?: Prisma.PlantCreateNestedManyWithoutVerified_byInput
+  verified_pests?: Prisma.PestCreateNestedManyWithoutVerified_byInput
+  pest_scans?: Prisma.PestScanCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -378,6 +386,8 @@ export type UserUncheckedCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   verified_plants?: Prisma.PlantUncheckedCreateNestedManyWithoutVerified_byInput
+  verified_pests?: Prisma.PestUncheckedCreateNestedManyWithoutVerified_byInput
+  pest_scans?: Prisma.PestScanUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -393,6 +403,8 @@ export type UserUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verified_plants?: Prisma.PlantUpdateManyWithoutVerified_byNestedInput
+  verified_pests?: Prisma.PestUpdateManyWithoutVerified_byNestedInput
+  pest_scans?: Prisma.PestScanUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -409,6 +421,8 @@ export type UserUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verified_plants?: Prisma.PlantUncheckedUpdateManyWithoutVerified_byNestedInput
+  verified_pests?: Prisma.PestUncheckedUpdateManyWithoutVerified_byNestedInput
+  pest_scans?: Prisma.PestScanUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -519,6 +533,11 @@ export type UserNullableScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput | null
 }
 
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -555,6 +574,36 @@ export type UserUpdateOneWithoutVerified_plantsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVerified_plantsInput, Prisma.UserUpdateWithoutVerified_plantsInput>, Prisma.UserUncheckedUpdateWithoutVerified_plantsInput>
 }
 
+export type UserCreateNestedOneWithoutVerified_pestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVerified_pestsInput, Prisma.UserUncheckedCreateWithoutVerified_pestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVerified_pestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutVerified_pestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVerified_pestsInput, Prisma.UserUncheckedCreateWithoutVerified_pestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVerified_pestsInput
+  upsert?: Prisma.UserUpsertWithoutVerified_pestsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVerified_pestsInput, Prisma.UserUpdateWithoutVerified_pestsInput>, Prisma.UserUncheckedUpdateWithoutVerified_pestsInput>
+}
+
+export type UserCreateNestedOneWithoutPest_scansInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPest_scansInput, Prisma.UserUncheckedCreateWithoutPest_scansInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPest_scansInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPest_scansNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPest_scansInput, Prisma.UserUncheckedCreateWithoutPest_scansInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPest_scansInput
+  upsert?: Prisma.UserUpsertWithoutPest_scansInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPest_scansInput, Prisma.UserUpdateWithoutPest_scansInput>, Prisma.UserUncheckedUpdateWithoutPest_scansInput>
+}
+
 export type UserCreateWithoutVerified_plantsInput = {
   username: string
   email: string
@@ -567,6 +616,8 @@ export type UserCreateWithoutVerified_plantsInput = {
   address?: string | null
   created_at?: Date | string
   updated_at?: Date | string
+  verified_pests?: Prisma.PestCreateNestedManyWithoutVerified_byInput
+  pest_scans?: Prisma.PestScanCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVerified_plantsInput = {
@@ -582,6 +633,8 @@ export type UserUncheckedCreateWithoutVerified_plantsInput = {
   address?: string | null
   created_at?: Date | string
   updated_at?: Date | string
+  verified_pests?: Prisma.PestUncheckedCreateNestedManyWithoutVerified_byInput
+  pest_scans?: Prisma.PestScanUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVerified_plantsInput = {
@@ -612,6 +665,8 @@ export type UserUpdateWithoutVerified_plantsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verified_pests?: Prisma.PestUpdateManyWithoutVerified_byNestedInput
+  pest_scans?: Prisma.PestScanUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerified_plantsInput = {
@@ -627,6 +682,172 @@ export type UserUncheckedUpdateWithoutVerified_plantsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verified_pests?: Prisma.PestUncheckedUpdateManyWithoutVerified_byNestedInput
+  pest_scans?: Prisma.PestScanUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutVerified_pestsInput = {
+  username: string
+  email: string
+  password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  verified_plants?: Prisma.PlantCreateNestedManyWithoutVerified_byInput
+  pest_scans?: Prisma.PestScanCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutVerified_pestsInput = {
+  id?: number
+  username: string
+  email: string
+  password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  verified_plants?: Prisma.PlantUncheckedCreateNestedManyWithoutVerified_byInput
+  pest_scans?: Prisma.PestScanUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutVerified_pestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVerified_pestsInput, Prisma.UserUncheckedCreateWithoutVerified_pestsInput>
+}
+
+export type UserUpsertWithoutVerified_pestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVerified_pestsInput, Prisma.UserUncheckedUpdateWithoutVerified_pestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVerified_pestsInput, Prisma.UserUncheckedCreateWithoutVerified_pestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVerified_pestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVerified_pestsInput, Prisma.UserUncheckedUpdateWithoutVerified_pestsInput>
+}
+
+export type UserUpdateWithoutVerified_pestsInput = {
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verified_plants?: Prisma.PlantUpdateManyWithoutVerified_byNestedInput
+  pest_scans?: Prisma.PestScanUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVerified_pestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verified_plants?: Prisma.PlantUncheckedUpdateManyWithoutVerified_byNestedInput
+  pest_scans?: Prisma.PestScanUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPest_scansInput = {
+  username: string
+  email: string
+  password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  verified_plants?: Prisma.PlantCreateNestedManyWithoutVerified_byInput
+  verified_pests?: Prisma.PestCreateNestedManyWithoutVerified_byInput
+}
+
+export type UserUncheckedCreateWithoutPest_scansInput = {
+  id?: number
+  username: string
+  email: string
+  password: string
+  province_id: string
+  regency_id: string
+  district_id: string
+  village_id: string
+  adm4: string
+  address?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  verified_plants?: Prisma.PlantUncheckedCreateNestedManyWithoutVerified_byInput
+  verified_pests?: Prisma.PestUncheckedCreateNestedManyWithoutVerified_byInput
+}
+
+export type UserCreateOrConnectWithoutPest_scansInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPest_scansInput, Prisma.UserUncheckedCreateWithoutPest_scansInput>
+}
+
+export type UserUpsertWithoutPest_scansInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPest_scansInput, Prisma.UserUncheckedUpdateWithoutPest_scansInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPest_scansInput, Prisma.UserUncheckedCreateWithoutPest_scansInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPest_scansInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPest_scansInput, Prisma.UserUncheckedUpdateWithoutPest_scansInput>
+}
+
+export type UserUpdateWithoutPest_scansInput = {
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verified_plants?: Prisma.PlantUpdateManyWithoutVerified_byNestedInput
+  verified_pests?: Prisma.PestUpdateManyWithoutVerified_byNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPest_scansInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  province_id?: Prisma.StringFieldUpdateOperationsInput | string
+  regency_id?: Prisma.StringFieldUpdateOperationsInput | string
+  district_id?: Prisma.StringFieldUpdateOperationsInput | string
+  village_id?: Prisma.StringFieldUpdateOperationsInput | string
+  adm4?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verified_plants?: Prisma.PlantUncheckedUpdateManyWithoutVerified_byNestedInput
+  verified_pests?: Prisma.PestUncheckedUpdateManyWithoutVerified_byNestedInput
 }
 
 
@@ -636,10 +857,14 @@ export type UserUncheckedUpdateWithoutVerified_plantsInput = {
 
 export type UserCountOutputType = {
   verified_plants: number
+  verified_pests: number
+  pest_scans: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   verified_plants?: boolean | UserCountOutputTypeCountVerified_plantsArgs
+  verified_pests?: boolean | UserCountOutputTypeCountVerified_pestsArgs
+  pest_scans?: boolean | UserCountOutputTypeCountPest_scansArgs
 }
 
 /**
@@ -659,6 +884,20 @@ export type UserCountOutputTypeCountVerified_plantsArgs<ExtArgs extends runtime.
   where?: Prisma.PlantWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVerified_pestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPest_scansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PestScanWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -674,6 +913,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   created_at?: boolean
   updated_at?: boolean
   verified_plants?: boolean | Prisma.User$verified_plantsArgs<ExtArgs>
+  verified_pests?: boolean | Prisma.User$verified_pestsArgs<ExtArgs>
+  pest_scans?: boolean | Prisma.User$pest_scansArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -697,6 +938,8 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "password" | "province_id" | "regency_id" | "district_id" | "village_id" | "adm4" | "address" | "created_at" | "updated_at", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   verified_plants?: boolean | Prisma.User$verified_plantsArgs<ExtArgs>
+  verified_pests?: boolean | Prisma.User$verified_pestsArgs<ExtArgs>
+  pest_scans?: boolean | Prisma.User$pest_scansArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -704,6 +947,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     verified_plants: Prisma.$PlantPayload<ExtArgs>[]
+    verified_pests: Prisma.$PestPayload<ExtArgs>[]
+    pest_scans: Prisma.$PestScanPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1059,6 +1304,8 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   verified_plants<T extends Prisma.User$verified_plantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verified_plantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  verified_pests<T extends Prisma.User$verified_pestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verified_pestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pest_scans<T extends Prisma.User$pest_scansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pest_scansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PestScanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1469,6 +1716,54 @@ export type User$verified_plantsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.PlantScalarFieldEnum | Prisma.PlantScalarFieldEnum[]
+}
+
+/**
+ * User.verified_pests
+ */
+export type User$verified_pestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Pest
+   */
+  select?: Prisma.PestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Pest
+   */
+  omit?: Prisma.PestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PestInclude<ExtArgs> | null
+  where?: Prisma.PestWhereInput
+  orderBy?: Prisma.PestOrderByWithRelationInput | Prisma.PestOrderByWithRelationInput[]
+  cursor?: Prisma.PestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PestScalarFieldEnum | Prisma.PestScalarFieldEnum[]
+}
+
+/**
+ * User.pest_scans
+ */
+export type User$pest_scansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PestScan
+   */
+  select?: Prisma.PestScanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PestScan
+   */
+  omit?: Prisma.PestScanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PestScanInclude<ExtArgs> | null
+  where?: Prisma.PestScanWhereInput
+  orderBy?: Prisma.PestScanOrderByWithRelationInput | Prisma.PestScanOrderByWithRelationInput[]
+  cursor?: Prisma.PestScanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PestScanScalarFieldEnum | Prisma.PestScanScalarFieldEnum[]
 }
 
 /**

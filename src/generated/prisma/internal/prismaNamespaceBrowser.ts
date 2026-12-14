@@ -53,7 +53,10 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Plant: 'Plant',
-  PlantAlias: 'PlantAlias'
+  PlantAlias: 'PlantAlias',
+  Pest: 'Pest',
+  PestScan: 'PestScan',
+  PestDetection: 'PestDetection'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -127,6 +130,68 @@ export const PlantAliasScalarFieldEnum = {
 } as const
 
 export type PlantAliasScalarFieldEnum = (typeof PlantAliasScalarFieldEnum)[keyof typeof PlantAliasScalarFieldEnum]
+
+
+export const PestScalarFieldEnum = {
+  id: 'id',
+  class_key: 'class_key',
+  name_id: 'name_id',
+  scientific_name: 'scientific_name',
+  category: 'category',
+  is_pest: 'is_pest',
+  symptoms: 'symptoms',
+  affected_plants: 'affected_plants',
+  organic_solution: 'organic_solution',
+  chemical_solution: 'chemical_solution',
+  prevention: 'prevention',
+  sources: 'sources',
+  verified: 'verified',
+  verified_by_id: 'verified_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PestScalarFieldEnum = (typeof PestScalarFieldEnum)[keyof typeof PestScalarFieldEnum]
+
+
+export const PestScanScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  plant_id: 'plant_id',
+  image_key: 'image_key',
+  image_hash: 'image_hash',
+  image_mime: 'image_mime',
+  image_size: 'image_size',
+  image_width: 'image_width',
+  image_height: 'image_height',
+  model_version: 'model_version',
+  model_status: 'model_status',
+  inference_request_id: 'inference_request_id',
+  inference_latency_ms: 'inference_latency_ms',
+  detection_count: 'detection_count',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PestScanScalarFieldEnum = (typeof PestScanScalarFieldEnum)[keyof typeof PestScanScalarFieldEnum]
+
+
+export const PestDetectionScalarFieldEnum = {
+  id: 'id',
+  scan_id: 'scan_id',
+  pest_id: 'pest_id',
+  class_key: 'class_key',
+  class_id: 'class_id',
+  class_known: 'class_known',
+  confidence: 'confidence',
+  bbox_x1: 'bbox_x1',
+  bbox_y1: 'bbox_y1',
+  bbox_x2: 'bbox_x2',
+  bbox_y2: 'bbox_y2',
+  created_at: 'created_at'
+} as const
+
+export type PestDetectionScalarFieldEnum = (typeof PestDetectionScalarFieldEnum)[keyof typeof PestDetectionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -204,4 +269,38 @@ export const PlantAliasOrderByRelevanceFieldEnum = {
 } as const
 
 export type PlantAliasOrderByRelevanceFieldEnum = (typeof PlantAliasOrderByRelevanceFieldEnum)[keyof typeof PlantAliasOrderByRelevanceFieldEnum]
+
+
+export const PestOrderByRelevanceFieldEnum = {
+  class_key: 'class_key',
+  name_id: 'name_id',
+  scientific_name: 'scientific_name',
+  category: 'category',
+  symptoms: 'symptoms',
+  affected_plants: 'affected_plants',
+  organic_solution: 'organic_solution',
+  chemical_solution: 'chemical_solution',
+  prevention: 'prevention'
+} as const
+
+export type PestOrderByRelevanceFieldEnum = (typeof PestOrderByRelevanceFieldEnum)[keyof typeof PestOrderByRelevanceFieldEnum]
+
+
+export const PestScanOrderByRelevanceFieldEnum = {
+  image_key: 'image_key',
+  image_hash: 'image_hash',
+  image_mime: 'image_mime',
+  model_version: 'model_version',
+  model_status: 'model_status',
+  inference_request_id: 'inference_request_id'
+} as const
+
+export type PestScanOrderByRelevanceFieldEnum = (typeof PestScanOrderByRelevanceFieldEnum)[keyof typeof PestScanOrderByRelevanceFieldEnum]
+
+
+export const PestDetectionOrderByRelevanceFieldEnum = {
+  class_key: 'class_key'
+} as const
+
+export type PestDetectionOrderByRelevanceFieldEnum = (typeof PestDetectionOrderByRelevanceFieldEnum)[keyof typeof PestDetectionOrderByRelevanceFieldEnum]
 

@@ -100,3 +100,6 @@ ml/field-test/runs/
 
 # YOLO default output
 /runs/
+
+# Local pest scan storage
+/storage/
