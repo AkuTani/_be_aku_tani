@@ -46,6 +46,23 @@ function stripTrailingSlash(value: string): string {
   return value.replace(/\/+$/, '');
 }
 
+function normalizePublicBaseUrl(name: string, value: string | null): string | null {
+  if (!value) {
+    return null;
+  }
+  const normalized = stripTrailingSlash(value);
+  let parsed: URL;
+  try {
+    parsed = new URL(normalized);
+  } catch {
+    throw new Error(`${name} tidak valid: ${value}`);
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error(`${name} harus menggunakan protokol http atau https.`);
+  }
+  return normalized;
+}
+
 function parsePositiveNumber(
   name: string,
   raw: string | null,
@@ -131,12 +148,10 @@ export function loadPestConfig(config: ConfigService): PestConfig {
   }
   const storageDriver: PestStorageDriver = driverRaw;
 
-  const storagePublicBaseUrl = optional(
-    config.get<string>('STORAGE_PUBLIC_BASE_URL'),
+  const normalizedPublicBaseUrl = normalizePublicBaseUrl(
+    'STORAGE_PUBLIC_BASE_URL',
+    optional(config.get<string>('STORAGE_PUBLIC_BASE_URL')),
   );
-  const normalizedPublicBaseUrl = storagePublicBaseUrl
-    ? stripTrailingSlash(storagePublicBaseUrl)
-    : null;
 
   let s3: PestS3Config | null = null;
   if (storageDriver === 's3') {
@@ -156,7 +171,16 @@ export function loadPestConfig(config: ConfigService): PestConfig {
         'S3_ACCESS_KEY_ID dan S3_SECRET_ACCESS_KEY harus diisi berpasangan.',
       );
     }
-    const s3PublicBaseUrl = optional(config.get<string>('S3_PUBLIC_BASE_URL'));
+    const s3PublicBaseUrl =
+      normalizePublicBaseUrl(
+        'S3_PUBLIC_BASE_URL',
+        optional(config.get<string>('S3_PUBLIC_BASE_URL')),
+      ) ?? normalizedPublicBaseUrl;
+    if (!s3PublicBaseUrl) {
+      throw new Error(
+        'S3_PUBLIC_BASE_URL (atau STORAGE_PUBLIC_BASE_URL) wajib diisi ketika STORAGE_DRIVER=s3 agar URL gambar dapat diakses.',
+      );
+    }
     s3 = {
       bucket,
       region: optional(config.get<string>('S3_REGION')) ?? 'auto',
@@ -168,9 +192,7 @@ export function loadPestConfig(config: ConfigService): PestConfig {
         optional(config.get<string>('S3_FORCE_PATH_STYLE')),
         false,
       ),
-      publicBaseUrl: s3PublicBaseUrl
-        ? stripTrailingSlash(s3PublicBaseUrl)
-        : normalizedPublicBaseUrl,
+      publicBaseUrl: s3PublicBaseUrl,
     };
   }
 

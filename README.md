@@ -109,6 +109,39 @@ ANTHROPIC_MODEL=claude-sonnet-5
 
 > Jangan commit `.env`. File ini berisi password database dan API key.
 
+### Storage gambar hasil scan (produksi)
+
+Gambar hasil scan disimpan lewat `PEST_STORAGE` dan URL publiknya dikirim sebagai `image_url` pada response `POST /api/pests/scan`, `GET /api/pests/scans`, dan `GET /api/pests/scans/:id`.
+
+**Opsi 1 — S3 / Cloudflare R2 (disarankan untuk produksi):**
+
+```dotenv
+STORAGE_DRIVER=s3
+S3_BUCKET=nama-bucket
+S3_REGION=auto
+S3_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com
+S3_ACCESS_KEY_ID=...
+S3_SECRET_ACCESS_KEY=...
+S3_FORCE_PATH_STYLE=false
+S3_PUBLIC_BASE_URL=https://pub-xxxxx.r2.dev
+```
+
+- `S3_PUBLIC_BASE_URL` (atau fallback `STORAGE_PUBLIC_BASE_URL`) wajib diisi saat `STORAGE_DRIVER=s3`; backend akan gagal start dengan pesan jelas jika kosong agar `image_url` tidak diam-diam `null`.
+- Bucket/domain publik harus mengizinkan `GET` objek (untuk R2 aktifkan public access atau pasang custom domain; untuk S3 pasang bucket policy read-only untuk prefix `pest-scans/*`).
+- Objek diunggah dengan `Cache-Control: public, max-age=31536000, immutable`.
+
+**Opsi 2 — Storage lokal di server/VPS:**
+
+```dotenv
+STORAGE_DRIVER=local
+STORAGE_LOCAL_DIR=storage
+STORAGE_PUBLIC_BASE_URL=https://api.domain-anda.com/storage
+```
+
+Saat `STORAGE_PUBLIC_BASE_URL` diisi dan driver `local`, backend otomatis menyajikan folder `STORAGE_LOCAL_DIR` pada path URL tersebut (mis. `/storage`) dengan cache publik. Pastikan reverse proxy meneruskan path tersebut ke backend.
+
+**Local dev:** biarkan `STORAGE_PUBLIC_BASE_URL` kosong. `image_url` bernilai `null` dan frontend memakai placeholder; perilaku ini sengaja tidak diubah.
+
 ## Menjalankan Backend
 
 ### 1. Install dependency
@@ -833,6 +866,7 @@ Cek `MYSQL_*` dan `DATABASE_URL`. Runtime memakai `MYSQL_*`, sedangkan Prisma CL
 - `photo_url` boleh `null` jika foto tidak ditemukan.
 - URL foto berasal dari Wikimedia Commons.
 - Beberapa foto bisa berupa spesimen herbarium, bukan tanaman hidup.
+- Untuk foto hasil scan hama (`image_url`), periksa konfigurasi `STORAGE_DRIVER`, `STORAGE_PUBLIC_BASE_URL`/`S3_PUBLIC_BASE_URL`, dan akses publik bucket/domain.
 
 ## Struktur Proyek
 

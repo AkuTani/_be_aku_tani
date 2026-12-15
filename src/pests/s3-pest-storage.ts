@@ -40,7 +40,7 @@ export class S3PestStorage implements PestStorage {
         Key: key,
         Body: data,
         ContentType: contentType,
-        CacheControl: 'private, max-age=31536000, immutable',
+        CacheControl: 'public, max-age=31536000, immutable',
       }),
     );
   }
