@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-12T11:14:28+00:00",
+  "data_root": "/kaggle/working/data",
+  "data_yaml": "/kaggle/working/data/data.yaml",
+  "class_names": [
+    "Ants",
+    "Bees",
+    "Beetles",
+    "Caterpillars",
+    "Earthworms",
+    "Earwigs",
+    "Grasshoppers",
+    "Moths",
+    "Slugs",
+    "Snails",
+    "Wasps",
+    "Weevils"
+  ],
+  "hash": "phash-64",
+  "near_duplicate_threshold": 6,
+  "splits": {
+    "train": {
+      "images": 11494,
+      "labels": 11494,
+      "boxes": 15277,
+      "empty_labels": [],
+      "missing_labels": [],
+      "missing_images": [],
+      "duplicate_stems": [],
+      "corrupt": [],
+      "malformed_lines": [],
+      "bad_class": [],
+      "bad_bbox": [],
+      "degenerate_bbox": [],
+      "class_counts": {
+        "0": 2231,
+        "1": 1595,
+        "2": 1058,
+        "3": 1740,
+        "4": 1083,
+        "5": 1182,
+        "6": 1071,
+        "7": 1061,
+        "8": 916,
+        "9": 1199,
+        "10": 1167,
+        "11": 974
+      }
+    },
+    "valid": {
+      "images": 1095,
+      "labels": 1095,
+      "boxes": 1341,
+      "empty_labels": [],
+      "missing_labels": [],
+      "missing_images": [],
+      "duplicate_stems": [],
+      "corrupt": [],
+      "malformed_lines": [],
+      "bad_class": [],
+      "bad_bbox": [],
+      "degenerate_bbox": [],
+      "class_counts": {
+        "0": 178,
+        "1": 110,
+        "2": 100,
+        "3": 139,
+        "4": 72,
+        "5": 104,
+        "6": 102,
+        "7": 101,
+        "8": 91,
+        "9": 107,
+        "10": 132,
+        "11": 105
+      }
+    },
+    "test": {
+      "images": 546,
+      "labels": 546,
+      "boxes": 689,
+      "empty_labels": [],
+      "missing_labels": [],
+      "missing_images": [],
+      "duplicate_stems": [],
+      "corrupt": [],
+      "malformed_lines": [],
+      "bad_class": [],
+      "bad_bbox": [],
+      "degenerate_bbox": [],
+      "class_counts": {
+        "0": 87,
+        "1": 44,
+        "2": 44,
+        "3": 93,
+        "4": 40,
+        "5": 73,
+        "6": 55,
+        "7": 47,
+        "8": 51,
+        "9": 50,
+        "10": 47,
+        "11": 58
+      }
+    }
+  },
+  "duplicates": {
+    "exact_groups": 100,
+    "cross_split_exact_groups": 0,
+    "cross_split_near_pairs": 1,
+    "cross_split_near_by_pair": {
+      "train-test": 1
+    },
+    "examples": [
+      {
+        "split_a": "train",
+        "image_a": "beetle-304-_jpg.rf.3200ba5c38618d69427d9e7fb147bb14",
+        "split_b": "test",
+        "image_b": "earwig-152-_jpg.rf.387666e54d75008d02a86a68381f0185",
+        "distance": 6
+      }
+    ]
+  }
+}

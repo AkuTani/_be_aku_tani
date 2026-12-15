@@ -17,10 +17,13 @@ lerna-debug.log*
 
 # OS
 .DS_Store
+._*
 
 # Tests
 /coverage
 /.nyc_output
+/htmlcov/
+.coverage
 
 # IDEs and editors
 /.idea
@@ -40,10 +43,8 @@ lerna-debug.log*
 
 # dotenv environment variable files
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
 
 # temp directory
 .temp
@@ -55,15 +56,50 @@ pids
 *.seed
 *.pid.lock
 
-# Diagnostic reports (https://nodejs.org/api/report.html)
+# Diagnostic reports
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 /generated/prisma
 
-# SEMENTARA AGAR TIDAK TERGABUNG KE YOLO BRANCH
+# Python
+venv/
 .venv/
-data/
-ml/data/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Kaggle credentials
+kaggle.json
+.kaggle/
+
+# ML weights and caches
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+*.engine
+*.trt
+*.cache
+
+# ML data and outputs
+ml/data/raw/
+ml/data/processed/
 ml/runs/
 ml/artifacts/
-ml/field-test/
+
+# Field test
+ml/field-test/images/
+ml/field-test/external/images/
+ml/field-test/runs/
+
+# YOLO default output
+/runs/
+
+# Local pest scan storage
+/storage/

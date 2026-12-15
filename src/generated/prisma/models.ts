@@ -11,4 +11,8 @@
 export type * from './models/User.js'
 export type * from './models/Plant.js'
 export type * from './models/PlantAlias.js'
+export type * from './models/Pest.js'
+export type * from './models/PestScan.js'
+export type * from './models/PestDetection.js'
+export type * from './models/PestAdvice.js'
 export type * from './commonInputTypes.js'

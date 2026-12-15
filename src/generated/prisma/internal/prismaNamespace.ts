@@ -399,7 +399,11 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   Plant: 'Plant',
-  PlantAlias: 'PlantAlias'
+  PlantAlias: 'PlantAlias',
+  Pest: 'Pest',
+  PestScan: 'PestScan',
+  PestDetection: 'PestDetection',
+  PestAdvice: 'PestAdvice'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "plant" | "plantAlias"
+    modelProps: "user" | "plant" | "plantAlias" | "pest" | "pestScan" | "pestDetection" | "pestAdvice"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -617,6 +621,270 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Pest: {
+      payload: Prisma.$PestPayload<ExtArgs>
+      fields: Prisma.PestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestPayload>
+        }
+        findFirst: {
+          args: Prisma.PestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestPayload>
+        }
+        findMany: {
+          args: Prisma.PestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestPayload>[]
+        }
+        create: {
+          args: Prisma.PestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestPayload>
+        }
+        createMany: {
+          args: Prisma.PestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestPayload>
+        }
+        update: {
+          args: Prisma.PestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestPayload>
+        }
+        deleteMany: {
+          args: Prisma.PestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestPayload>
+        }
+        aggregate: {
+          args: Prisma.PestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePest>
+        }
+        groupBy: {
+          args: Prisma.PestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestCountAggregateOutputType> | number
+        }
+      }
+    }
+    PestScan: {
+      payload: Prisma.$PestScanPayload<ExtArgs>
+      fields: Prisma.PestScanFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PestScanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestScanPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PestScanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestScanPayload>
+        }
+        findFirst: {
+          args: Prisma.PestScanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestScanPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PestScanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestScanPayload>
+        }
+        findMany: {
+          args: Prisma.PestScanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestScanPayload>[]
+        }
+        create: {
+          args: Prisma.PestScanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestScanPayload>
+        }
+        createMany: {
+          args: Prisma.PestScanCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PestScanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestScanPayload>
+        }
+        update: {
+          args: Prisma.PestScanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestScanPayload>
+        }
+        deleteMany: {
+          args: Prisma.PestScanDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PestScanUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PestScanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestScanPayload>
+        }
+        aggregate: {
+          args: Prisma.PestScanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePestScan>
+        }
+        groupBy: {
+          args: Prisma.PestScanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestScanGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PestScanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestScanCountAggregateOutputType> | number
+        }
+      }
+    }
+    PestDetection: {
+      payload: Prisma.$PestDetectionPayload<ExtArgs>
+      fields: Prisma.PestDetectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PestDetectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestDetectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PestDetectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestDetectionPayload>
+        }
+        findFirst: {
+          args: Prisma.PestDetectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestDetectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PestDetectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestDetectionPayload>
+        }
+        findMany: {
+          args: Prisma.PestDetectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestDetectionPayload>[]
+        }
+        create: {
+          args: Prisma.PestDetectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestDetectionPayload>
+        }
+        createMany: {
+          args: Prisma.PestDetectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PestDetectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestDetectionPayload>
+        }
+        update: {
+          args: Prisma.PestDetectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestDetectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PestDetectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PestDetectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PestDetectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestDetectionPayload>
+        }
+        aggregate: {
+          args: Prisma.PestDetectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePestDetection>
+        }
+        groupBy: {
+          args: Prisma.PestDetectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestDetectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PestDetectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestDetectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    PestAdvice: {
+      payload: Prisma.$PestAdvicePayload<ExtArgs>
+      fields: Prisma.PestAdviceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PestAdviceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PestAdviceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        findFirst: {
+          args: Prisma.PestAdviceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PestAdviceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        findMany: {
+          args: Prisma.PestAdviceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>[]
+        }
+        create: {
+          args: Prisma.PestAdviceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        createMany: {
+          args: Prisma.PestAdviceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PestAdviceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        update: {
+          args: Prisma.PestAdviceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        deleteMany: {
+          args: Prisma.PestAdviceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PestAdviceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PestAdviceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        aggregate: {
+          args: Prisma.PestAdviceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePestAdvice>
+        }
+        groupBy: {
+          args: Prisma.PestAdviceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestAdviceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PestAdviceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestAdviceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -713,6 +981,84 @@ export const PlantAliasScalarFieldEnum = {
 export type PlantAliasScalarFieldEnum = (typeof PlantAliasScalarFieldEnum)[keyof typeof PlantAliasScalarFieldEnum]
 
 
+export const PestScalarFieldEnum = {
+  id: 'id',
+  class_key: 'class_key',
+  name_id: 'name_id',
+  scientific_name: 'scientific_name',
+  category: 'category',
+  is_pest: 'is_pest',
+  symptoms: 'symptoms',
+  affected_plants: 'affected_plants',
+  organic_solution: 'organic_solution',
+  chemical_solution: 'chemical_solution',
+  prevention: 'prevention',
+  sources: 'sources',
+  verified: 'verified',
+  verified_by_id: 'verified_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PestScalarFieldEnum = (typeof PestScalarFieldEnum)[keyof typeof PestScalarFieldEnum]
+
+
+export const PestScanScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  plant_id: 'plant_id',
+  image_key: 'image_key',
+  image_hash: 'image_hash',
+  image_mime: 'image_mime',
+  image_size: 'image_size',
+  image_width: 'image_width',
+  image_height: 'image_height',
+  model_version: 'model_version',
+  model_status: 'model_status',
+  inference_request_id: 'inference_request_id',
+  inference_latency_ms: 'inference_latency_ms',
+  detection_count: 'detection_count',
+  advice: 'advice',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PestScanScalarFieldEnum = (typeof PestScanScalarFieldEnum)[keyof typeof PestScanScalarFieldEnum]
+
+
+export const PestDetectionScalarFieldEnum = {
+  id: 'id',
+  scan_id: 'scan_id',
+  pest_id: 'pest_id',
+  class_key: 'class_key',
+  class_id: 'class_id',
+  class_known: 'class_known',
+  confidence: 'confidence',
+  bbox_x1: 'bbox_x1',
+  bbox_y1: 'bbox_y1',
+  bbox_x2: 'bbox_x2',
+  bbox_y2: 'bbox_y2',
+  created_at: 'created_at'
+} as const
+
+export type PestDetectionScalarFieldEnum = (typeof PestDetectionScalarFieldEnum)[keyof typeof PestDetectionScalarFieldEnum]
+
+
+export const PestAdviceScalarFieldEnum = {
+  id: 'id',
+  image_hash: 'image_hash',
+  model_version: 'model_version',
+  provider: 'provider',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version',
+  advice: 'advice',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PestAdviceScalarFieldEnum = (typeof PestAdviceScalarFieldEnum)[keyof typeof PestAdviceScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -727,6 +1073,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -788,6 +1141,51 @@ export const PlantAliasOrderByRelevanceFieldEnum = {
 } as const
 
 export type PlantAliasOrderByRelevanceFieldEnum = (typeof PlantAliasOrderByRelevanceFieldEnum)[keyof typeof PlantAliasOrderByRelevanceFieldEnum]
+
+
+export const PestOrderByRelevanceFieldEnum = {
+  class_key: 'class_key',
+  name_id: 'name_id',
+  scientific_name: 'scientific_name',
+  category: 'category',
+  symptoms: 'symptoms',
+  affected_plants: 'affected_plants',
+  organic_solution: 'organic_solution',
+  chemical_solution: 'chemical_solution',
+  prevention: 'prevention'
+} as const
+
+export type PestOrderByRelevanceFieldEnum = (typeof PestOrderByRelevanceFieldEnum)[keyof typeof PestOrderByRelevanceFieldEnum]
+
+
+export const PestScanOrderByRelevanceFieldEnum = {
+  image_key: 'image_key',
+  image_hash: 'image_hash',
+  image_mime: 'image_mime',
+  model_version: 'model_version',
+  model_status: 'model_status',
+  inference_request_id: 'inference_request_id'
+} as const
+
+export type PestScanOrderByRelevanceFieldEnum = (typeof PestScanOrderByRelevanceFieldEnum)[keyof typeof PestScanOrderByRelevanceFieldEnum]
+
+
+export const PestDetectionOrderByRelevanceFieldEnum = {
+  class_key: 'class_key'
+} as const
+
+export type PestDetectionOrderByRelevanceFieldEnum = (typeof PestDetectionOrderByRelevanceFieldEnum)[keyof typeof PestDetectionOrderByRelevanceFieldEnum]
+
+
+export const PestAdviceOrderByRelevanceFieldEnum = {
+  image_hash: 'image_hash',
+  model_version: 'model_version',
+  provider: 'provider',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version'
+} as const
+
+export type PestAdviceOrderByRelevanceFieldEnum = (typeof PestAdviceOrderByRelevanceFieldEnum)[keyof typeof PestAdviceOrderByRelevanceFieldEnum]
 
 
 
@@ -1026,6 +1424,10 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   plant?: Prisma.PlantOmit
   plantAlias?: Prisma.PlantAliasOmit
+  pest?: Prisma.PestOmit
+  pestScan?: Prisma.PestScanOmit
+  pestDetection?: Prisma.PestDetectionOmit
+  pestAdvice?: Prisma.PestAdviceOmit
 }
 
 /* Types for Logging */

@@ -382,6 +382,7 @@ export type PlantWhereInput = {
   updated_at?: Prisma.DateTimeFilter<"Plant"> | Date | string
   aliases?: Prisma.PlantAliasListRelationFilter
   verified_by?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  pest_scans?: Prisma.PestScanListRelationFilter
 }
 
 export type PlantOrderByWithRelationInput = {
@@ -410,6 +411,7 @@ export type PlantOrderByWithRelationInput = {
   updated_at?: Prisma.SortOrder
   aliases?: Prisma.PlantAliasOrderByRelationAggregateInput
   verified_by?: Prisma.UserOrderByWithRelationInput
+  pest_scans?: Prisma.PestScanOrderByRelationAggregateInput
   _relevance?: Prisma.PlantOrderByRelevanceInput
 }
 
@@ -442,6 +444,7 @@ export type PlantWhereUniqueInput = Prisma.AtLeast<{
   updated_at?: Prisma.DateTimeFilter<"Plant"> | Date | string
   aliases?: Prisma.PlantAliasListRelationFilter
   verified_by?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  pest_scans?: Prisma.PestScanListRelationFilter
 }, "id" | "canonical_name">
 
 export type PlantOrderByWithAggregationInput = {
@@ -528,6 +531,7 @@ export type PlantCreateInput = {
   updated_at?: Date | string
   aliases?: Prisma.PlantAliasCreateNestedManyWithoutPlantInput
   verified_by?: Prisma.UserCreateNestedOneWithoutVerified_plantsInput
+  pest_scans?: Prisma.PestScanCreateNestedManyWithoutPlantInput
 }
 
 export type PlantUncheckedCreateInput = {
@@ -555,6 +559,7 @@ export type PlantUncheckedCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   aliases?: Prisma.PlantAliasUncheckedCreateNestedManyWithoutPlantInput
+  pest_scans?: Prisma.PestScanUncheckedCreateNestedManyWithoutPlantInput
 }
 
 export type PlantUpdateInput = {
@@ -581,6 +586,7 @@ export type PlantUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aliases?: Prisma.PlantAliasUpdateManyWithoutPlantNestedInput
   verified_by?: Prisma.UserUpdateOneWithoutVerified_plantsNestedInput
+  pest_scans?: Prisma.PestScanUpdateManyWithoutPlantNestedInput
 }
 
 export type PlantUncheckedUpdateInput = {
@@ -608,6 +614,7 @@ export type PlantUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aliases?: Prisma.PlantAliasUncheckedUpdateManyWithoutPlantNestedInput
+  pest_scans?: Prisma.PestScanUncheckedUpdateManyWithoutPlantNestedInput
 }
 
 export type PlantCreateManyInput = {
@@ -803,6 +810,11 @@ export type PlantScalarRelationFilter = {
   isNot?: Prisma.PlantWhereInput
 }
 
+export type PlantNullableScalarRelationFilter = {
+  is?: Prisma.PlantWhereInput | null
+  isNot?: Prisma.PlantWhereInput | null
+}
+
 export type PlantCreateNestedManyWithoutVerified_byInput = {
   create?: Prisma.XOR<Prisma.PlantCreateWithoutVerified_byInput, Prisma.PlantUncheckedCreateWithoutVerified_byInput> | Prisma.PlantCreateWithoutVerified_byInput[] | Prisma.PlantUncheckedCreateWithoutVerified_byInput[]
   connectOrCreate?: Prisma.PlantCreateOrConnectWithoutVerified_byInput | Prisma.PlantCreateOrConnectWithoutVerified_byInput[]
@@ -895,6 +907,22 @@ export type PlantUpdateOneRequiredWithoutAliasesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PlantUpdateToOneWithWhereWithoutAliasesInput, Prisma.PlantUpdateWithoutAliasesInput>, Prisma.PlantUncheckedUpdateWithoutAliasesInput>
 }
 
+export type PlantCreateNestedOneWithoutPest_scansInput = {
+  create?: Prisma.XOR<Prisma.PlantCreateWithoutPest_scansInput, Prisma.PlantUncheckedCreateWithoutPest_scansInput>
+  connectOrCreate?: Prisma.PlantCreateOrConnectWithoutPest_scansInput
+  connect?: Prisma.PlantWhereUniqueInput
+}
+
+export type PlantUpdateOneWithoutPest_scansNestedInput = {
+  create?: Prisma.XOR<Prisma.PlantCreateWithoutPest_scansInput, Prisma.PlantUncheckedCreateWithoutPest_scansInput>
+  connectOrCreate?: Prisma.PlantCreateOrConnectWithoutPest_scansInput
+  upsert?: Prisma.PlantUpsertWithoutPest_scansInput
+  disconnect?: Prisma.PlantWhereInput | boolean
+  delete?: Prisma.PlantWhereInput | boolean
+  connect?: Prisma.PlantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlantUpdateToOneWithWhereWithoutPest_scansInput, Prisma.PlantUpdateWithoutPest_scansInput>, Prisma.PlantUncheckedUpdateWithoutPest_scansInput>
+}
+
 export type PlantCreateWithoutVerified_byInput = {
   canonical_name: string
   scientific_name?: string | null
@@ -918,6 +946,7 @@ export type PlantCreateWithoutVerified_byInput = {
   created_at?: Date | string
   updated_at?: Date | string
   aliases?: Prisma.PlantAliasCreateNestedManyWithoutPlantInput
+  pest_scans?: Prisma.PestScanCreateNestedManyWithoutPlantInput
 }
 
 export type PlantUncheckedCreateWithoutVerified_byInput = {
@@ -944,6 +973,7 @@ export type PlantUncheckedCreateWithoutVerified_byInput = {
   created_at?: Date | string
   updated_at?: Date | string
   aliases?: Prisma.PlantAliasUncheckedCreateNestedManyWithoutPlantInput
+  pest_scans?: Prisma.PestScanUncheckedCreateNestedManyWithoutPlantInput
 }
 
 export type PlantCreateOrConnectWithoutVerified_byInput = {
@@ -1024,6 +1054,7 @@ export type PlantCreateWithoutAliasesInput = {
   created_at?: Date | string
   updated_at?: Date | string
   verified_by?: Prisma.UserCreateNestedOneWithoutVerified_plantsInput
+  pest_scans?: Prisma.PestScanCreateNestedManyWithoutPlantInput
 }
 
 export type PlantUncheckedCreateWithoutAliasesInput = {
@@ -1050,6 +1081,7 @@ export type PlantUncheckedCreateWithoutAliasesInput = {
   prompt_version?: string | null
   created_at?: Date | string
   updated_at?: Date | string
+  pest_scans?: Prisma.PestScanUncheckedCreateNestedManyWithoutPlantInput
 }
 
 export type PlantCreateOrConnectWithoutAliasesInput = {
@@ -1091,6 +1123,7 @@ export type PlantUpdateWithoutAliasesInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verified_by?: Prisma.UserUpdateOneWithoutVerified_plantsNestedInput
+  pest_scans?: Prisma.PestScanUpdateManyWithoutPlantNestedInput
 }
 
 export type PlantUncheckedUpdateWithoutAliasesInput = {
@@ -1117,6 +1150,129 @@ export type PlantUncheckedUpdateWithoutAliasesInput = {
   prompt_version?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pest_scans?: Prisma.PestScanUncheckedUpdateManyWithoutPlantNestedInput
+}
+
+export type PlantCreateWithoutPest_scansInput = {
+  canonical_name: string
+  scientific_name?: string | null
+  description: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
+  soil_notes?: string | null
+  photo_url?: string | null
+  source: $Enums.Source
+  source_refs?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  verified?: boolean
+  model_id?: string | null
+  prompt_version?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  aliases?: Prisma.PlantAliasCreateNestedManyWithoutPlantInput
+  verified_by?: Prisma.UserCreateNestedOneWithoutVerified_plantsInput
+}
+
+export type PlantUncheckedCreateWithoutPest_scansInput = {
+  id?: number
+  canonical_name: string
+  scientific_name?: string | null
+  description: string
+  temp_min_c?: number | null
+  temp_max_c?: number | null
+  humidity_min_pct?: number | null
+  humidity_max_pct?: number | null
+  wind_max_kmh?: number | null
+  rain_tolerance?: $Enums.RainTolerance | null
+  water_need?: $Enums.WaterNeed | null
+  light_need?: $Enums.LightNeed | null
+  suitable_months?: string | null
+  soil_notes?: string | null
+  photo_url?: string | null
+  source: $Enums.Source
+  source_refs?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  verified?: boolean
+  verified_by_id?: number | null
+  model_id?: string | null
+  prompt_version?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  aliases?: Prisma.PlantAliasUncheckedCreateNestedManyWithoutPlantInput
+}
+
+export type PlantCreateOrConnectWithoutPest_scansInput = {
+  where: Prisma.PlantWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlantCreateWithoutPest_scansInput, Prisma.PlantUncheckedCreateWithoutPest_scansInput>
+}
+
+export type PlantUpsertWithoutPest_scansInput = {
+  update: Prisma.XOR<Prisma.PlantUpdateWithoutPest_scansInput, Prisma.PlantUncheckedUpdateWithoutPest_scansInput>
+  create: Prisma.XOR<Prisma.PlantCreateWithoutPest_scansInput, Prisma.PlantUncheckedCreateWithoutPest_scansInput>
+  where?: Prisma.PlantWhereInput
+}
+
+export type PlantUpdateToOneWithWhereWithoutPest_scansInput = {
+  where?: Prisma.PlantWhereInput
+  data: Prisma.XOR<Prisma.PlantUpdateWithoutPest_scansInput, Prisma.PlantUncheckedUpdateWithoutPest_scansInput>
+}
+
+export type PlantUpdateWithoutPest_scansInput = {
+  canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
+  scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
+  source_refs?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  model_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt_version?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aliases?: Prisma.PlantAliasUpdateManyWithoutPlantNestedInput
+  verified_by?: Prisma.UserUpdateOneWithoutVerified_plantsNestedInput
+}
+
+export type PlantUncheckedUpdateWithoutPest_scansInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  canonical_name?: Prisma.StringFieldUpdateOperationsInput | string
+  scientific_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  temp_min_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temp_max_c?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  humidity_min_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  humidity_max_pct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wind_max_kmh?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rain_tolerance?: Prisma.NullableEnumRainToleranceFieldUpdateOperationsInput | $Enums.RainTolerance | null
+  water_need?: Prisma.NullableEnumWaterNeedFieldUpdateOperationsInput | $Enums.WaterNeed | null
+  light_need?: Prisma.NullableEnumLightNeedFieldUpdateOperationsInput | $Enums.LightNeed | null
+  suitable_months?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soil_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumSourceFieldUpdateOperationsInput | $Enums.Source
+  source_refs?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  verified_by_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  model_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prompt_version?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aliases?: Prisma.PlantAliasUncheckedUpdateManyWithoutPlantNestedInput
 }
 
 export type PlantCreateManyVerified_byInput = {
@@ -1167,6 +1323,7 @@ export type PlantUpdateWithoutVerified_byInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aliases?: Prisma.PlantAliasUpdateManyWithoutPlantNestedInput
+  pest_scans?: Prisma.PestScanUpdateManyWithoutPlantNestedInput
 }
 
 export type PlantUncheckedUpdateWithoutVerified_byInput = {
@@ -1193,6 +1350,7 @@ export type PlantUncheckedUpdateWithoutVerified_byInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aliases?: Prisma.PlantAliasUncheckedUpdateManyWithoutPlantNestedInput
+  pest_scans?: Prisma.PestScanUncheckedUpdateManyWithoutPlantNestedInput
 }
 
 export type PlantUncheckedUpdateManyWithoutVerified_byInput = {
@@ -1227,10 +1385,12 @@ export type PlantUncheckedUpdateManyWithoutVerified_byInput = {
 
 export type PlantCountOutputType = {
   aliases: number
+  pest_scans: number
 }
 
 export type PlantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   aliases?: boolean | PlantCountOutputTypeCountAliasesArgs
+  pest_scans?: boolean | PlantCountOutputTypeCountPest_scansArgs
 }
 
 /**
@@ -1248,6 +1408,13 @@ export type PlantCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
  */
 export type PlantCountOutputTypeCountAliasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PlantAliasWhereInput
+}
+
+/**
+ * PlantCountOutputType without action
+ */
+export type PlantCountOutputTypeCountPest_scansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PestScanWhereInput
 }
 
 
@@ -1277,6 +1444,7 @@ export type PlantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updated_at?: boolean
   aliases?: boolean | Prisma.Plant$aliasesArgs<ExtArgs>
   verified_by?: boolean | Prisma.Plant$verified_byArgs<ExtArgs>
+  pest_scans?: boolean | Prisma.Plant$pest_scansArgs<ExtArgs>
   _count?: boolean | Prisma.PlantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plant"]>
 
@@ -1312,6 +1480,7 @@ export type PlantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type PlantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   aliases?: boolean | Prisma.Plant$aliasesArgs<ExtArgs>
   verified_by?: boolean | Prisma.Plant$verified_byArgs<ExtArgs>
+  pest_scans?: boolean | Prisma.Plant$pest_scansArgs<ExtArgs>
   _count?: boolean | Prisma.PlantCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1320,6 +1489,7 @@ export type $PlantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     aliases: Prisma.$PlantAliasPayload<ExtArgs>[]
     verified_by: Prisma.$UserPayload<ExtArgs> | null
+    pest_scans: Prisma.$PestScanPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1687,6 +1857,7 @@ export interface Prisma__PlantClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   aliases<T extends Prisma.Plant$aliasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Plant$aliasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlantAliasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   verified_by<T extends Prisma.Plant$verified_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Plant$verified_byArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  pest_scans<T extends Prisma.Plant$pest_scansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Plant$pest_scansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PestScanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2127,6 +2298,30 @@ export type Plant$verified_byArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * Plant.pest_scans
+ */
+export type Plant$pest_scansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PestScan
+   */
+  select?: Prisma.PestScanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PestScan
+   */
+  omit?: Prisma.PestScanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PestScanInclude<ExtArgs> | null
+  where?: Prisma.PestScanWhereInput
+  orderBy?: Prisma.PestScanOrderByWithRelationInput | Prisma.PestScanOrderByWithRelationInput[]
+  cursor?: Prisma.PestScanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PestScanScalarFieldEnum | Prisma.PestScanScalarFieldEnum[]
 }
 
 /**

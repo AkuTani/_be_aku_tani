@@ -1,0 +1,1 @@
+"""AkuTani pest inference service."""

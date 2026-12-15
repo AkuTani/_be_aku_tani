@@ -32,3 +32,23 @@ export type Plant = Prisma.PlantModel
  * 
  */
 export type PlantAlias = Prisma.PlantAliasModel
+/**
+ * Model Pest
+ * 
+ */
+export type Pest = Prisma.PestModel
+/**
+ * Model PestScan
+ * 
+ */
+export type PestScan = Prisma.PestScanModel
+/**
+ * Model PestDetection
+ * 
+ */
+export type PestDetection = Prisma.PestDetectionModel
+/**
+ * Model PestAdvice
+ * 
+ */
+export type PestAdvice = Prisma.PestAdviceModel
