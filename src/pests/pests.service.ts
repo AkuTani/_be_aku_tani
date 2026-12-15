@@ -22,6 +22,7 @@ import {
 } from './pest-inference.client.js';
 import { PEST_CONFIG, type PestConfig } from './pest.config.js';
 import { PEST_STORAGE, type PestStorage } from './pest-storage.js';
+import { PestAdviceService } from './advice/pest-advice.service.js';
 
 type ScanWithRelations = Prisma.PestScanGetPayload<{
   include: {
@@ -41,6 +42,7 @@ export class PestsService {
     private readonly catalog: PestCatalogService,
     private readonly processor: PestImageProcessor,
     @Inject(PEST_STORAGE) private readonly storage: PestStorage,
+    private readonly advice: PestAdviceService,
   ) {}
 
   findAllPests() {
@@ -109,6 +111,15 @@ export class PestsService {
 
     await this.storage.put(imageKey, processed.buffer, processed.mime);
 
+    const advice = await this.advice.adviseForScan({
+      imageHash: processed.hash,
+      modelVersion: prediction.model_version,
+      detections: prediction.detections.map((detection) => ({
+        class_key: detection.label,
+        confidence: detection.confidence,
+      })),
+    });
+
     try {
       const scan = await this.prisma.pestScan.create({
         data: {
@@ -125,6 +136,7 @@ export class PestsService {
           inference_request_id: prediction.request_id,
           inference_latency_ms: prediction.latency_ms,
           detection_count: prediction.detections.length,
+          advice: advice as unknown as Prisma.InputJsonValue,
           detections: {
             create: prediction.detections.map((detection) => {
               const catalogEntry = catalogByKey.get(
@@ -286,6 +298,7 @@ export class PestsService {
             }
           : null,
       })),
+      advice: scan.advice ?? null,
       created_at: scan.created_at,
     };
   }

@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import { PEST_CATALOG_SEED } from '../pests/pest-catalog.data.js';
+import { assertPestCatalogCurated } from '../pests/pest-catalog.validation.js';
 
 async function main(): Promise<void> {
   const adapter = new PrismaMariaDb({
@@ -15,6 +16,7 @@ async function main(): Promise<void> {
   const prisma = new PrismaClient({ adapter });
 
   try {
+    assertPestCatalogCurated(PEST_CATALOG_SEED);
     for (const item of PEST_CATALOG_SEED) {
       const sources = item.sources as unknown as Prisma.InputJsonValue;
 
@@ -32,7 +34,7 @@ async function main(): Promise<void> {
           chemical_solution: item.chemical_solution,
           prevention: item.prevention,
           sources,
-          verified: false,
+          verified: item.verified,
         },
         update: {
           name_id: item.name_id,
@@ -45,6 +47,7 @@ async function main(): Promise<void> {
           chemical_solution: item.chemical_solution,
           prevention: item.prevention,
           sources,
+          verified: item.verified,
         },
       });
     }

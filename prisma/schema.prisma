@@ -142,6 +142,7 @@ model PestScan {
   inference_request_id String?  @db.VarChar(100) @map("inference_request_id")
   inference_latency_ms Int?     @map("inference_latency_ms")
   detection_count      Int      @default(0) @map("detection_count")
+  advice               Json?    @map("advice")
   created_at           DateTime @default(now())
   updated_at           DateTime @updatedAt
 
@@ -174,4 +175,19 @@ model PestDetection {
   @@index([scan_id])
   @@index([pest_id])
   @@map("pest_detections")
+}
+
+model PestAdvice {
+  id             Int      @id @default(autoincrement())
+  image_hash     String   @db.VarChar(64) @map("image_hash")
+  model_version  String   @db.VarChar(100) @map("model_version")
+  provider       String   @db.VarChar(20)
+  model_id       String?  @db.VarChar(100) @map("model_id")
+  prompt_version String   @db.VarChar(100) @map("prompt_version")
+  advice         Json
+  created_at     DateTime @default(now()) @map("created_at")
+  updated_at     DateTime @updatedAt @map("updated_at")
+
+  @@unique([image_hash, model_version])
+  @@map("pest_advices")
 }

@@ -402,7 +402,8 @@ export const ModelName = {
   PlantAlias: 'PlantAlias',
   Pest: 'Pest',
   PestScan: 'PestScan',
-  PestDetection: 'PestDetection'
+  PestDetection: 'PestDetection',
+  PestAdvice: 'PestAdvice'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "plant" | "plantAlias" | "pest" | "pestScan" | "pestDetection"
+    modelProps: "user" | "plant" | "plantAlias" | "pest" | "pestScan" | "pestDetection" | "pestAdvice"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -818,6 +819,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PestAdvice: {
+      payload: Prisma.$PestAdvicePayload<ExtArgs>
+      fields: Prisma.PestAdviceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PestAdviceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PestAdviceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        findFirst: {
+          args: Prisma.PestAdviceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PestAdviceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        findMany: {
+          args: Prisma.PestAdviceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>[]
+        }
+        create: {
+          args: Prisma.PestAdviceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        createMany: {
+          args: Prisma.PestAdviceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PestAdviceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        update: {
+          args: Prisma.PestAdviceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        deleteMany: {
+          args: Prisma.PestAdviceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PestAdviceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PestAdviceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PestAdvicePayload>
+        }
+        aggregate: {
+          args: Prisma.PestAdviceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePestAdvice>
+        }
+        groupBy: {
+          args: Prisma.PestAdviceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestAdviceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PestAdviceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PestAdviceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -951,6 +1018,7 @@ export const PestScanScalarFieldEnum = {
   inference_request_id: 'inference_request_id',
   inference_latency_ms: 'inference_latency_ms',
   detection_count: 'detection_count',
+  advice: 'advice',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -976,6 +1044,21 @@ export const PestDetectionScalarFieldEnum = {
 export type PestDetectionScalarFieldEnum = (typeof PestDetectionScalarFieldEnum)[keyof typeof PestDetectionScalarFieldEnum]
 
 
+export const PestAdviceScalarFieldEnum = {
+  id: 'id',
+  image_hash: 'image_hash',
+  model_version: 'model_version',
+  provider: 'provider',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version',
+  advice: 'advice',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PestAdviceScalarFieldEnum = (typeof PestAdviceScalarFieldEnum)[keyof typeof PestAdviceScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -990,6 +1073,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -1085,6 +1175,17 @@ export const PestDetectionOrderByRelevanceFieldEnum = {
 } as const
 
 export type PestDetectionOrderByRelevanceFieldEnum = (typeof PestDetectionOrderByRelevanceFieldEnum)[keyof typeof PestDetectionOrderByRelevanceFieldEnum]
+
+
+export const PestAdviceOrderByRelevanceFieldEnum = {
+  image_hash: 'image_hash',
+  model_version: 'model_version',
+  provider: 'provider',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version'
+} as const
+
+export type PestAdviceOrderByRelevanceFieldEnum = (typeof PestAdviceOrderByRelevanceFieldEnum)[keyof typeof PestAdviceOrderByRelevanceFieldEnum]
 
 
 
@@ -1326,6 +1427,7 @@ export type GlobalOmitConfig = {
   pest?: Prisma.PestOmit
   pestScan?: Prisma.PestScanOmit
   pestDetection?: Prisma.PestDetectionOmit
+  pestAdvice?: Prisma.PestAdviceOmit
 }
 
 /* Types for Logging */

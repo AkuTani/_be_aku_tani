@@ -56,7 +56,8 @@ export const ModelName = {
   PlantAlias: 'PlantAlias',
   Pest: 'Pest',
   PestScan: 'PestScan',
-  PestDetection: 'PestDetection'
+  PestDetection: 'PestDetection',
+  PestAdvice: 'PestAdvice'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -169,6 +170,7 @@ export const PestScanScalarFieldEnum = {
   inference_request_id: 'inference_request_id',
   inference_latency_ms: 'inference_latency_ms',
   detection_count: 'detection_count',
+  advice: 'advice',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -194,6 +196,21 @@ export const PestDetectionScalarFieldEnum = {
 export type PestDetectionScalarFieldEnum = (typeof PestDetectionScalarFieldEnum)[keyof typeof PestDetectionScalarFieldEnum]
 
 
+export const PestAdviceScalarFieldEnum = {
+  id: 'id',
+  image_hash: 'image_hash',
+  model_version: 'model_version',
+  provider: 'provider',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version',
+  advice: 'advice',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PestAdviceScalarFieldEnum = (typeof PestAdviceScalarFieldEnum)[keyof typeof PestAdviceScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -208,6 +225,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -303,4 +327,15 @@ export const PestDetectionOrderByRelevanceFieldEnum = {
 } as const
 
 export type PestDetectionOrderByRelevanceFieldEnum = (typeof PestDetectionOrderByRelevanceFieldEnum)[keyof typeof PestDetectionOrderByRelevanceFieldEnum]
+
+
+export const PestAdviceOrderByRelevanceFieldEnum = {
+  image_hash: 'image_hash',
+  model_version: 'model_version',
+  provider: 'provider',
+  model_id: 'model_id',
+  prompt_version: 'prompt_version'
+} as const
+
+export type PestAdviceOrderByRelevanceFieldEnum = (typeof PestAdviceOrderByRelevanceFieldEnum)[keyof typeof PestAdviceOrderByRelevanceFieldEnum]
 

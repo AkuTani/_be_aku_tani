@@ -26,10 +26,12 @@ export interface PestConfig {
   localStorageDir: string;
   storagePublicBaseUrl: string | null;
   s3: PestS3Config | null;
+  adviceConfidenceThreshold: number;
 }
 
 const DEFAULT_INFERENCE_URL = 'http://127.0.0.1:8000';
 const DEFAULT_CONFIDENCE_THRESHOLD = 0.35;
+const DEFAULT_ADVICE_CONFIDENCE_THRESHOLD = 0.6;
 const DEFAULT_MODEL_VERSION = '1.0.0';
 const DEFAULT_MAX_IMAGE_MB = 5;
 const DEFAULT_STORAGE_DRIVER: PestStorageDriver = 'local';
@@ -101,6 +103,17 @@ export function loadPestConfig(config: ConfigService): PestConfig {
     throw new Error('PEST_CONFIDENCE_THRESHOLD harus di antara 0 dan 1.');
   }
 
+  const adviceConfidenceThreshold = parsePositiveNumber(
+    'PEST_ADVICE_CONFIDENCE_THRESHOLD',
+    optional(config.get<string>('PEST_ADVICE_CONFIDENCE_THRESHOLD')),
+    DEFAULT_ADVICE_CONFIDENCE_THRESHOLD,
+  );
+  if (adviceConfidenceThreshold > 1) {
+    throw new Error(
+      'PEST_ADVICE_CONFIDENCE_THRESHOLD harus di antara 0 dan 1.',
+    );
+  }
+
   const maxImageMb = parsePositiveNumber(
     'PEST_MAX_IMAGE_MB',
     optional(config.get<string>('PEST_MAX_IMAGE_MB')),
@@ -165,6 +178,7 @@ export function loadPestConfig(config: ConfigService): PestConfig {
     inferenceUrl,
     inferenceApiKey: optional(config.get<string>('PEST_INFERENCE_API_KEY')),
     confidenceThreshold,
+    adviceConfidenceThreshold,
     modelVersion:
       optional(config.get<string>('PEST_MODEL_VERSION')) ??
       DEFAULT_MODEL_VERSION,

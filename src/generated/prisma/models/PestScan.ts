@@ -101,6 +101,7 @@ export type PestScanCountAggregateOutputType = {
   inference_request_id: number
   inference_latency_ms: number
   detection_count: number
+  advice: number
   created_at: number
   updated_at: number
   _all: number
@@ -182,6 +183,7 @@ export type PestScanCountAggregateInputType = {
   inference_request_id?: true
   inference_latency_ms?: true
   detection_count?: true
+  advice?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -288,6 +290,7 @@ export type PestScanGroupByOutputType = {
   inference_request_id: string | null
   inference_latency_ms: number | null
   detection_count: number
+  advice: runtime.JsonValue | null
   created_at: Date
   updated_at: Date
   _count: PestScanCountAggregateOutputType | null
@@ -330,6 +333,7 @@ export type PestScanWhereInput = {
   inference_request_id?: Prisma.StringNullableFilter<"PestScan"> | string | null
   inference_latency_ms?: Prisma.IntNullableFilter<"PestScan"> | number | null
   detection_count?: Prisma.IntFilter<"PestScan"> | number
+  advice?: Prisma.JsonNullableFilter<"PestScan">
   created_at?: Prisma.DateTimeFilter<"PestScan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"PestScan"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -352,6 +356,7 @@ export type PestScanOrderByWithRelationInput = {
   inference_request_id?: Prisma.SortOrderInput | Prisma.SortOrder
   inference_latency_ms?: Prisma.SortOrderInput | Prisma.SortOrder
   detection_count?: Prisma.SortOrder
+  advice?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -378,6 +383,7 @@ export type PestScanWhereUniqueInput = Prisma.AtLeast<{
   inference_request_id?: Prisma.StringNullableFilter<"PestScan"> | string | null
   inference_latency_ms?: Prisma.IntNullableFilter<"PestScan"> | number | null
   detection_count?: Prisma.IntFilter<"PestScan"> | number
+  advice?: Prisma.JsonNullableFilter<"PestScan">
   created_at?: Prisma.DateTimeFilter<"PestScan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"PestScan"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -400,6 +406,7 @@ export type PestScanOrderByWithAggregationInput = {
   inference_request_id?: Prisma.SortOrderInput | Prisma.SortOrder
   inference_latency_ms?: Prisma.SortOrderInput | Prisma.SortOrder
   detection_count?: Prisma.SortOrder
+  advice?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   _count?: Prisma.PestScanCountOrderByAggregateInput
@@ -427,6 +434,7 @@ export type PestScanScalarWhereWithAggregatesInput = {
   inference_request_id?: Prisma.StringNullableWithAggregatesFilter<"PestScan"> | string | null
   inference_latency_ms?: Prisma.IntNullableWithAggregatesFilter<"PestScan"> | number | null
   detection_count?: Prisma.IntWithAggregatesFilter<"PestScan"> | number
+  advice?: Prisma.JsonNullableWithAggregatesFilter<"PestScan">
   created_at?: Prisma.DateTimeWithAggregatesFilter<"PestScan"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"PestScan"> | Date | string
 }
@@ -443,6 +451,7 @@ export type PestScanCreateInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPest_scansInput
@@ -465,6 +474,7 @@ export type PestScanUncheckedCreateInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   detections?: Prisma.PestDetectionUncheckedCreateNestedManyWithoutScanInput
@@ -482,6 +492,7 @@ export type PestScanUpdateInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPest_scansNestedInput
@@ -504,6 +515,7 @@ export type PestScanUncheckedUpdateInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   detections?: Prisma.PestDetectionUncheckedUpdateManyWithoutScanNestedInput
@@ -524,6 +536,7 @@ export type PestScanCreateManyInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -540,6 +553,7 @@ export type PestScanUpdateManyMutationInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -559,6 +573,7 @@ export type PestScanUncheckedUpdateManyInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -594,6 +609,7 @@ export type PestScanCountOrderByAggregateInput = {
   inference_request_id?: Prisma.SortOrder
   inference_latency_ms?: Prisma.SortOrder
   detection_count?: Prisma.SortOrder
+  advice?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -773,6 +789,7 @@ export type PestScanCreateWithoutUserInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   plant?: Prisma.PlantCreateNestedOneWithoutPest_scansInput
@@ -793,6 +810,7 @@ export type PestScanUncheckedCreateWithoutUserInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   detections?: Prisma.PestDetectionUncheckedCreateNestedManyWithoutScanInput
@@ -842,6 +860,7 @@ export type PestScanScalarWhereInput = {
   inference_request_id?: Prisma.StringNullableFilter<"PestScan"> | string | null
   inference_latency_ms?: Prisma.IntNullableFilter<"PestScan"> | number | null
   detection_count?: Prisma.IntFilter<"PestScan"> | number
+  advice?: Prisma.JsonNullableFilter<"PestScan">
   created_at?: Prisma.DateTimeFilter<"PestScan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"PestScan"> | Date | string
 }
@@ -858,6 +877,7 @@ export type PestScanCreateWithoutPlantInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPest_scansInput
@@ -878,6 +898,7 @@ export type PestScanUncheckedCreateWithoutPlantInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   detections?: Prisma.PestDetectionUncheckedCreateNestedManyWithoutScanInput
@@ -921,6 +942,7 @@ export type PestScanCreateWithoutDetectionsInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPest_scansInput
@@ -942,6 +964,7 @@ export type PestScanUncheckedCreateWithoutDetectionsInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -974,6 +997,7 @@ export type PestScanUpdateWithoutDetectionsInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPest_scansNestedInput
@@ -995,6 +1019,7 @@ export type PestScanUncheckedUpdateWithoutDetectionsInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1013,6 +1038,7 @@ export type PestScanCreateManyUserInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -1029,6 +1055,7 @@ export type PestScanUpdateWithoutUserInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   plant?: Prisma.PlantUpdateOneWithoutPest_scansNestedInput
@@ -1049,6 +1076,7 @@ export type PestScanUncheckedUpdateWithoutUserInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   detections?: Prisma.PestDetectionUncheckedUpdateManyWithoutScanNestedInput
@@ -1068,6 +1096,7 @@ export type PestScanUncheckedUpdateManyWithoutUserInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1086,6 +1115,7 @@ export type PestScanCreateManyPlantInput = {
   inference_request_id?: string | null
   inference_latency_ms?: number | null
   detection_count?: number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -1102,6 +1132,7 @@ export type PestScanUpdateWithoutPlantInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPest_scansNestedInput
@@ -1122,6 +1153,7 @@ export type PestScanUncheckedUpdateWithoutPlantInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   detections?: Prisma.PestDetectionUncheckedUpdateManyWithoutScanNestedInput
@@ -1141,6 +1173,7 @@ export type PestScanUncheckedUpdateManyWithoutPlantInput = {
   inference_request_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inference_latency_ms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   detection_count?: Prisma.IntFieldUpdateOperationsInput | number
+  advice?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1191,6 +1224,7 @@ export type PestScanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   inference_request_id?: boolean
   inference_latency_ms?: boolean
   detection_count?: boolean
+  advice?: boolean
   created_at?: boolean
   updated_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1216,11 +1250,12 @@ export type PestScanSelectScalar = {
   inference_request_id?: boolean
   inference_latency_ms?: boolean
   detection_count?: boolean
+  advice?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type PestScanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "plant_id" | "image_key" | "image_hash" | "image_mime" | "image_size" | "image_width" | "image_height" | "model_version" | "model_status" | "inference_request_id" | "inference_latency_ms" | "detection_count" | "created_at" | "updated_at", ExtArgs["result"]["pestScan"]>
+export type PestScanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "plant_id" | "image_key" | "image_hash" | "image_mime" | "image_size" | "image_width" | "image_height" | "model_version" | "model_status" | "inference_request_id" | "inference_latency_ms" | "detection_count" | "advice" | "created_at" | "updated_at", ExtArgs["result"]["pestScan"]>
 export type PestScanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   plant?: boolean | Prisma.PestScan$plantArgs<ExtArgs>
@@ -1250,6 +1285,7 @@ export type $PestScanPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     inference_request_id: string | null
     inference_latency_ms: number | null
     detection_count: number
+    advice: runtime.JsonValue | null
     created_at: Date
     updated_at: Date
   }, ExtArgs["result"]["pestScan"]>
@@ -1638,6 +1674,7 @@ export interface PestScanFieldRefs {
   readonly inference_request_id: Prisma.FieldRef<"PestScan", 'String'>
   readonly inference_latency_ms: Prisma.FieldRef<"PestScan", 'Int'>
   readonly detection_count: Prisma.FieldRef<"PestScan", 'Int'>
+  readonly advice: Prisma.FieldRef<"PestScan", 'Json'>
   readonly created_at: Prisma.FieldRef<"PestScan", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"PestScan", 'DateTime'>
 }

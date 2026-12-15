@@ -12,10 +12,13 @@ import { loadPestConfig, PEST_CONFIG, type PestConfig } from './pest.config.js';
 import { PEST_STORAGE, type PestStorage } from './pest-storage.js';
 import { PestsController } from './pests.controller.js';
 import { PestsService } from './pests.service.js';
+import { AiModule } from '../ai/ai.module.js';
+import { PestAdviceService } from './advice/pest-advice.service.js';
 
 @Module({
   imports: [
     PrismaModule,
+    AiModule,
     MulterModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -52,6 +55,7 @@ import { PestsService } from './pests.service.js';
           : new LocalPestStorage(config),
     },
     PestsService,
+    PestAdviceService,
   ],
   exports: [PestsService],
 })

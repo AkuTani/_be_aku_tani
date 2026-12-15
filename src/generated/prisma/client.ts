@@ -71,3 +71,8 @@ export type PestScan = Prisma.PestScanModel
  * 
  */
 export type PestDetection = Prisma.PestDetectionModel
+/**
+ * Model PestAdvice
+ * 
+ */
+export type PestAdvice = Prisma.PestAdviceModel

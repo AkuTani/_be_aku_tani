@@ -15,6 +15,7 @@ export interface PestCatalogSeed {
   chemical_solution: string;
   prevention: string;
   sources: PestCatalogSource[];
+  verified: boolean;
 }
 
 const DATASET_SOURCE: PestCatalogSource = {
@@ -46,6 +47,7 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Bees',
@@ -70,6 +72,7 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Beetles',
@@ -89,11 +92,16 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       'Rotasi tanaman, sanitasi sisa tanaman, pengelolaan tanah sehat, serta penyimpanan biji yang rapat dan kering.',
     sources: [
       {
+        title: 'BugGuide (Iowa State University): Order Coleoptera (Beetles)',
+        url: 'https://bugguide.net/node/view/60',
+      },
+      {
         title: 'University of Minnesota Extension: Yard and Garden Insects',
         url: 'https://extension.umn.edu/yard-and-garden-insects',
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Caterpillars',
@@ -113,11 +121,13 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       'Rotasi tanaman, tanam varietas tahan, pasang jaring pelindung pada persemaian, dan periksa bagian bawah daun secara rutin.',
     sources: [
       {
-        title: 'University of Minnesota Extension: Yard and Garden Insects',
-        url: 'https://extension.umn.edu/yard-and-garden-insects',
+        title:
+          'UC IPM: Loopers (Cabbage Looper & Alfalfa Looper — Foliage Caterpillars)',
+        url: 'https://ipm.ucanr.edu/PMG/GARDEN/VEGES/PESTS/loopers.html',
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Earthworms',
@@ -142,6 +152,7 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Earwigs',
@@ -161,11 +172,12 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       'Kurangi mulsa tebal yang lembap di dekat tanaman muda, buang sisa tanaman, dan perbaiki drainase.',
     sources: [
       {
-        title: 'University of Minnesota Extension: Yard and Garden Insects',
-        url: 'https://extension.umn.edu/yard-and-garden-insects',
+        title: 'UC IPM Pest Notes: Earwigs (Management Guidelines)',
+        url: 'https://ipm.ucanr.edu/PMG/PESTNOTES/pn74102.html',
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Grasshoppers',
@@ -185,11 +197,12 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       'Bersihkan gulma dan rumput tinggi di sekitar lahan, olah tanah untuk memutus siklus telur, dan pantau populasi setelah hujan pertama.',
     sources: [
       {
-        title: 'University of Minnesota Extension: Yard and Garden Insects',
-        url: 'https://extension.umn.edu/yard-and-garden-insects',
+        title: 'UC IPM Pest Notes: Grasshoppers (Management Guidelines)',
+        url: 'https://ipm.ucanr.edu/PMG/PESTNOTES/pn74103.html',
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Moths',
@@ -208,11 +221,13 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       'Rotasi tanaman, sanitasi sisa panen, perangkap pemantauan, dan tanam serempak untuk mengurangi sumber infestasi.',
     sources: [
       {
-        title: 'University of Minnesota Extension: Yard and Garden Insects',
-        url: 'https://extension.umn.edu/yard-and-garden-insects',
+        title:
+          'UC IPM: Armyworms (Lepidoptera: Noctuidae — Leaf & Fruit Feeding Larvae)',
+        url: 'https://ipm.ucanr.edu/PMG/GARDEN/VEGES/PESTS/armyworm.html',
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Slugs',
@@ -237,6 +252,7 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Snails',
@@ -261,6 +277,7 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Wasps',
@@ -285,6 +302,7 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
   {
     class_key: 'Weevils',
@@ -304,10 +322,11 @@ export const PEST_CATALOG_SEED: PestCatalogSeed[] = [
       'Simpan biji dalam wadah kedap udara dengan kadar air rendah, sanitasi gudang, rotasi tanaman, dan gunakan varietas tahan bila tersedia.',
     sources: [
       {
-        title: 'University of Minnesota Extension: Yard and Garden Insects',
-        url: 'https://extension.umn.edu/yard-and-garden-insects',
+        title: 'UC IPM: Weevils (Snout Beetles — Family Curculionidae)',
+        url: 'https://ipm.ucanr.edu/PMG/GARDEN/FLOWERS/INVERT/weevil.html',
       },
       DATASET_SOURCE,
     ],
+    verified: true,
   },
 ];
